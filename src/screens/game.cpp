@@ -11,6 +11,7 @@
 #include "../World.hpp"
 #include "../Constants.hpp"
 #include "../gameplay/colisions.hpp"
+#include "../math_helpers.hpp"
 
 static struct GameData{
     World world;
@@ -30,7 +31,7 @@ void game_on_enter(){
 }
 
 void game_on_exit(){
-
+    
 }
 
 void game_update(){
@@ -81,27 +82,11 @@ void game_update(){
 
     Vector2 cursor_tile_pos = (input.mouse - game.cam.offset + game.cam.target) / PIXELS_PER_TILE;
     if(input.break_held && !clicked_inv){
-        TileId& tile = world.map[cursor_tile_pos.y][cursor_tile_pos.x];
-        if(tile != TileId::Air){
-            ItemId dropped = global.loottables[tile];
-            tile = TileId::Air;
-            Vector2 cursor_tile_middle = cursor_tile_pos;
-            cursor_tile_middle.x = floorf(cursor_tile_middle.x) + .5f;
-            cursor_tile_middle.y = floorf(cursor_tile_middle.y) + .5f;
-            world.items.push_back(DroppedItem{.item_id = dropped, .position = cursor_tile_middle});
-        }
+        world_break_tile(world, cursor_tile_pos);
     }
     else if(input.place_held && !clicked_inv){
-        TileId& tile = world.map[cursor_tile_pos.y][cursor_tile_pos.x];
         ItemStack& selected_item = world.inv.items[TOOLBAR_INVENTORY_ROW][game.selected];
-
-        if(tile == TileId::Air){
-            auto& item = global.items[selected_item.item_id];
-            if(item.type == ItemType::Tile){
-                tile = item.tile;
-                inventory_decrease_stack(selected_item);
-            }
-        }
+        world_place_item(world, cursor_tile_pos, selected_item);
     }
 
     bool could_be_platforms_under_player = world.player.grounded && world.player.pos.y + SKIN_WIDTH < WORLD_HEIGHT;
@@ -159,19 +144,8 @@ void game_update(){
         world.player.spawnpoint = player_position;
     }
 
-    Rectangle player_hurtbox = world.player.hurtbox;
-    player_hurtbox.x += world.player.pos.x;
-    player_hurtbox.y += world.player.pos.y;
-    for(auto item = world.items.begin(); item != world.items.end();){
-        if(CheckCollisionPointRec(item->position, player_hurtbox)){
-            bool collected = inventory_pickup(world.inv, item->item_id);
-
-            if(collected){
-                item = world.items.erase(item);
-                continue;
-            }
-        }
-        item += 1;
+    for(auto& stack : world.dropped[world.player.pos.y][world.player.pos.x]){
+        inventory_pickup(world.inv, stack.stack);
     }
 }
 
@@ -270,16 +244,20 @@ void game_draw(){
         WHITE
     );
 
-    for(auto& dropped : world.items){
-        Sprite sprite = global.assets.mini_icon_sprites[dropped.item_id];
-        Rectangle dropped_rect{
-            .x = dropped.position.x * PIXELS_PER_TILE,
-            .y = dropped.position.y * PIXELS_PER_TILE,
-            .width = PIXELS_PER_MINI_ICON,
-            .height = PIXELS_PER_MINI_ICON,
-        };
-        dropped_rect.y += sin(global.elapsed * 4) * 2;
-        DrawTexturePro(sprite.tex, sprite.rect, dropped_rect, Vector2{PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON} / 2.f, {}, WHITE);
+    for(int32_t y{}; y < WORLD_HEIGHT; y++){
+        for(int32_t x{}; x < WORLD_WIDTH; x++){
+            for(auto& dropped : world.dropped[y][x]){
+                Sprite sprite = global.assets.mini_icon_sprites[dropped.stack.item_id];
+                Rectangle dropped_rect{
+                    .x = (x + dropped.pos_within.x)* PIXELS_PER_TILE,
+                    .y = (y + dropped.pos_within.y) * PIXELS_PER_TILE,
+                    .width = PIXELS_PER_MINI_ICON,
+                    .height = PIXELS_PER_MINI_ICON,
+                };
+                dropped_rect.y += sin(global.elapsed * 4) * 2;
+                DrawTexturePro(sprite.tex, sprite.rect, dropped_rect, DROPPED_STACK_DRAWING_ORIGIN, {}, WHITE);
+            }
+        }
     }
 
     // Rectangle player_hurtbox = game.player.hurtbox;

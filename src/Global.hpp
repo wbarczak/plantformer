@@ -1,5 +1,7 @@
 #pragma once
 
+#include <random>
+
 #include "Screens.hpp"
 #include "Assets.hpp"
 #include "Tiles.hpp"
@@ -21,6 +23,8 @@ inline struct Global{
 
     Input input;
 
+    std::mt19937 rng;
+
     Rectangle render_texture_destination_rectangle{};
 }global;
 
@@ -30,4 +34,6 @@ void inline init_global(){
     global.tiles = make_tiles();
     global.items = make_items();
     global.loottables = make_loottables();
+
+    global.rng.seed(std::random_device{}());
 }

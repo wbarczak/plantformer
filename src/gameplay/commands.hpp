@@ -3,7 +3,7 @@
 #include "../World.hpp"
 #include "../Constants.hpp"
 
-void inline respawn(const Tilemap& map, Entity& entity){
+void inline respawn(const TileMap& map, Entity& entity){
     entity.respawning = true;
     if(map[entity.spawnpoint.y][entity.spawnpoint.x] == TileId::Checkpoint){
         entity.pos.x = entity.spawnpoint.x + .5;

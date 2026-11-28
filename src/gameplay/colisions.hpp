@@ -10,7 +10,7 @@
 #include "../Constants.hpp"
 #include "commands.hpp"
 
-void inline colisions_x(const Tilemap& map, Entity& entity){
+void inline colisions_x(const TileMap& map, Entity& entity){
     const auto& tiles = global.tiles;
     
     Rectangle starting_hurtbox = entity.hurtbox;
@@ -81,7 +81,7 @@ void inline colisions_x(const Tilemap& map, Entity& entity){
     }
 }
 
-void inline colisions_y(const Tilemap& map, Entity& entity){
+void inline colisions_y(const TileMap& map, Entity& entity){
     const auto& tiles = global.tiles;
     
     Rectangle starting_hurtbox = entity.hurtbox;

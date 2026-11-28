@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <cstdlib>
 
+#include "raylib.h"
+
 static constexpr int32_t WINDOW_WIDTH = 640;
 static constexpr int32_t WINDOW_HEIGHT = 360;
 inline const char* WINDOW_NAME = "Plantformer";
@@ -16,6 +18,13 @@ static constexpr float DT = 1.f / TICKRATE;
 
 static constexpr int32_t WORLD_WIDTH = 100;
 static constexpr int32_t WORLD_HEIGHT = 60;
+static constexpr size_t MAX_DROPPED_STACKS_PER_TILE = 10;
+
+static constexpr Rectangle DROPPED_STACK_HITBOX{.x = -.25f, .y = -.25f, .width = .5f, .height = .5f};
+static constexpr Rectangle PLAYER_HITBOX{.x = -.25, .y = -.75, .width = .5, .height = .75};
+
+static constexpr Vector2 DROPPED_STACK_DRAWING_ORIGIN{.5f * PIXELS_PER_MINI_ICON, .5f * PIXELS_PER_MINI_ICON};
+static constexpr Vector2 PLAYER_DRAWING_ORIGIN{.5f * PIXELS_PER_TILE, PIXELS_PER_TILE};
 
 static constexpr float PLAYER_SPEED = 6;
 static constexpr float PLAYER_ACCELERATION = 30;
