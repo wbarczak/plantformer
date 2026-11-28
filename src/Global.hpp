@@ -19,7 +19,7 @@ inline struct Global{
     Tiles tiles;
     Items items;
 
-    Lotttables loottables;
+    LootTables loottables;
 
     Input input;
 

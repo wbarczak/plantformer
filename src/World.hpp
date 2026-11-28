@@ -3,12 +3,14 @@
 #include <array>
 #include <random>
 #include <algorithm>
+#include <unordered_map>
 
 #include <raylib.h>
 
 #include "Constants.hpp"
 #include "Global.hpp"
 #include "Items.hpp"
+#include "Loottables.hpp"
 #include "Tiles.hpp"
 #include "Inventory.hpp"
 
@@ -42,13 +44,30 @@ using DroppedOnTile = std::array<DroppedStack, MAX_DROPPED_STACKS_PER_TILE>;
 
 using DroppedMap = std::array<std::array<DroppedOnTile, WORLD_WIDTH>, WORLD_HEIGHT>;
 
+struct TreeInfo{
+    float grow_start{};
+    float grow_end{};
+};
+
 struct World{
     TileMap map;
     DroppedMap dropped;
+    std::unordered_map<int32_t, TreeInfo> trees;
     
     Inventory inv;
     Player player;
 };
+
+TreeInfo inline make_tree_info(float time_to_grow){
+    TreeInfo info;
+    info.grow_start = global.elapsed;
+    info.grow_end = global.elapsed + time_to_grow;
+    return info;
+}
+
+int32_t inline world_pos_to_int(Vector2 pos){
+    return static_cast<int32_t>(pos.y) * WINDOW_WIDTH + static_cast<int32_t>(pos.x);
+}
 
 World inline make_new_world(){
     World world;
@@ -79,31 +98,38 @@ void inline world_place_item(World& world, Vector2 pos, ItemStack& stack){
 
     ItemType type = global.items[stack.item_id].type;
 
+    assert(stack_valid(stack));
+
+    TileId tile_id{};
+
     switch(type){
         case ItemType::Tile:
+            tile_id = global.items[stack.item_id].tile;
+            if(stack_remove_exact(stack)){
+                world.map[pos.y][pos.x] = tile_id;
+            }
+            break;
+        case ItemType::Seed:
+            tile_id = global.items[stack.item_id].seed_of;
+            if(stack_remove_exact(stack)){
+                world.map[pos.y][pos.x] = tile_id;
+                world.trees[world_pos_to_int(pos)] = make_tree_info(30);
+            }
             break;
         case ItemType::Dummy:
             return;
     };
-
-    assert(stack.count);
-
-    TileId tile_id = global.items[stack.item_id].tile;
-
-    if(stack_remove_exact(stack)){
-        world.map[pos.y][pos.x] = tile_id;
-    }
 }
 
-// Drops as much of an item as it can into a specified position in the world
-void inline world_drop_item(World& world, Vector2 pos, ItemStack& stack){
+// Drops as much of an item as it can into a specified position in the world, returns if it dropped everything
+bool inline world_drop_item(World& world, Vector2 pos, ItemStack& stack){
     assert(is_pos_within_world(pos));
     auto& dropped = world.dropped[pos.y][pos.x];
 
     for(auto& [dropped_stack, _] : dropped){
 
         if(dropped_stack.item_id == stack.item_id && stack_merge(dropped_stack, stack)){
-            return;
+            return true;
         }
     }
 
@@ -114,9 +140,11 @@ void inline world_drop_item(World& world, Vector2 pos, ItemStack& stack){
             std::swap(dropped_stack, stack);
             pos.x = dist(global.rng);
             pos.y = dist(global.rng);
-            return;
+            return true;
         }
     }
+
+    return false;
 }
 
 void inline world_break_tile(World& world, Vector2 pos){
@@ -128,6 +156,14 @@ void inline world_break_tile(World& world, Vector2 pos){
     }
     world.map[pos.y][pos.x] = {};
 
-    ItemStack dropped{global.loottables[tile_id], 1};
-    world_drop_item(world, pos, dropped);
+    if(global.tiles[tile_id].behaviour == TileBehaviour::Tree){
+        world.trees.erase(world_pos_to_int(pos));
+        if(global.elapsed < world.trees.at(world_pos_to_int(pos)).grow_end){
+            return;
+        }
+    }
+    for(int32_t i{}; i < global.loottables[tile_id].rolls; i++){
+        ItemStack dropped = roll_loottable(global.loottables[tile_id]);
+        world_drop_item(world, pos, dropped);
+    }
 }

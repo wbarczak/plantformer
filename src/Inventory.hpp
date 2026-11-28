@@ -8,7 +8,7 @@
 #include "Items.hpp"
 
 struct ItemStack{
-    ItemId item_id = ItemId::Air;
+    ItemId item_id{};
     int32_t count{};
 };
 
@@ -16,8 +16,12 @@ struct Inventory{
     std::array<std::array<ItemStack, INVENTORY_ITEM_COUNT_ON_X_AXIS>, INVENTORY_ITEM_COUNT_ON_Y_AXIS> items;
 };
 
-bool inline stack_valid_item_count(const ItemStack& stack){
+bool inline stack_valid_item_count(ItemStack stack){
     return stack.count > 0 && stack.count <= MAX_STACK_SIZE;
+}
+
+bool inline stack_valid(ItemStack stack){
+    return stack_valid_item_count(stack) || stack.item_id == ItemId::Air;
 }
 
 // Decreases a stack and returns a count of leftover items that could not be removed from it
@@ -93,6 +97,7 @@ Inventory inline make_new_inventory(){
     inv.items[0][1] = {ItemId::TilePlatform, 10};
     inv.items[0][2] = {ItemId::TileSpike, 10};
     inv.items[0][3] = {ItemId::TileCheckpoint, 10};
+    inv.items[0][4] = {ItemId::SeedTileSpike, 10};
 
     return inv;
 }

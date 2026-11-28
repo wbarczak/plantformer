@@ -11,7 +11,6 @@
 #include "../World.hpp"
 #include "../Constants.hpp"
 #include "../gameplay/colisions.hpp"
-#include "../math_helpers.hpp"
 
 static struct GameData{
     World world;
@@ -190,6 +189,27 @@ void game_draw(){
                     }
                     draw(sprite.normal);
                     break;
+                }
+                case TileSpriteType::Tree:{
+                    TreeInfo info = world.trees.at(world_pos_to_int({static_cast<float>(x), static_cast<float>(y)}));
+                    if(global.elapsed < info.grow_start + (info.grow_end - info.grow_start)){
+                        draw(sprite.just_planted);
+                    }
+                    else if(global.elapsed < info.grow_end){
+                        draw(sprite.half_grown);
+                    }
+                    else{
+                        draw(sprite.fully_grown);
+                        Sprite item_sprite = global.assets.mini_icon_sprites[sprite.grown_item];
+                        DrawTexturePro(
+                            item_sprite.tex,
+                            item_sprite.rect,
+                            {x * PIXELS_PER_TILE + .25f, y * PIXELS_PER_TILE + .25f, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON}, 
+                            {},
+                            {},
+                            WHITE
+                        );
+                    }
                 }
                 case TileSpriteType::Attached:{
                     auto is_solid = [&](int32_t test_x, int32_t test_y){

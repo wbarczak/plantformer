@@ -8,6 +8,7 @@ target_sources(plantformer
 PRIVATE
     src/main.cpp
     src/screens/game.cpp
+    src/Loottables.cpp
 )
 
 add_subdirectory(vendor/raylib)

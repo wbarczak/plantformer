@@ -18,6 +18,7 @@ using TileSpriteNormal = Sprite;
 
 enum class TileSpriteType : uint8_t{
     Normal,
+    Tree,
     SpecialTop,
     Attached,
     Checkpoint,
@@ -26,14 +27,15 @@ enum class TileSpriteType : uint8_t{
 struct TileSprite{
     TileSpriteType type{};
     Texture tex{};
-    Rectangle normal{}, top{}, active{}, up{}, down{}, left{}, right{};
+    Rectangle normal{}, top{}, active{}, up{}, down{}, left{}, right{}, just_planted{}, half_grown{}, fully_grown{};
+    ItemId grown_item{};
 };
 
-Rectangle inline make_spritesheet_source_rectangle(float x, float y){
+constexpr Rectangle inline make_spritesheet_source_rectangle(float x, float y){
     return {x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE};
 }
 
-Rectangle inline make_mini_spritesheet_source_rectangle(float x, float y){
+constexpr Rectangle inline make_mini_spritesheet_source_rectangle(float x, float y){
     return {x * PIXELS_PER_MINI_ICON, y * PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON};
 }
 
@@ -58,6 +60,17 @@ Assets inline make_assets(){
         .rect = make_spritesheet_source_rectangle(3, 3),
     };
 
+    auto make_tree_sprite = [&](ItemId item_id){
+        return TileSprite{
+            .type = TileSpriteType::Tree,
+            .tex = assets.spritesheet,
+            .just_planted = make_spritesheet_source_rectangle(3, 0),
+            .half_grown = make_spritesheet_source_rectangle(3, 1),
+            .fully_grown = make_spritesheet_source_rectangle(3, 2),
+            .grown_item = item_id,
+        };
+    };
+
     assets.tile_sprites[TileId::Air] = {};
     assets.tile_sprites[TileId::Dirt] = TileSprite{
         .type = TileSpriteType::SpecialTop,
@@ -65,11 +78,13 @@ Assets inline make_assets(){
         .normal = make_spritesheet_source_rectangle(1, 3),
         .top = make_spritesheet_source_rectangle(1, 2),
     };
+    assets.tile_sprites[TileId::TreeDirt] = make_tree_sprite(ItemId::TileDirt);
     assets.tile_sprites[TileId::Platform] = TileSprite{
         .type = TileSpriteType::Normal,
         .tex = assets.spritesheet,
         .normal = make_spritesheet_source_rectangle(1, 1),
     };
+    assets.tile_sprites[TileId::TreePlatform] = make_tree_sprite(ItemId::TilePlatform);
     assets.tile_sprites[TileId::Spike] = TileSprite{
         .type = TileSpriteType::Attached,
         .tex = assets.spritesheet,
@@ -79,12 +94,14 @@ Assets inline make_assets(){
         .left = make_spritesheet_source_rectangle(0, 3),
         .right = make_spritesheet_source_rectangle(0, 1),
     };
+    assets.tile_sprites[TileId::TreeSpike] = make_tree_sprite(ItemId::TileSpike);
     assets.tile_sprites[TileId::Checkpoint] = TileSprite{
         .type = TileSpriteType::Checkpoint,
         .tex = assets.spritesheet,
         .normal = make_spritesheet_source_rectangle(2, 0),
         .active = make_spritesheet_source_rectangle(2, 1),
     };
+    assets.tile_sprites[TileId::TreeCheckpoint] = make_tree_sprite(ItemId::TileCheckpoint);
 
     assets.item_sprites[ItemId::Air] = {};
     assets.item_sprites[ItemId::TileDirt] = Sprite{
