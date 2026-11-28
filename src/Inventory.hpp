@@ -69,6 +69,9 @@ bool inline stack_add_exact(ItemStack stack, int32_t count = 1){
 
 // If the stacks hold the same items moves as much as possible from stack2 to stack1, returns true if the other stack became empty
 bool inline stack_merge(ItemStack& stack1, ItemStack& stack2){
+    if(stack1.item_id != stack2.item_id || stack1.item_id == ItemId::Air){
+        return false;
+    }
     stack2.count = stack_add_clamped(stack1, stack2.count);
 
     if(stack2.count == 0){

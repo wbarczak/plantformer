@@ -73,6 +73,10 @@ bool inline is_pos_within_world(Vector2 pos){
 void inline world_place_item(World& world, Vector2 pos, ItemStack& stack){
     assert(is_pos_within_world(pos));
 
+    if(world.map[pos.y][pos.x] != TileId::Air){
+        return;
+    }
+
     ItemType type = global.items[stack.item_id].type;
 
     switch(type){

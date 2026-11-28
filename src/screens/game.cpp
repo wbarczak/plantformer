@@ -256,6 +256,9 @@ void game_draw(){
                 };
                 dropped_rect.y += sin(global.elapsed * 4) * 2;
                 DrawTexturePro(sprite.tex, sprite.rect, dropped_rect, DROPPED_STACK_DRAWING_ORIGIN, {}, WHITE);
+                if(dropped.stack.count > 1){
+                    DrawText(std::to_string(dropped.stack.count).c_str(), dropped_rect.x, dropped_rect.y, 8, BLACK);
+                }
             }
         }
     }
