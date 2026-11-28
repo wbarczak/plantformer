@@ -10,22 +10,22 @@
 #include "../Constants.hpp"
 #include "commands.hpp"
 
-void inline colisions_x(const TileMap& map, Entity& entity){
+void inline colisions_x(const TileMap& map, Player& player){
     const auto& tiles = global.tiles;
     
-    Rectangle starting_hurtbox = entity.hurtbox;
-    starting_hurtbox.x += entity.pos.x;
-    starting_hurtbox.y += entity.pos.y;
+    Rectangle starting_hurtbox = PLAYER_HITBOX;
+    starting_hurtbox.x += player.pos.x;
+    starting_hurtbox.y += player.pos.y;
     Rectangle hurtbox = starting_hurtbox;
-    hurtbox.x += entity.vel.x * DT;
+    hurtbox.x += player.vel.x * DT;
 
     if(hurtbox.x < 0){
         hurtbox.x = 0 + SKIN_WIDTH;
-        entity.vel.x = 0;
+        player.vel.x = 0;
     }
     if (hurtbox.x + hurtbox.width > WORLD_WIDTH){
         hurtbox.x = WORLD_WIDTH - hurtbox.width - SKIN_WIDTH;
-        entity.vel.x = 0;
+        player.vel.x = 0;
     }
     
     int32_t start_y = hurtbox.y;
@@ -40,11 +40,11 @@ void inline colisions_x(const TileMap& map, Entity& entity){
         switch(tile.colision){
             case TileColision::Solid:{
                 hurtbox.x = start_x + 1 + SKIN_WIDTH;
-                entity.vel.x = 0;
+                player.vel.x = 0;
                 break;
             }
             case TileColision::Hazard:{
-                respawn(map, entity);
+                respawn(map, player);
                 break;
             }
             case TileColision::Air:
@@ -63,11 +63,11 @@ void inline colisions_x(const TileMap& map, Entity& entity){
         switch(tile.colision){
             case TileColision::Solid:{
                 hurtbox.x = end_x - hurtbox.width - SKIN_WIDTH;
-                entity.vel.x = 0;
+                player.vel.x = 0;
                 break;
             }
             case TileColision::Hazard:{
-                respawn(map, entity);
+                respawn(map, player);
                 break;
             }
             case TileColision::Air:
@@ -76,30 +76,30 @@ void inline colisions_x(const TileMap& map, Entity& entity){
         }
     }
 
-    if(!entity.respawning){
-        entity.pos.x += hurtbox.x - starting_hurtbox.x;
+    if(!player.respawning){
+        player.pos.x += hurtbox.x - starting_hurtbox.x;
     }
 }
 
-void inline colisions_y(const TileMap& map, Entity& entity){
+void inline colisions_y(const TileMap& map, Player& player){
     const auto& tiles = global.tiles;
     
-    Rectangle starting_hurtbox = entity.hurtbox;
-    starting_hurtbox.x += entity.pos.x;
-    starting_hurtbox.y += entity.pos.y;
+    Rectangle starting_hurtbox = PLAYER_HITBOX;
+    starting_hurtbox.x += player.pos.x;
+    starting_hurtbox.y += player.pos.y;
     Rectangle hurtbox = starting_hurtbox;
-    hurtbox.y += entity.vel.y * DT;
+    hurtbox.y += player.vel.y * DT;
 
-    entity.grounded = false;
+    player.grounded = false;
 
     if(hurtbox.y < 0){
         hurtbox.y = 0 + SKIN_WIDTH;
-        //entity.vel.y = 0;
+        //player.vel.y = 0;
     }
     if (hurtbox.y + hurtbox.height > WORLD_HEIGHT){
         hurtbox.y = WORLD_HEIGHT - hurtbox.height - SKIN_WIDTH;
-        entity.vel.y = 0;
-        entity.grounded = true;
+        player.vel.y = 0;
+        player.grounded = true;
     }
 
     int32_t start_x = hurtbox.x;
@@ -114,11 +114,11 @@ void inline colisions_y(const TileMap& map, Entity& entity){
         switch(tile.colision){
             case TileColision::Solid:{
                 hurtbox.y = start_y + 1 + SKIN_WIDTH;
-                //entity.vel.y = 0;
+                //player.vel.y = 0;
                 break;
             }
             case TileColision::Hazard:{
-                respawn(map, entity);
+                respawn(map, player);
                 break;
             }
             case TileColision::Air:
@@ -136,8 +136,8 @@ void inline colisions_y(const TileMap& map, Entity& entity){
 
         auto ground_colision = [&]{
             hurtbox.y = end_y - hurtbox.height - SKIN_WIDTH;
-            entity.vel.y = 0;
-            entity.grounded = true;
+            player.vel.y = 0;
+            player.grounded = true;
         };
 
         switch(tile.colision){
@@ -146,7 +146,7 @@ void inline colisions_y(const TileMap& map, Entity& entity){
                 break;
             }
             case TileColision::Hazard:{
-                respawn(map, entity);
+                respawn(map, player);
                 break;
             }
             case TileColision::Platform:{
@@ -163,7 +163,7 @@ void inline colisions_y(const TileMap& map, Entity& entity){
         }
     }
 
-    if(!entity.respawning){
-        entity.pos.y += hurtbox.y - starting_hurtbox.y;
+    if(!player.respawning){
+        player.pos.y += hurtbox.y - starting_hurtbox.y;
     }
 }

@@ -16,10 +16,9 @@ struct Position{
     int32_t x{}, y{};
 };
 
-struct Entity{
+struct Player{
     Vector2 pos{50, 40};
     Vector2 vel{};
-    Rectangle hurtbox{-.25, -.75, .5, .75};
     Position spawnpoint;
     bool grounded = false;
     bool facing_left = false;
@@ -48,7 +47,7 @@ struct World{
     DroppedMap dropped;
     
     Inventory inv;
-    Entity player;
+    Player player;
 };
 
 World inline make_new_world(){

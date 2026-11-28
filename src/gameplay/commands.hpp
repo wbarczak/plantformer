@@ -3,14 +3,14 @@
 #include "../World.hpp"
 #include "../Constants.hpp"
 
-void inline respawn(const TileMap& map, Entity& entity){
-    entity.respawning = true;
-    if(map[entity.spawnpoint.y][entity.spawnpoint.x] == TileId::Checkpoint){
-        entity.pos.x = entity.spawnpoint.x + .5;
-        entity.pos.y = entity.spawnpoint.y + 1 - SKIN_WIDTH;
+void inline respawn(const TileMap& map, Player& player){
+    player.respawning = true;
+    if(map[player.spawnpoint.y][player.spawnpoint.x] == TileId::Checkpoint){
+        player.pos.x = player.spawnpoint.x + .5;
+        player.pos.y = player.spawnpoint.y + 1 - SKIN_WIDTH;
     }
     else{
-        entity.pos = {};
+        player.pos = {};
     }
-    entity.vel = {};
+    player.vel = {};
 }

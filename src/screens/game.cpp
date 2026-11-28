@@ -92,9 +92,9 @@ void game_update(){
     bool could_be_platforms_under_player = world.player.grounded && world.player.pos.y + SKIN_WIDTH < WORLD_HEIGHT;
     bool platforms_under_player{};
     if (could_be_platforms_under_player){
-        const float y_position = world.player.pos.y + world.player.hurtbox.y + world.player.hurtbox.height + SKIN_WIDTH;
-        auto& tile1 = global.tiles[world.map[y_position][world.player.pos.x + world.player.hurtbox.x]];
-        auto& tile2 = global.tiles[world.map[y_position][world.player.pos.x + world.player.hurtbox.x + world.player.hurtbox.width]];
+        const float y_position = world.player.pos.y + PLAYER_HITBOX.y + PLAYER_HITBOX.height + SKIN_WIDTH;
+        auto& tile1 = global.tiles[world.map[y_position][world.player.pos.x + PLAYER_HITBOX.x]];
+        auto& tile2 = global.tiles[world.map[y_position][world.player.pos.x + PLAYER_HITBOX.x + PLAYER_HITBOX.width]];
         
         platforms_under_player = (tile1.colision == TileColision::Air || tile1.colision == TileColision::Platform)
             && (tile2.colision == TileColision::Air || tile2.colision == TileColision::Platform);
