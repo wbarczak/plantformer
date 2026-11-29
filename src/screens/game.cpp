@@ -90,6 +90,20 @@ void game_update(){
             clicked_inv = true;
         }
     }
+    if(input.mouse.x <= slot_rect.x + slot_rect.width && input.mouse.y <= slot_rect.y + slot_rect.height){
+        clicked_inv = true;
+    }
+
+    if(!clicked_inv && game.inv_on && game.mouse.item_id != ItemId::Air){
+        Vector2 drop_pos = world.player.pos;
+        drop_pos.x += world.player.facing_left? -1 : 1;
+        if(input.right_click){
+            world_drop_some_item(world, drop_pos, game.mouse, 1);
+        }
+        else if(input.left_click){
+            world_drop_item(world, drop_pos, game.mouse);
+        }
+    }
 
     Vector2 cursor_tile_pos = (input.mouse - game.cam.offset + game.cam.target) / PIXELS_PER_TILE;
     if(input.break_held && !clicked_inv && !game.inv_on){
@@ -337,6 +351,10 @@ void game_draw(){
     Sprite mouse_sprite = global.assets.item_sprites[game.mouse.item_id];
     Rectangle mouse_rect{global.input.mouse.x, global.input.mouse.y, PIXELS_PER_TILE, PIXELS_PER_TILE};
     DrawTexturePro(mouse_sprite.tex, mouse_sprite.rect, mouse_rect, {}, {}, WHITE);
+    if(global.items[game.mouse.item_id].type == ItemType::Seed){
+        Sprite mini_sprite = global.assets.mini_icon_sprites[global.items[game.mouse.item_id].tree_drop];
+        DrawTexturePro(mini_sprite.tex, mini_sprite.rect, {mouse_rect.x + .25f * PIXELS_PER_TILE, mouse_rect.y + .25f * PIXELS_PER_TILE, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON}, {}, {}, WHITE);
+    }
     if(game.mouse.item_id != ItemId::Air){
         DrawText(std::to_string(game.mouse.count).c_str(), mouse_rect.x, mouse_rect.y, 8, BLACK);
     }

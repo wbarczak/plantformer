@@ -121,7 +121,9 @@ void inline world_place_item(World& world, Vector2 pos, ItemStack& stack){
 
 // Drops as much of an item as it can into a specified position in the world, returns if it dropped everything
 bool inline world_drop_item(World& world, Vector2 pos, ItemStack& stack){
-    assert(is_pos_within_world(pos));
+    if(!is_pos_within_world(pos)){
+        return false;
+    }
     auto& dropped = world.dropped[pos.y][pos.x];
 
     for(auto& [dropped_stack, _] : dropped){
@@ -143,6 +145,16 @@ bool inline world_drop_item(World& world, Vector2 pos, ItemStack& stack){
     }
 
     return false;
+}
+
+bool inline world_drop_some_item(World& world, Vector2 pos, ItemStack& stack, int32_t count){
+    ItemStack to_drop{};
+    stack_move_some(to_drop, stack, count);
+    if(!world_drop_item(world, pos, to_drop)){
+        stack_merge(stack, to_drop);
+        return false;
+    }
+    return true;
 }
 
 void inline world_break_tile(World& world, Vector2 pos){
