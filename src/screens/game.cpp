@@ -306,6 +306,10 @@ void game_draw(){
             if(&item == &world.inv.items[0][game.selected]){
                 DrawRectangleLinesEx(slot_dest, 1, WHITE);
             }
+            if(global.items[item.item_id].type == ItemType::Seed){
+                Sprite mini_sprite = global.assets.mini_icon_sprites[global.items[item.item_id].tree_drop];
+                DrawTexturePro(mini_sprite.tex, mini_sprite.rect, {slot_dest.x + .25f * PIXELS_PER_TILE, slot_dest.y + .25f * PIXELS_PER_TILE, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON}, {}, {}, WHITE);
+            }
             if(item.item_id != ItemId::Air){
                 DrawText(std::to_string(item.count).c_str(), slot_dest.x, slot_dest.y, 8, BLACK);
             }

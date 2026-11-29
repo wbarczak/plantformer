@@ -97,7 +97,6 @@ Inventory inline make_new_inventory(){
     inv.items[0][1] = {ItemId::TilePlatform, 10};
     inv.items[0][2] = {ItemId::TileSpike, 10};
     inv.items[0][3] = {ItemId::TileCheckpoint, 10};
-    inv.items[0][4] = {ItemId::SeedTileSpike, 10};
 
     return inv;
 }
