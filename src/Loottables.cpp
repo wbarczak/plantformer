@@ -1,16 +1,29 @@
 #include "Loottables.hpp"
 #include "Global.hpp"
+#include "Inventory.hpp"
+#include "StackVector.hpp"
+#include <random>
 
-ItemStack roll_loottable(const LootTable& ltb){
-    std::uniform_int_distribution<> dist(0, ltb.weights_total - 1);
-    int32_t weights_done{}, number = dist(global.rng);
-    for(auto& chance : ltb.chances){
-        weights_done += chance.weight;
-        if(weights_done < number){
-            std::uniform_int_distribution<> dist2(chance.min, chance.max);
-            return ItemStack{chance.item, dist2(global.rng)};
+LoottableResults roll_loottable(const Loottable& ltb){
+    LoottableResults results;
+
+    for(auto& pool : ltb){
+        std::uniform_int_distribution<> pool_dist(0, pool.weights_total - 1);
+
+        for(int32_t roll{}; roll < pool.rolls; roll++){
+            int32_t weights_so_far{}, rolled_weight = pool_dist(global.rng);
+
+            for(auto& entry : pool.entries){
+                weights_so_far += entry.weight;
+
+                if(weights_so_far > rolled_weight){
+                    std::uniform_int_distribution<> item_dist(entry.min, entry.max);
+                    stack_vector_add(results, ItemStack{entry.item_id, item_dist(global.rng)});
+                    break;
+                }
+            }
         }
     }
 
-    return {};
+    return results;
 }

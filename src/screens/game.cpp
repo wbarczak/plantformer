@@ -191,12 +191,15 @@ void game_draw(){
                     break;
                 }
                 case TileSpriteType::Tree:{
-                    TreeInfo info = world.trees.at(world_pos_to_int({static_cast<float>(x), static_cast<float>(y)}));
-                    if(global.elapsed < info.grow_start + (info.grow_end - info.grow_start)){
+                    TreeInfo info = world.trees[y][x];
+                    if(global.elapsed < info.grow_start + (info.grow_end - info.grow_start) / 3.f){
                         draw(sprite.just_planted);
                     }
-                    else if(global.elapsed < info.grow_end){
+                    else if(global.elapsed < info.grow_start + (info.grow_end - info.grow_start) / 3.f * 2.f){
                         draw(sprite.half_grown);
+                    }
+                    else if(global.elapsed < info.grow_start + info.grow_end - info.grow_start){
+                        draw(sprite.fully_grown);
                     }
                     else{
                         draw(sprite.fully_grown);
@@ -204,7 +207,7 @@ void game_draw(){
                         DrawTexturePro(
                             item_sprite.tex,
                             item_sprite.rect,
-                            {x * PIXELS_PER_TILE + .25f, y * PIXELS_PER_TILE + .25f, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON}, 
+                            {(x + .25f) * PIXELS_PER_TILE, (y + .25f) * PIXELS_PER_TILE, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON}, 
                             {},
                             {},
                             WHITE

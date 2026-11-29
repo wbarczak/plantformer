@@ -28,7 +28,7 @@ struct Player{
 };
 
 struct DroppedItem{
-    ItemId item_id = ItemId::Air;
+    ItemId item_id{};
     Vector2 position{};
 };
 
@@ -49,10 +49,12 @@ struct TreeInfo{
     float grow_end{};
 };
 
+using TreeMap = std::array<std::array<TreeInfo, WORLD_WIDTH>, WORLD_HEIGHT>;
+
 struct World{
     TileMap map;
     DroppedMap dropped;
-    std::unordered_map<int32_t, TreeInfo> trees;
+    TreeMap trees;
     
     Inventory inv;
     Player player;
@@ -63,10 +65,6 @@ TreeInfo inline make_tree_info(float time_to_grow){
     info.grow_start = global.elapsed;
     info.grow_end = global.elapsed + time_to_grow;
     return info;
-}
-
-int32_t inline world_pos_to_int(Vector2 pos){
-    return static_cast<int32_t>(pos.y) * WINDOW_WIDTH + static_cast<int32_t>(pos.x);
 }
 
 World inline make_new_world(){
@@ -113,7 +111,7 @@ void inline world_place_item(World& world, Vector2 pos, ItemStack& stack){
             tile_id = global.items[stack.item_id].seed_of;
             if(stack_remove_exact(stack)){
                 world.map[pos.y][pos.x] = tile_id;
-                world.trees[world_pos_to_int(pos)] = make_tree_info(30);
+                world.trees[pos.y][pos.x] = make_tree_info(5);
             }
             break;
         case ItemType::Dummy:
@@ -154,16 +152,16 @@ void inline world_break_tile(World& world, Vector2 pos){
     if(tile_id == TileId::Air){
         return;
     }
+
     world.map[pos.y][pos.x] = {};
 
-    if(global.tiles[tile_id].behaviour == TileBehaviour::Tree){
-        world.trees.erase(world_pos_to_int(pos));
-        if(global.elapsed < world.trees.at(world_pos_to_int(pos)).grow_end){
-            return;
-        }
+    auto grow_end = world.trees[pos.y][pos.x].grow_end;
+    if(global.tiles[tile_id].behaviour == TileBehaviour::Tree && global.elapsed < grow_end){
+        return;
     }
-    for(int32_t i{}; i < global.loottables[tile_id].rolls; i++){
-        ItemStack dropped = roll_loottable(global.loottables[tile_id]);
-        world_drop_item(world, pos, dropped);
+
+    auto dropped = roll_loottable(global.loottables[tile_id]);
+    for(auto& stack : dropped){
+        world_drop_item(world, pos, stack);
     }
 }

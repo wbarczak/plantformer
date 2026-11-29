@@ -1,40 +1,69 @@
 #pragma once
 
-#include <array>
-#include <random>
-
+#include "Constants.hpp"
 #include "EnumArray.hpp"
 #include "Inventory.hpp"
 #include "TileId.hpp"
 #include "ItemId.hpp"
+#include "StackVector.hpp"
 
-struct Chances{
-    ItemId item{};
-    int32_t weight{};
-    int32_t min{};
-    int32_t max{};
+struct Entry{
+    ItemId item_id{};
+    int32_t weight = 1, min = 1, max = 1;
 };
 
-struct LootTable{
-    std::array<Chances, 10> chances;
-    int32_t rolls = 1;
-    int32_t weights_total{};
+struct Pool{
+    StackVector<Entry, LOOTTABLE_MAX_POOL_ENTRIES> entries;
+    int32_t rolls = 1, weights_total{};
 };
 
-using LootTables = EnumArray<TileId, LootTable, TILE_COUNT>;
+using Loottable = StackVector<Pool, LOOTTABLE_MAX_POOLS>;
 
-LootTable inline make_tile_loottable(ItemId tile, ItemId seed){
-    return LootTable{{Chances{tile, 1, 1, 1}, Chances{seed, 1, 1, 1}}};
+using Loottables = EnumArray<TileId, Loottable, TILE_COUNT>;
+
+using LoottableResults = StackVector<ItemStack, LOOTTABLE_MAX_RESULTS>;
+
+void inline pool_calculate_total_weights(Pool& pool){
+    pool.weights_total = {};
+    for(auto& entry : pool.entries){
+        pool.weights_total += entry.weight;
+    }
 }
 
-LootTable inline make_tree_loottable(ItemId tile, ItemId seed){
-    return LootTable{{Chances{tile, 5, 1, 1}, Chances{seed, 1, 1, 1}}};
+Loottable inline make_tile_loottable(ItemId tile, ItemId seed){
+    Loottable ltb;
+
+    Pool pool;
+    stack_vector_add(pool.entries, Entry{tile});
+    stack_vector_add(pool.entries, Entry{seed});
+
+    pool_calculate_total_weights(pool);
+
+    stack_vector_add(ltb, pool);
+
+    return ltb;
 }
 
-LootTables inline make_loottables(){
-    LootTables ltb;
+Loottable inline make_tree_loottable(ItemId tile, ItemId seed){
+    Loottable ltb;
 
-    ltb.data.fill({});
+    Pool item_pool;
+    stack_vector_add(item_pool.entries, Entry{.item_id = tile, .min = 2, .max = 5,});
+    pool_calculate_total_weights(item_pool);
+
+    Pool seed_pool;
+    stack_vector_add(seed_pool.entries, Entry{seed});
+    stack_vector_add(seed_pool.entries, Entry{ItemId::Air});
+    pool_calculate_total_weights(seed_pool);
+
+    stack_vector_add(ltb, item_pool);
+    stack_vector_add(ltb, seed_pool);
+
+    return ltb;
+}
+
+Loottables inline make_loottables(){
+    Loottables ltb;
 
     ltb[TileId::Air] = {};
     ltb[TileId::Dirt] = make_tile_loottable(ItemId::TileDirt, ItemId::SeedTileDirt);
@@ -42,17 +71,17 @@ LootTables inline make_loottables(){
     ltb[TileId::Platform] = make_tile_loottable(ItemId::TilePlatform, ItemId::SeedTilePlatform);
     ltb[TileId::TreePlatform] = make_tree_loottable(ItemId::TilePlatform, ItemId::SeedTilePlatform);
     ltb[TileId::Spike] = make_tile_loottable(ItemId::TileSpike, ItemId::SeedTileSpike);
-    ltb[TileId::TreeSpike] = make_tile_loottable(ItemId::TileSpike, ItemId::SeedTileSpike);
+    ltb[TileId::TreeSpike] = make_tree_loottable(ItemId::TileSpike, ItemId::SeedTileSpike);
     ltb[TileId::Checkpoint] = make_tile_loottable(ItemId::TileCheckpoint, ItemId::SeedTileCheckpoint);
-    ltb[TileId::TreeCheckpoint] = make_tile_loottable(ItemId::TileCheckpoint, ItemId::SeedTileCheckpoint);
+    ltb[TileId::TreeCheckpoint] = make_tree_loottable(ItemId::TileCheckpoint, ItemId::SeedTileCheckpoint);
 
     for(auto& loot : ltb.data){
-        for(auto& chances : loot.chances){
-            loot.weights_total += chances.weight;
+        for(auto& pool : loot){
+            pool_calculate_total_weights(pool);
         }
     }
 
     return ltb;
 }
 
-ItemStack roll_loottable(const LootTable& ltb);
+LoottableResults roll_loottable(const Loottable& ltb);
