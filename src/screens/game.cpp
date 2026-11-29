@@ -71,8 +71,20 @@ void game_update(){
                 if(!game.inv_on){
                     game.selected = which_x;
                 }
+                else if(world.inv.items[which_y][which_x].item_id == game.mouse.item_id){
+                    stack_merge(world.inv.items[which_y][which_x], game.mouse);
+                }
                 else{
                     std::swap(game.mouse, world.inv.items[which_y][which_x]);
+                }
+            }
+            else if(input.right_click){
+                if(game.mouse.item_id == ItemId::Air){
+                    const int32_t half = world.inv.items[which_y][which_x].count / 2;
+                    stack_move_some(game.mouse, world.inv.items[which_y][which_x], half);
+                }
+                else{
+                    stack_move_some(world.inv.items[which_y][which_x], game.mouse, 1);
                 }
             }
             clicked_inv = true;
@@ -80,10 +92,10 @@ void game_update(){
     }
 
     Vector2 cursor_tile_pos = (input.mouse - game.cam.offset + game.cam.target) / PIXELS_PER_TILE;
-    if(input.break_held && !clicked_inv){
+    if(input.break_held && !clicked_inv && !game.inv_on){
         world_break_tile(world, cursor_tile_pos);
     }
-    else if(input.place_held && !clicked_inv){
+    else if(input.place_held && !clicked_inv && !game.inv_on){
         ItemStack& selected_item = world.inv.items[TOOLBAR_INVENTORY_ROW][game.selected];
         world_place_item(world, cursor_tile_pos, selected_item);
     }

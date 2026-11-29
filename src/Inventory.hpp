@@ -5,6 +5,7 @@
 #include <utility>
 
 #include "Constants.hpp"
+#include "ItemId.hpp"
 #include "Items.hpp"
 
 struct ItemStack{
@@ -26,7 +27,7 @@ bool inline stack_valid(ItemStack stack){
 
 // Decreases a stack and returns a count of leftover items that could not be removed from it
 int32_t inline stack_remove_clamped(ItemStack& stack, int32_t count = 1){
-    assert(stack.item_id != ItemId::Air && stack_valid_item_count(stack));
+    assert(stack.item_id != ItemId::Air);
 
     if(stack.count <= count){
         count -= stack.count;
@@ -49,8 +50,8 @@ bool inline stack_remove_exact(ItemStack& stack, int32_t count = 1){
 }
 
 // Increases a stack and returns a count of leftover items that could not be added to it
-int32_t inline stack_add_clamped(ItemStack& stack, int32_t count = 1){
-    assert(stack.item_id != ItemId::Air && stack_valid_item_count(stack));
+int32_t inline stack_add_clamped(ItemStack& stack, int32_t count){
+    assert(stack.item_id != ItemId::Air);
 
     const int32_t free = MAX_STACK_SIZE - stack.count;
     if(free >= count){
@@ -63,9 +64,9 @@ int32_t inline stack_add_clamped(ItemStack& stack, int32_t count = 1){
 }
 
 // Attempts to increase a stack, returns if it could
-bool inline stack_add_exact(ItemStack stack, int32_t count = 1){
+bool inline stack_add_exact(ItemStack& stack, int32_t count){
     if(MAX_STACK_SIZE - stack.count >= count){
-        stack_add_clamped(stack);
+        stack_add_clamped(stack, 1);
         return true;
     }
     return false;
@@ -77,6 +78,27 @@ bool inline stack_merge(ItemStack& stack1, ItemStack& stack2){
         return false;
     }
     stack2.count = stack_add_clamped(stack1, stack2.count);
+
+    if(stack2.count == 0){
+        stack2 = {};
+        return true;
+    }
+
+    return false;
+}
+
+// If the stacks hold the same items moves a specified amount from stack2 to stack1, returns if the whole amount was moved
+bool inline stack_move_some(ItemStack& stack1, ItemStack& stack2, int32_t count){
+    bool can_move = ((stack1.item_id == stack2.item_id && stack1.item_id != ItemId::Air)
+        || (stack1.item_id == ItemId::Air && stack2.item_id != ItemId::Air))
+        && stack2.count >= count;
+    if(!can_move){
+        return false;
+    }
+
+    stack1.item_id = stack2.item_id;
+    const int32_t leftover = stack_add_clamped(stack1, count);
+    stack2.count -= count - leftover;
 
     if(stack2.count == 0){
         stack2 = {};
