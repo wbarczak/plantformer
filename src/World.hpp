@@ -10,7 +10,6 @@
 #include "Constants.hpp"
 #include "Global.hpp"
 #include "Items.hpp"
-#include "Loottables.hpp"
 #include "Tiles.hpp"
 #include "Inventory.hpp"
 
@@ -82,13 +81,13 @@ World inline make_new_world(){
     return world;
 }
 
-bool inline is_pos_within_world(Vector2 pos){
+bool inline world_contains_position(Vector2 pos){
     return pos.x >= 0 && pos.y >= 0 && pos.x < WORLD_WIDTH && pos.y < WORLD_HEIGHT;
 }
 
 // Places an item if it can be
 void inline world_place_item(World& world, Vector2 pos, ItemStack& stack){
-    assert(is_pos_within_world(pos));
+    assert(world_contains_position(pos));
 
     if(world.map[pos.y][pos.x] != TileId::Air){
         return;
@@ -107,13 +106,30 @@ void inline world_place_item(World& world, Vector2 pos, ItemStack& stack){
                 world.map[pos.y][pos.x] = tile_id;
             }
             break;
-        case ItemType::Seed:
+        case ItemType::Seed:{
             tile_id = global.items[stack.item_id].seed_of;
+            const int32_t ground_y = pos.y + 1;
+
+
+            if(ground_y < WORLD_HEIGHT){
+                Tile ground = global.tiles[world.map[ground_y][pos.x]];
+                
+                switch(ground.colision){
+                    case TileColision::Air:
+                        return;
+                    case TileColision::Solid:
+                    case TileColision::Platform:
+                    case TileColision::Hazard:
+                        break;
+                }
+            }
+
             if(stack_remove_exact(stack)){
                 world.map[pos.y][pos.x] = tile_id;
                 world.trees[pos.y][pos.x] = make_tree_info(5);
             }
             break;
+        }
         case ItemType::Dummy:
             return;
     };
@@ -121,7 +137,7 @@ void inline world_place_item(World& world, Vector2 pos, ItemStack& stack){
 
 // Drops as much of an item as it can into a specified position in the world, returns if it dropped everything
 bool inline world_drop_item(World& world, Vector2 pos, ItemStack& stack){
-    if(!is_pos_within_world(pos)){
+    if(!world_contains_position(pos)){
         return false;
     }
     auto& dropped = world.dropped[pos.y][pos.x];
@@ -158,7 +174,7 @@ bool inline world_drop_some_item(World& world, Vector2 pos, ItemStack& stack, in
 }
 
 void inline world_break_tile(World& world, Vector2 pos){
-    assert(is_pos_within_world(pos));
+    assert(world_contains_position(pos));
 
     TileId tile_id = world.map[pos.y][pos.x];
     if(tile_id == TileId::Air){
@@ -172,7 +188,7 @@ void inline world_break_tile(World& world, Vector2 pos){
         return;
     }
 
-    auto dropped = roll_loottable(global.loottables[tile_id]);
+    auto dropped = roll_loot_table(global.loot[tile_id]);
     for(auto& stack : dropped){
         world_drop_item(world, pos, stack);
     }

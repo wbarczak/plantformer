@@ -7,7 +7,7 @@
 #include "Tiles.hpp"
 #include "Input.hpp"
 #include "Items.hpp"
-#include "Loottables.hpp"
+#include "LootTables.hpp"
 
 inline struct Global{
     Assets assets;
@@ -19,7 +19,7 @@ inline struct Global{
     Tiles tiles;
     Items items;
 
-    Loottables loottables;
+    LootTables loot;
 
     Input input;
 
@@ -33,7 +33,7 @@ void inline init_global(){
     global.screens = make_screens();
     global.tiles = make_tiles();
     global.items = make_items();
-    global.loottables = make_loottables();
+    global.loot = make_loot_tables();
 
     global.rng.seed(std::random_device{}());
 }

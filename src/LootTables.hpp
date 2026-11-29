@@ -17,11 +17,11 @@ struct Pool{
     int32_t rolls = 1, weights_total{};
 };
 
-using Loottable = StackVector<Pool, LOOTTABLE_MAX_POOLS>;
+using LootTable = StackVector<Pool, LOOTTABLE_MAX_POOLS>;
 
-using Loottables = EnumArray<TileId, Loottable, TILE_COUNT>;
+using LootTables = EnumArray<TileId, LootTable, TILE_COUNT>;
 
-using LoottableResults = StackVector<ItemStack, LOOTTABLE_MAX_RESULTS>;
+using LootTableResults = StackVector<ItemStack, LOOTTABLE_MAX_RESULTS>;
 
 void inline pool_calculate_total_weights(Pool& pool){
     pool.weights_total = {};
@@ -30,8 +30,8 @@ void inline pool_calculate_total_weights(Pool& pool){
     }
 }
 
-Loottable inline make_tile_loottable(ItemId tile, ItemId seed){
-    Loottable ltb;
+LootTable inline make_tile_loottable(ItemId tile, ItemId seed){
+    LootTable ltb;
 
     Pool pool;
     stack_vector_add(pool.entries, Entry{tile});
@@ -44,8 +44,8 @@ Loottable inline make_tile_loottable(ItemId tile, ItemId seed){
     return ltb;
 }
 
-Loottable inline make_tree_loottable(ItemId tile, ItemId seed){
-    Loottable ltb;
+LootTable inline make_tree_loottable(ItemId tile, ItemId seed){
+    LootTable ltb;
 
     Pool item_pool;
     stack_vector_add(item_pool.entries, Entry{.item_id = tile, .min = 2, .max = 5,});
@@ -62,8 +62,8 @@ Loottable inline make_tree_loottable(ItemId tile, ItemId seed){
     return ltb;
 }
 
-Loottables inline make_loottables(){
-    Loottables ltb;
+LootTables inline make_loot_tables(){
+    LootTables ltb;
 
     ltb[TileId::Air] = {};
     ltb[TileId::Dirt] = make_tile_loottable(ItemId::TileDirt, ItemId::SeedTileDirt);
@@ -84,4 +84,4 @@ Loottables inline make_loottables(){
     return ltb;
 }
 
-LoottableResults roll_loottable(const Loottable& ltb);
+LootTableResults roll_loot_table(const LootTable& ltb);

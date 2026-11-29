@@ -1,11 +1,11 @@
-#include "Loottables.hpp"
+#include "LootTables.hpp"
 #include "Global.hpp"
 #include "Inventory.hpp"
 #include "StackVector.hpp"
 #include <random>
 
-LoottableResults roll_loottable(const Loottable& ltb){
-    LoottableResults results;
+LootTableResults roll_loot_table(const LootTable& ltb){
+    LootTableResults results;
 
     for(auto& pool : ltb){
         std::uniform_int_distribution<> pool_dist(0, pool.weights_total - 1);
