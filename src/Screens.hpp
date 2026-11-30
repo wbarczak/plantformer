@@ -3,7 +3,7 @@
 #include <cstdlib>
 
 #include "EnumArray.hpp"
-#include "screens/game.hpp"
+#include "game.hpp"
 
 struct Screen{
     void (*on_enter)() = nullptr;

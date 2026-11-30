@@ -7,11 +7,11 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "../Global.hpp"
-#include "../World.hpp"
-#include "../Constants.hpp"
-#include "../math_helpers.hpp"
-#include "../Inventory.hpp"
+#include "Global.hpp"
+#include "World.hpp"
+#include "Constants.hpp"
+#include "math_helpers.hpp"
+#include "Inventory.hpp"
 
 static struct GameData{
     World world;
@@ -244,6 +244,7 @@ void game_draw(){
                             WHITE
                         );
                     }
+                    break;
                 }
                 case TileSpriteType::Attached:{
                     auto is_solid = [&](int32_t test_x, int32_t test_y){
