@@ -41,10 +41,17 @@ void inline colisions_x(const TileMap& map, Player& player){
             case TileColision::Solid:{
                 hurtbox.x = start_x + 1 + SKIN_WIDTH;
                 player.vel.x = 0;
-                break;
-            }
-            case TileColision::Hazard:{
-                respawn(map, player);
+
+                switch(tile.type){
+                    case TileType::None:
+                    case TileType::Tree:
+                    case TileType::Checkpoint:
+                        break;
+                    case TileType::Hazard:
+                        respawn(map, player);
+                        break;
+                }
+
                 break;
             }
             case TileColision::Air:
@@ -64,10 +71,17 @@ void inline colisions_x(const TileMap& map, Player& player){
             case TileColision::Solid:{
                 hurtbox.x = end_x - hurtbox.width - SKIN_WIDTH;
                 player.vel.x = 0;
-                break;
-            }
-            case TileColision::Hazard:{
-                respawn(map, player);
+
+                switch(tile.type){
+                    case TileType::None:
+                    case TileType::Tree:
+                    case TileType::Checkpoint:
+                        break;
+                    case TileType::Hazard:
+                        respawn(map, player);
+                        break;
+                }
+
                 break;
             }
             case TileColision::Air:
@@ -115,10 +129,17 @@ void inline colisions_y(const TileMap& map, Player& player){
             case TileColision::Solid:{
                 hurtbox.y = start_y + 1 + SKIN_WIDTH;
                 //player.vel.y = 0;
-                break;
-            }
-            case TileColision::Hazard:{
-                respawn(map, player);
+
+                switch(tile.type){
+                    case TileType::None:
+                    case TileType::Tree:
+                    case TileType::Checkpoint:
+                        break;
+                    case TileType::Hazard:
+                        respawn(map, player);
+                        break;
+                }
+
                 break;
             }
             case TileColision::Air:
@@ -143,10 +164,17 @@ void inline colisions_y(const TileMap& map, Player& player){
         switch(tile.colision){
             case TileColision::Solid:{
                 ground_colision();
-                break;
-            }
-            case TileColision::Hazard:{
-                respawn(map, player);
+
+                switch(tile.type){
+                    case TileType::None:
+                    case TileType::Tree:
+                    case TileType::Checkpoint:
+                        break;
+                    case TileType::Hazard:
+                        respawn(map, player);
+                        break;
+                }
+
                 break;
             }
             case TileColision::Platform:{
@@ -154,6 +182,16 @@ void inline colisions_y(const TileMap& map, Player& player){
                     break;
                 }
                 if(floor(hurtbox.y + hurtbox.height) > floor(starting_hurtbox.y + starting_hurtbox.height)){
+                    switch(tile.type){
+                        case TileType::None:
+                        case TileType::Tree:
+                        case TileType::Checkpoint:
+                            break;
+                        case TileType::Hazard:
+                            respawn(map, player);
+                            break;
+                    }
+
                     ground_colision();
                 }
                 break;

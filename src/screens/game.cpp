@@ -170,7 +170,7 @@ void game_update(){
     Position player_position;
     player_position.x = world.player.pos.x;
     player_position.y = world.player.pos.y - SKIN_WIDTH;
-    if (world.map[player_position.y][player_position.x] == TileId::Checkpoint){
+    if (global.tiles[world.map[player_position.y][player_position.x]].type == TileType::Checkpoint){
         world.player.spawnpoint = player_position;
     }
 

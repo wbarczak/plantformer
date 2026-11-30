@@ -119,7 +119,6 @@ void inline world_place_item(World& world, Vector2 pos, ItemStack& stack){
                         return;
                     case TileColision::Solid:
                     case TileColision::Platform:
-                    case TileColision::Hazard:
                         break;
                 }
             }
@@ -184,7 +183,7 @@ void inline world_break_tile(World& world, Vector2 pos){
     world.map[pos.y][pos.x] = {};
 
     auto grow_end = world.trees[pos.y][pos.x].grow_end;
-    if(global.tiles[tile_id].behaviour == TileBehaviour::Tree && global.elapsed < grow_end){
+    if(global.tiles[tile_id].type == TileType::Tree && global.elapsed < grow_end){
         return;
     }
 
