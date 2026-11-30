@@ -1,8 +1,6 @@
 #include <algorithm>
 #include <cstdlib>
 #include <cmath>
-#include <exception>
-#include <iostream>
 
 #include <raylib.h>
 #include <raymath.h>
