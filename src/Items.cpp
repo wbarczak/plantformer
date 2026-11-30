@@ -8,26 +8,26 @@ Items make_items(){
     Items items;
 
     items[ItemId::Air] = {};
-    items[ItemId::TileDirt] = Item{
+    items[ItemId::Dirt] = Item{
         .type = ItemType::Tile,
         .tile = TileId::Dirt,
     };
-    items[ItemId::SeedTileDirt] = make_seed(TileId::TreeDirt, ItemId::TileDirt);
-    items[ItemId::TilePlatform] = Item{
+    items[ItemId::SeedDirt] = make_seed(TileId::TreeDirt, ItemId::Dirt);
+    items[ItemId::Platform] = Item{
         .type = ItemType::Tile,
         .tile = TileId::Platform,
     };
-    items[ItemId::SeedTilePlatform] = make_seed(TileId::TreePlatform, ItemId::TilePlatform);
-    items[ItemId::TileSpike] = Item{
+    items[ItemId::SeedPlatform] = make_seed(TileId::TreePlatform, ItemId::Platform);
+    items[ItemId::Spike] = Item{
         .type = ItemType::Tile,
         .tile = TileId::Spike,
     };
-    items[ItemId::SeedTileSpike] = make_seed(TileId::TreeSpike, ItemId::TileSpike);
-    items[ItemId::TileCheckpoint] = Item{
+    items[ItemId::SeedSpike] = make_seed(TileId::TreeSpike, ItemId::Spike);
+    items[ItemId::Checkpoint] = Item{
         .type = ItemType::Tile,
         .tile = TileId::Checkpoint,
     };
-    items[ItemId::SeedTileCheckpoint] = make_seed(TileId::TreeCheckpoint, ItemId::TileCheckpoint);
+    items[ItemId::SeedCheckpoint] = make_seed(TileId::TreeCheckpoint, ItemId::Checkpoint);
 
     return items;
 }

@@ -44,7 +44,7 @@ Assets make_assets(){
             }
         },
     };
-    assets.tile_sprites[TileId::TreeDirt] = make_tree_sprite(ItemId::TileDirt);
+    assets.tile_sprites[TileId::TreeDirt] = make_tree_sprite(ItemId::Dirt);
     assets.tile_sprites[TileId::Platform] = TileSprite{
         .type = TileSpriteType::Normal,
         .tex = assets.spritesheet,
@@ -52,7 +52,7 @@ Assets make_assets(){
             .normal = make_spritesheet_source_rectangle(1, 1)
         },
     };
-    assets.tile_sprites[TileId::TreePlatform] = make_tree_sprite(ItemId::TilePlatform);
+    assets.tile_sprites[TileId::TreePlatform] = make_tree_sprite(ItemId::Platform);
     assets.tile_sprites[TileId::Spike] = TileSprite{
         .type = TileSpriteType::Attached,
         .tex = assets.spritesheet,
@@ -66,7 +66,7 @@ Assets make_assets(){
             }
         },
     };
-    assets.tile_sprites[TileId::TreeSpike] = make_tree_sprite(ItemId::TileSpike);
+    assets.tile_sprites[TileId::TreeSpike] = make_tree_sprite(ItemId::Spike);
     assets.tile_sprites[TileId::Checkpoint] = TileSprite{
         .type = TileSpriteType::Checkpoint,
         .tex = assets.spritesheet,
@@ -77,56 +77,56 @@ Assets make_assets(){
             }
         }
     };
-    assets.tile_sprites[TileId::TreeCheckpoint] = make_tree_sprite(ItemId::TileCheckpoint);
+    assets.tile_sprites[TileId::TreeCheckpoint] = make_tree_sprite(ItemId::Checkpoint);
 
     Sprite seed_sprite{.tex = assets.spritesheet, .rect = make_spritesheet_source_rectangle(2, 3)};
 
     assets.item_sprites[ItemId::Air] = {};
-    assets.item_sprites[ItemId::TileDirt] = Sprite{
+    assets.item_sprites[ItemId::Dirt] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(1, 2)
     };
-    assets.item_sprites[ItemId::SeedTileDirt] = seed_sprite;
-    assets.item_sprites[ItemId::TilePlatform] = Sprite{
+    assets.item_sprites[ItemId::SeedDirt] = seed_sprite;
+    assets.item_sprites[ItemId::Platform] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(1, 1)
     };
-    assets.item_sprites[ItemId::SeedTilePlatform] = seed_sprite;
-    assets.item_sprites[ItemId::TileSpike] = Sprite{
+    assets.item_sprites[ItemId::SeedPlatform] = seed_sprite;
+    assets.item_sprites[ItemId::Spike] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(0, 0)
     };
-    assets.item_sprites[ItemId::SeedTileSpike] = seed_sprite;
-    assets.item_sprites[ItemId::TileCheckpoint] = Sprite{
+    assets.item_sprites[ItemId::SeedSpike] = seed_sprite;
+    assets.item_sprites[ItemId::Checkpoint] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(2, 1)
     };
-    assets.item_sprites[ItemId::SeedTileCheckpoint] = seed_sprite;
+    assets.item_sprites[ItemId::SeedCheckpoint] = seed_sprite;
 
     assets.mini_icon_spritesheet = LoadTexture(ASSETS "mini_icons.png");
     Sprite seed_mini_sprite{.tex = assets.mini_icon_spritesheet, .rect = make_mini_spritesheet_source_rectangle(0, 1)};
 
     assets.mini_icon_sprites[ItemId::Air] = {};
-    assets.mini_icon_sprites[ItemId::TileDirt] = Sprite{
+    assets.mini_icon_sprites[ItemId::Dirt] = Sprite{
         .tex = assets.mini_icon_spritesheet,
         .rect = make_mini_spritesheet_source_rectangle(2, 0)
     };
-    assets.mini_icon_sprites[ItemId::SeedTileDirt] = seed_mini_sprite;
-    assets.mini_icon_sprites[ItemId::TilePlatform] = Sprite{
+    assets.mini_icon_sprites[ItemId::SeedDirt] = seed_mini_sprite;
+    assets.mini_icon_sprites[ItemId::Platform] = Sprite{
         .tex = assets.mini_icon_spritesheet,
         .rect = make_mini_spritesheet_source_rectangle(1, 0)
     };
-    assets.mini_icon_sprites[ItemId::SeedTilePlatform] = seed_mini_sprite;
-    assets.mini_icon_sprites[ItemId::TileSpike] = Sprite{
+    assets.mini_icon_sprites[ItemId::SeedPlatform] = seed_mini_sprite;
+    assets.mini_icon_sprites[ItemId::Spike] = Sprite{
         .tex = assets.mini_icon_spritesheet,
         .rect = make_mini_spritesheet_source_rectangle(0, 0)
     };
-    assets.mini_icon_sprites[ItemId::SeedTileSpike] = seed_mini_sprite;
-    assets.mini_icon_sprites[ItemId::TileCheckpoint] = Sprite{
+    assets.mini_icon_sprites[ItemId::SeedSpike] = seed_mini_sprite;
+    assets.mini_icon_sprites[ItemId::Checkpoint] = Sprite{
         .tex = assets.mini_icon_spritesheet,
         .rect = make_mini_spritesheet_source_rectangle(3, 0)
     };
-    assets.mini_icon_sprites[ItemId::SeedTileCheckpoint] = seed_mini_sprite;
+    assets.mini_icon_sprites[ItemId::SeedCheckpoint] = seed_mini_sprite;
     
     return assets;
 }

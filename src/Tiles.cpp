@@ -9,13 +9,13 @@ Tiles make_tiles(){
 
     tiles[TileId::Air] = {};
     tiles[TileId::Dirt].colision = TileColision::Solid;
-    tiles[TileId::TreeDirt] = make_tree(ItemId::TileDirt);
+    tiles[TileId::TreeDirt] = make_tree(ItemId::Dirt);
     tiles[TileId::Platform].colision = TileColision::Platform;
-    tiles[TileId::TreePlatform] = make_tree(ItemId::TilePlatform);
+    tiles[TileId::TreePlatform] = make_tree(ItemId::Platform);
     tiles[TileId::Spike]= Tile{.colision = TileColision::Solid, .type = TileType::Hazard};
-    tiles[TileId::TreeSpike] = make_tree(ItemId::TileSpike);
+    tiles[TileId::TreeSpike] = make_tree(ItemId::Spike);
     tiles[TileId::Checkpoint].type = TileType::Checkpoint;
-    tiles[TileId::TreeCheckpoint] = make_tree(ItemId::TileCheckpoint);
+    tiles[TileId::TreeCheckpoint] = make_tree(ItemId::Checkpoint);
 
     return tiles;
 }

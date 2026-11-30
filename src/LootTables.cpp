@@ -47,14 +47,14 @@ LootTables make_loot_tables(){
     LootTables ltb;
 
     ltb[TileId::Air] = {};
-    ltb[TileId::Dirt] = make_tile_loottable(ItemId::TileDirt, ItemId::SeedTileDirt);
-    ltb[TileId::TreeDirt] = make_tree_loottable(ItemId::TileDirt, ItemId::SeedTileDirt);
-    ltb[TileId::Platform] = make_tile_loottable(ItemId::TilePlatform, ItemId::SeedTilePlatform);
-    ltb[TileId::TreePlatform] = make_tree_loottable(ItemId::TilePlatform, ItemId::SeedTilePlatform);
-    ltb[TileId::Spike] = make_tile_loottable(ItemId::TileSpike, ItemId::SeedTileSpike);
-    ltb[TileId::TreeSpike] = make_tree_loottable(ItemId::TileSpike, ItemId::SeedTileSpike);
-    ltb[TileId::Checkpoint] = make_tile_loottable(ItemId::TileCheckpoint, ItemId::SeedTileCheckpoint);
-    ltb[TileId::TreeCheckpoint] = make_tree_loottable(ItemId::TileCheckpoint, ItemId::SeedTileCheckpoint);
+    ltb[TileId::Dirt] = make_tile_loottable(ItemId::Dirt, ItemId::SeedDirt);
+    ltb[TileId::TreeDirt] = make_tree_loottable(ItemId::Dirt, ItemId::SeedDirt);
+    ltb[TileId::Platform] = make_tile_loottable(ItemId::Platform, ItemId::SeedPlatform);
+    ltb[TileId::TreePlatform] = make_tree_loottable(ItemId::Platform, ItemId::SeedPlatform);
+    ltb[TileId::Spike] = make_tile_loottable(ItemId::Spike, ItemId::SeedSpike);
+    ltb[TileId::TreeSpike] = make_tree_loottable(ItemId::Spike, ItemId::SeedSpike);
+    ltb[TileId::Checkpoint] = make_tile_loottable(ItemId::Checkpoint, ItemId::SeedCheckpoint);
+    ltb[TileId::TreeCheckpoint] = make_tree_loottable(ItemId::Checkpoint, ItemId::SeedCheckpoint);
 
     for(auto& loot : ltb.data){
         for(auto& pool : loot){

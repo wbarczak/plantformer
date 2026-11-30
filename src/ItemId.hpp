@@ -5,12 +5,14 @@
 
 enum class ItemId : uint16_t{
     Air,
-    TileDirt,
-    SeedTileDirt,
-    TilePlatform,
-    SeedTilePlatform,
-    TileSpike,
-    SeedTileSpike,
-    TileCheckpoint,
-    SeedTileCheckpoint,
+    Dirt,
+    SeedDirt,
+    Platform,
+    SeedPlatform,
+    Spike,
+    SeedSpike,
+    Checkpoint,
+    SeedCheckpoint,
 };
+
+static constexpr size_t ITEM_COUNT = static_cast<size_t>(ItemId::SeedCheckpoint) + 1;
