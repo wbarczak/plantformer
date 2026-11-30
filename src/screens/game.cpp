@@ -10,15 +10,15 @@
 #include "../Global.hpp"
 #include "../World.hpp"
 #include "../Constants.hpp"
-#include "../gameplay/colisions.hpp"
 #include "../math_helpers.hpp"
+#include "../Inventory.hpp"
 
 static struct GameData{
     World world;
     Camera2D cam{.offset{static_cast<float>(WINDOW_WIDTH) / 2, static_cast<float>(WINDOW_HEIGHT) / 2}, .zoom = 1};
 
+    Inventory inv;
     int32_t selected{};
-
     bool inv_on{};
     ItemStack mouse{};
 }game;
@@ -27,7 +27,7 @@ static constexpr int32_t OFFSET_BETWEEN_SLOTS = 2;
 
 void game_on_enter(){
     game.world = make_new_world();
-    game.world.inv = make_new_inventory();
+    game.inv = make_new_inventory();
 }
 
 void game_on_exit(){
@@ -42,7 +42,7 @@ void game_update(){
         game.inv_on = !game.inv_on;
         if(!game.inv_on){
             bool break_out{};
-            for(auto& row : world.inv.items){
+            for(auto& row : game.inv.items){
                 for(auto& item : row){
                     if(item.item_id == ItemId::Air){
                         item = game.mouse;
@@ -72,20 +72,20 @@ void game_update(){
                 if(!game.inv_on){
                     game.selected = which_x;
                 }
-                else if(world.inv.items[which_y][which_x].item_id == game.mouse.item_id){
-                    stack_merge(world.inv.items[which_y][which_x], game.mouse);
+                else if(game.inv.items[which_y][which_x].item_id == game.mouse.item_id){
+                    stack_merge(game.inv.items[which_y][which_x], game.mouse);
                 }
                 else{
-                    std::swap(game.mouse, world.inv.items[which_y][which_x]);
+                    std::swap(game.mouse, game.inv.items[which_y][which_x]);
                 }
             }
             else if(input.right_click){
                 if(game.mouse.item_id == ItemId::Air){
-                    const int32_t half = world.inv.items[which_y][which_x].count / 2;
-                    stack_move_some(game.mouse, world.inv.items[which_y][which_x], half);
+                    const int32_t half = game.inv.items[which_y][which_x].count / 2;
+                    stack_move_some(game.mouse, game.inv.items[which_y][which_x], half);
                 }
                 else{
-                    stack_move_some(world.inv.items[which_y][which_x], game.mouse, 1);
+                    stack_move_some(game.inv.items[which_y][which_x], game.mouse, 1);
                 }
             }
             clicked_inv = true;
@@ -115,7 +115,7 @@ void game_update(){
             move_rect_by_vector(PLAYER_HITBOX, world.player.pos),
             {floorf(cursor_tile_pos.x), floorf(cursor_tile_pos.y), 1, 1}
         )){
-        ItemStack& selected_item = world.inv.items[TOOLBAR_INVENTORY_ROW][game.selected];
+        ItemStack& selected_item = game.inv.items[TOOLBAR_INVENTORY_ROW][game.selected];
         world_place_item(world, cursor_tile_pos, selected_item);
     }
 
@@ -164,8 +164,8 @@ void game_update(){
     }
 
     world.player.respawning= false;
-    colisions_x(world.map, world.player);
-    colisions_y(world.map, world.player);
+    world_colisions_x(world);
+    world_colisions_y(world);
 
     Position player_position;
     player_position.x = world.player.pos.x;
@@ -175,7 +175,7 @@ void game_update(){
     }
 
     for(auto& stack : world.dropped[world.player.pos.y][world.player.pos.x]){
-        inventory_pickup(world.inv, stack.stack);
+        inventory_pickup(game.inv, stack.stack);
     }
 }
 
@@ -210,31 +210,31 @@ void game_draw(){
 
             switch(sprite.type){
                 case TileSpriteType::Normal:
-                    draw(sprite.normal);
+                    draw(sprite.rects.normal);
                     break;
                 case TileSpriteType::SpecialTop:{
                     int32_t test_y = y - 1;
                     if(test_y < 0 || world.map[test_y][x] != tile_id){
-                        draw(sprite.top);
+                        draw(sprite.rects.special_top.top);
                         break;
                     }
-                    draw(sprite.normal);
+                    draw(sprite.rects.special_top.normal);
                     break;
                 }
                 case TileSpriteType::Tree:{
                     TreeInfo info = world.trees[y][x];
                     if(global.elapsed < info.grow_start + (info.grow_end - info.grow_start) / 3.f){
-                        draw(sprite.just_planted);
+                        draw(sprite.rects.tree.just_planted);
                     }
                     else if(global.elapsed < info.grow_start + (info.grow_end - info.grow_start) / 3.f * 2.f){
-                        draw(sprite.half_grown);
+                        draw(sprite.rects.tree.half_grown);
                     }
                     else if(global.elapsed < info.grow_start + info.grow_end - info.grow_start){
-                        draw(sprite.fully_grown);
+                        draw(sprite.rects.tree.fully_grown);
                     }
                     else{
-                        draw(sprite.fully_grown);
-                        Sprite item_sprite = global.assets.mini_icon_sprites[sprite.grown_item];
+                        draw(sprite.rects.tree.fully_grown);
+                        Sprite item_sprite = global.assets.mini_icon_sprites[sprite.rects.tree.grown_item];
                         DrawTexturePro(
                             item_sprite.tex,
                             item_sprite.rect,
@@ -256,28 +256,28 @@ void game_draw(){
                     };
 
                     if(is_solid(x, y + 1)){
-                        draw(sprite.up);
+                        draw(sprite.rects.attached.up);
                     }
                     else if(is_solid(x, y - 1)){
-                        draw(sprite.down);
+                        draw(sprite.rects.attached.down);
                     }
                     else if(is_solid(x - 1, y)){
-                        draw(sprite.right);
+                        draw(sprite.rects.attached.right);
                     }
                     else if(is_solid(x + 1, y)){
-                        draw(sprite.left);
+                        draw(sprite.rects.attached.left);
                     }
                     else{
-                        draw(sprite.normal);
+                        draw(sprite.rects.attached.normal);
                     }
                     break;
                 }
                 case TileSpriteType::Checkpoint:
                     if(world.player.spawnpoint.x == x && world.player.spawnpoint.y == y){
-                        draw(sprite.active);
+                        draw(sprite.rects.checkpoint.active);
                     }
                     else{
-                        draw(sprite.normal);
+                        draw(sprite.rects.checkpoint.normal);
                     }
                     break;
             }
@@ -329,12 +329,12 @@ void game_draw(){
     EndMode2D();
     
     Rectangle slot_dest{.width = PIXELS_PER_TILE, .height = PIXELS_PER_TILE};
-    for(auto& row : world.inv.items){
+    for(auto& row : game.inv.items){
         for(auto& item : row){
             DrawRectangleRec(slot_dest, {0, 0, 0, 100});
             Sprite item_sprite = global.assets.item_sprites[item.item_id];
             DrawTexturePro(item_sprite.tex, item_sprite.rect, slot_dest, {}, {}, WHITE);
-            if(&item == &world.inv.items[0][game.selected]){
+            if(&item == &game.inv.items[0][game.selected]){
                 DrawRectangleLinesEx(slot_dest, 1, WHITE);
             }
             if(global.items[item.item_id].type == ItemType::Seed){

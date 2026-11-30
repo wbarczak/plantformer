@@ -11,7 +11,6 @@
 #include "Global.hpp"
 #include "Items.hpp"
 #include "Tiles.hpp"
-#include "Inventory.hpp"
 
 struct Position{
     int32_t x{}, y{};
@@ -55,7 +54,6 @@ struct World{
     DroppedMap dropped;
     TreeMap trees;
     
-    Inventory inv;
     Player player;
 };
 
@@ -68,7 +66,6 @@ TreeInfo inline make_tree_info(float time_to_grow){
 
 World inline make_new_world(){
     World world;
-    world.inv = make_new_inventory();
     
     static constexpr size_t HALF_WORLD_HEIGHT = WORLD_HEIGHT - WORLD_HEIGHT / 4;
     for(size_t i{}; i < HALF_WORLD_HEIGHT; i++){
@@ -83,6 +80,216 @@ World inline make_new_world(){
 
 bool inline world_contains_position(Vector2 pos){
     return pos.x >= 0 && pos.y >= 0 && pos.x < WORLD_WIDTH && pos.y < WORLD_HEIGHT;
+}
+
+void inline world_respawn(const World& world, Player& player){
+    player.respawning = true;
+    if(world.map[player.spawnpoint.y][player.spawnpoint.x] == TileId::Checkpoint){
+        player.pos.x = player.spawnpoint.x + .5;
+        player.pos.y = player.spawnpoint.y + 1 - SKIN_WIDTH;
+    }
+    else{
+        player.pos = {};
+    }
+    player.vel = {};
+}
+
+void inline world_colisions_x(World& world){
+    const auto& tiles = global.tiles;
+    auto& player = world.player;
+    
+    Rectangle starting_hurtbox = PLAYER_HITBOX;
+    starting_hurtbox.x += player.pos.x;
+    starting_hurtbox.y += player.pos.y;
+    Rectangle hurtbox = starting_hurtbox;
+    hurtbox.x += player.vel.x * DT;
+
+    if(hurtbox.x < 0){
+        hurtbox.x = 0 + SKIN_WIDTH;
+        player.vel.x = 0;
+    }
+    if (hurtbox.x + hurtbox.width > WORLD_WIDTH){
+        hurtbox.x = WORLD_WIDTH - hurtbox.width - SKIN_WIDTH;
+        player.vel.x = 0;
+    }
+    
+    int32_t start_y = hurtbox.y;
+    int32_t end_y = hurtbox.y + hurtbox.height;
+    int32_t start_x = hurtbox.x;
+    int32_t end_x = hurtbox.x + hurtbox.width;
+
+    for (int32_t y = start_y; y <= end_y; y++){
+        TileId tile_id = world.map[y][start_x];
+        auto& tile = tiles[tile_id];
+
+        switch(tile.colision){
+            case TileColision::Solid:{
+                hurtbox.x = start_x + 1 + SKIN_WIDTH;
+                player.vel.x = 0;
+
+                switch(tile.type){
+                    case TileType::None:
+                    case TileType::Tree:
+                    case TileType::Checkpoint:
+                        break;
+                    case TileType::Hazard:
+                        world_respawn(world, player);
+                        break;
+                }
+
+                break;
+            }
+            case TileColision::Air:
+            case TileColision::Platform:
+                break;
+        }
+    }
+
+    start_x = hurtbox.x;
+    end_x = hurtbox.x + hurtbox.width;
+
+    for (int32_t y = start_y; y <= end_y; y++){
+        TileId tile_id = world.map[y][end_x];
+        auto& tile = tiles[tile_id];
+
+        switch(tile.colision){
+            case TileColision::Solid:{
+                hurtbox.x = end_x - hurtbox.width - SKIN_WIDTH;
+                player.vel.x = 0;
+
+                switch(tile.type){
+                    case TileType::None:
+                    case TileType::Tree:
+                    case TileType::Checkpoint:
+                        break;
+                    case TileType::Hazard:
+                        world_respawn(world, player);
+                        break;
+                }
+
+                break;
+            }
+            case TileColision::Air:
+            case TileColision::Platform:
+                break;
+        }
+    }
+
+    if(!player.respawning){
+        player.pos.x += hurtbox.x - starting_hurtbox.x;
+    }
+}
+
+void inline world_colisions_y(World& world){
+    const auto& tiles = global.tiles;
+    auto& player = world.player;
+    
+    Rectangle starting_hurtbox = PLAYER_HITBOX;
+    starting_hurtbox.x += player.pos.x;
+    starting_hurtbox.y += player.pos.y;
+    Rectangle hurtbox = starting_hurtbox;
+    hurtbox.y += player.vel.y * DT;
+
+    player.grounded = false;
+
+    if(hurtbox.y < 0){
+        hurtbox.y = 0 + SKIN_WIDTH;
+        //player.vel.y = 0;
+    }
+    if (hurtbox.y + hurtbox.height > WORLD_HEIGHT){
+        hurtbox.y = WORLD_HEIGHT - hurtbox.height - SKIN_WIDTH;
+        player.vel.y = 0;
+        player.grounded = true;
+    }
+
+    int32_t start_x = hurtbox.x;
+    int32_t end_x = hurtbox.x + hurtbox.width;
+    int32_t start_y = hurtbox.y;
+    int32_t end_y = hurtbox.y + hurtbox.height;
+
+    for (int32_t x = start_x; x <= end_x; x++){
+        TileId tile_id = world.map[start_y][x];
+        auto& tile = tiles[tile_id];
+
+        switch(tile.colision){
+            case TileColision::Solid:{
+                hurtbox.y = start_y + 1 + SKIN_WIDTH;
+                //player.vel.y = 0;
+
+                switch(tile.type){
+                    case TileType::None:
+                    case TileType::Tree:
+                    case TileType::Checkpoint:
+                        break;
+                    case TileType::Hazard:
+                        world_respawn(world, player);
+                        break;
+                }
+
+                break;
+            }
+            case TileColision::Air:
+            case TileColision::Platform:
+                break;
+        }
+    }
+
+    start_y = hurtbox.y;
+    end_y = hurtbox.y + hurtbox.height;
+
+    for (int32_t x = start_x; x <= end_x; x++){
+        TileId tile_id = world.map[end_y][x];
+        auto& tile = tiles[tile_id];
+
+        auto ground_colision = [&]{
+            hurtbox.y = end_y - hurtbox.height - SKIN_WIDTH;
+            player.vel.y = 0;
+            player.grounded = true;
+        };
+
+        switch(tile.colision){
+            case TileColision::Solid:{
+                ground_colision();
+
+                switch(tile.type){
+                    case TileType::None:
+                    case TileType::Tree:
+                    case TileType::Checkpoint:
+                        break;
+                    case TileType::Hazard:
+                        world_respawn(world, player);
+                        break;
+                }
+
+                break;
+            }
+            case TileColision::Platform:{
+                if(global.input.dir.y >= Y_THRESHHOLD_TO_GO_DOWN_A_PLATFORM && global.input.jump_held){
+                    break;
+                }
+                if(floor(hurtbox.y + hurtbox.height) > floor(starting_hurtbox.y + starting_hurtbox.height)){
+                    switch(tile.type){
+                        case TileType::None:
+                        case TileType::Tree:
+                        case TileType::Checkpoint:
+                            break;
+                        case TileType::Hazard:
+                            world_respawn(world, player);
+                            break;
+                    }
+
+                    ground_colision();
+                }
+                break;
+            }
+            case TileColision::Air:
+                break;
+        }
+    }
+
+    if(!player.respawning){
+        player.pos.y += hurtbox.y - starting_hurtbox.y;
+    }
 }
 
 // Places an item if it can be
