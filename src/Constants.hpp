@@ -40,7 +40,6 @@ static constexpr int32_t INVENTORY_ITEM_COUNT_ON_X_AXIS = 5;
 static constexpr int32_t INVENTORY_ITEM_COUNT_ON_Y_AXIS = 3;
 static constexpr int32_t NORMAL_STACK_SIZE = 1000;
 static constexpr int32_t SINGLE_STACK_SIZE = 1;
-static constexpr int32_t MAX_STACK_SIZE = NORMAL_STACK_SIZE;
 static constexpr size_t TOOLBAR_INVENTORY_ROW = 0;
 
 static constexpr size_t LOOTTABLE_MAX_POOL_ENTRIES = 10;

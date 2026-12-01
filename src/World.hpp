@@ -62,6 +62,7 @@ bool world_contains_position(Vector2 pos);
 void world_respawn(const World& world, Player& player);
 void world_colisions_x(World& world);
 void world_colisions_y(World& world);
+bool world_can_item_be_placed_at(World& world, Vector2 pos, ItemId item_id);
 // Places an item if it can be
 void world_place_item(World& world, Vector2 pos, ItemStack& stack);
 // Drops as much of an item as it can into a specified position in the world, returns if it dropped everything

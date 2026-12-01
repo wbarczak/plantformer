@@ -2,8 +2,10 @@
 
 #include <cassert>
 
+#include "Global.hpp"
+
 bool stack_valid_item_count(ItemStack stack){
-    return stack.count > 0 && stack.count <= MAX_STACK_SIZE;
+    return stack.count > 0 && stack.count <= global.items[stack.item_id].stack_size;
 }
 
 bool stack_valid(ItemStack stack){
@@ -35,19 +37,19 @@ bool stack_remove_exact(ItemStack& stack, int32_t count){
 int32_t stack_add_clamped(ItemStack& stack, int32_t count){
     assert(stack.item_id != ItemId::Air);
 
-    const int32_t free = MAX_STACK_SIZE - stack.count;
+    const int32_t free = global.items[stack.item_id].stack_size - stack.count;
     if(free >= count){
         stack.count += count;
         return 0;
     }
 
-    stack.count = MAX_STACK_SIZE;
+    stack.count = global.items[stack.item_id].stack_size;
     return count - free;
 }
 
 // Attempts to increase a stack, returns if it could
 bool stack_add_exact(ItemStack& stack, int32_t count){
-    if(MAX_STACK_SIZE - stack.count >= count){
+    if(global.items[stack.item_id].stack_size - stack.count >= count){
         stack_add_clamped(stack, 1);
         return true;
     }

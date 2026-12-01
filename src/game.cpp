@@ -170,8 +170,13 @@ void game_update(){
         world.player.spawnpoint = player_position;
     }
 
+    // Scan for items from all the tiles a player is in ! ! ! ! ! !
     for(auto& stack : world.dropped[world.player.pos.y][world.player.pos.x]){
-        inventory_pickup(game.inv, stack.stack);
+        if(CheckCollisionRecs(
+            move_rect_by_vector(PLAYER_HITBOX, world.player.pos),
+            move_rect_by_vector(DROPPED_STACK_HITBOX, stack.pos_within + vector2_floor(world.player.pos)))){
+            inventory_pickup(game.inv, stack.stack);
+        }
     }
 }
 
