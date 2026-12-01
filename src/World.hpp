@@ -68,4 +68,6 @@ void world_place_item(World& world, Vector2 pos, ItemStack& stack);
 // Drops as much of an item as it can into a specified position in the world, returns if it dropped everything
 bool world_drop_item(World& world, Vector2 pos, ItemStack& stack);
 bool world_drop_some_item(World& world, Vector2 pos, ItemStack& stack, int32_t count);
+bool world_player_drop_item(World& world, ItemStack& stack);
+bool world_player_drop_some_item(World& world, ItemStack& stack, int32_t count);
 void world_break_tile(World& world, Vector2 pos);

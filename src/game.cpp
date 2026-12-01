@@ -99,10 +99,10 @@ void game_update(){
         Vector2 drop_pos = world.player.pos;
         drop_pos.x += world.player.facing_left? -1 : 1;
         if(input.right_click){
-            world_drop_some_item(world, drop_pos, game.mouse, 1);
+            world_player_drop_some_item(world, game.mouse, 1);
         }
         else if(input.left_click){
-            world_drop_item(world, drop_pos, game.mouse);
+            world_player_drop_item(world, game.mouse);
         }
     }
 
@@ -171,11 +171,19 @@ void game_update(){
     }
 
     // Scan for items from all the tiles a player is in ! ! ! ! ! !
-    for(auto& stack : world.dropped[world.player.pos.y][world.player.pos.x]){
-        if(CheckCollisionRecs(
-            move_rect_by_vector(PLAYER_HITBOX, world.player.pos),
-            move_rect_by_vector(DROPPED_STACK_HITBOX, stack.pos_within + vector2_floor(world.player.pos)))){
-            inventory_pickup(game.inv, stack.stack);
+    auto rect_info = make_rect_coords(move_rect_by_vector(PLAYER_HITBOX, world.player.pos));
+    for(int32_t y = rect_info.min_y; y <= rect_info.max_y; y++){
+        for(int32_t x = rect_info.min_x; x <= rect_info.max_x; x++){
+            if(!world_contains_position(Vector2{static_cast<float>(x), static_cast<float>(y)})){
+                continue;
+            }
+            for(auto& stack : world.dropped[world.player.pos.y][world.player.pos.x]){
+                if(CheckCollisionRecs(
+                    move_rect_by_vector(PLAYER_HITBOX, world.player.pos),
+                    move_rect_by_vector(DROPPED_STACK_HITBOX, stack.pos_within + vector2_floor(world.player.pos)))){
+                    inventory_pickup(game.inv, stack.stack);
+                }
+            }
         }
     }
 }

@@ -28,7 +28,7 @@ static constexpr Vector2 PLAYER_DRAWING_ORIGIN{.5f * PIXELS_PER_TILE, PIXELS_PER
 
 static constexpr float PLAYER_SPEED = 6;
 static constexpr float PLAYER_ACCELERATION = 30;
-static constexpr float PLAYER_DECELERATION = 30;
+static constexpr float PLAYER_DECELERATION = 50;
 static constexpr float GRAVITY_SPEED = 15;
 static constexpr float GRAVITY_ACCELERATION = 20;
 static constexpr float JUMP_ACCELERATION = 11;

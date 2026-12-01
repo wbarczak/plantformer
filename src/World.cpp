@@ -1,5 +1,6 @@
 #include "World.hpp"
 
+#include "Constants.hpp"
 #include "Items.hpp"
 #include "Tiles.hpp"
 #include "math_helpers.hpp"
@@ -318,7 +319,6 @@ bool world_drop_item(World& world, Vector2 pos, ItemStack& stack){
     auto& dropped = world.dropped[pos.y][pos.x];
 
     for(auto& [dropped_stack, _] : dropped){
-
         if(dropped_stack.item_id == stack.item_id && stack_merge(dropped_stack, stack)){
             return true;
         }
@@ -326,11 +326,11 @@ bool world_drop_item(World& world, Vector2 pos, ItemStack& stack){
 
     std::uniform_real_distribution<> dist(.25f, .75f);
 
-    for(auto& [dropped_stack, pos] : dropped){
+    for(auto& [dropped_stack, stack_pos] : dropped){
         if(dropped_stack.item_id == ItemId::Air){
             std::swap(dropped_stack, stack);
-            pos.x = dist(global.rng);
-            pos.y = dist(global.rng);
+            stack_pos.x = dist(global.rng);
+            stack_pos.y = dist(global.rng);
             return true;
         }
     }
@@ -342,6 +342,46 @@ bool world_drop_some_item(World& world, Vector2 pos, ItemStack& stack, int32_t c
     ItemStack to_drop{};
     stack_move_some(to_drop, stack, count);
     if(!world_drop_item(world, pos, to_drop)){
+        stack_merge(stack, to_drop);
+        return false;
+    }
+    return true;
+}
+
+bool world_player_drop_item(World& world, ItemStack& stack){
+    Vector2 pos = world.player.pos;
+    pos.y += PLAYER_HITBOX.y + PLAYER_HITBOX.height / 2;
+    pos.x += world.player.facing_left? -1 : 1;
+
+    if(!world_contains_position(pos)){
+        return false;
+    }
+    auto& dropped = world.dropped[pos.y][pos.x];
+
+    for(auto& [dropped_stack, _] : dropped){
+        if(dropped_stack.item_id == stack.item_id && stack_merge(dropped_stack, stack)){
+            return true;
+        }
+    }
+
+    std::uniform_real_distribution<> dist(.25f, .75f);
+
+    for(auto& [dropped_stack, stack_pos] : dropped){
+        if(dropped_stack.item_id == ItemId::Air){
+            std::swap(dropped_stack, stack);
+            stack_pos.x = pos.x - floorf(pos.x);
+            stack_pos.y = dist(global.rng);
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool world_player_drop_some_item(World& world, ItemStack& stack, int32_t count){
+    ItemStack to_drop{};
+    stack_move_some(to_drop, stack, count);
+    if(!world_player_drop_item(world, to_drop)){
         stack_merge(stack, to_drop);
         return false;
     }
