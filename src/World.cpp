@@ -1,5 +1,9 @@
 #include "World.hpp"
 
+#include "Items.hpp"
+#include "Tiles.hpp"
+#include "math_helpers.hpp"
+
 TreeInfo static make_tree_info(float time_to_grow){
     TreeInfo info;
     info.grow_start = global.elapsed;
@@ -235,11 +239,48 @@ void world_colisions_y(World& world){
     }
 }
 
-// Places an item if it can be
-void world_place_item(World& world, Vector2 pos, ItemStack& stack){
+bool world_can_item_be_placed_at(World& world, Vector2 pos, ItemId item_id){
     assert(world_contains_position(pos));
 
     if(world.map[pos.y][pos.x] != TileId::Air){
+        return false;
+    }
+
+    Item item = global.items[item_id];
+    switch(item.type){
+        case ItemType::Dummy:
+            return false;
+        case ItemType::Tile:{
+            bool colides_with_player = CheckCollisionRecs(
+                move_rect_by_vector(PLAYER_HITBOX, world.player.pos),
+                {floorf(pos.x), floorf(pos.y), 1, 1}
+            );
+
+            Tile tile = global.tiles[item.tile];
+
+            return !colides_with_player || tile.colision != TileColision::Solid;
+        }
+        case ItemType::Seed:{
+            const int32_t ground_y = pos.y + 1;
+            if(ground_y < WORLD_HEIGHT){
+                Tile ground = global.tiles[world.map[ground_y][pos.x]];
+                
+                switch(ground.colision){
+                    case TileColision::Air:
+                        return false;
+                    case TileColision::Solid:
+                    case TileColision::Platform:
+                        return true;
+                }
+            }
+            return true;
+        }
+    }
+}
+
+// Places an item if it can be
+void world_place_item(World& world, Vector2 pos, ItemStack& stack){
+    if(!world_can_item_be_placed_at(world, pos, stack.item_id)){
         return;
     }
 
@@ -258,21 +299,6 @@ void world_place_item(World& world, Vector2 pos, ItemStack& stack){
             break;
         case ItemType::Seed:{
             tile_id = global.items[stack.item_id].seed_of;
-            const int32_t ground_y = pos.y + 1;
-
-
-            if(ground_y < WORLD_HEIGHT){
-                Tile ground = global.tiles[world.map[ground_y][pos.x]];
-                
-                switch(ground.colision){
-                    case TileColision::Air:
-                        return;
-                    case TileColision::Solid:
-                    case TileColision::Platform:
-                        break;
-                }
-            }
-
             if(stack_remove_exact(stack)){
                 world.map[pos.y][pos.x] = tile_id;
                 world.trees[pos.y][pos.x] = make_tree_info(5);

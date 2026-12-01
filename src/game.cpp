@@ -110,11 +110,7 @@ void game_update(){
     if(input.break_held && !clicked_inv && !game.inv_on){
         world_break_tile(world, cursor_tile_pos);
     }
-    else if(input.place_held && !clicked_inv && !game.inv_on
-        && !CheckCollisionRecs(
-            move_rect_by_vector(PLAYER_HITBOX, world.player.pos),
-            {floorf(cursor_tile_pos.x), floorf(cursor_tile_pos.y), 1, 1}
-        )){
+    else if(input.place_held && !clicked_inv && !game.inv_on){
         ItemStack& selected_item = game.inv.items[TOOLBAR_INVENTORY_ROW][game.selected];
         world_place_item(world, cursor_tile_pos, selected_item);
     }
