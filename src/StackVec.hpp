@@ -2,19 +2,19 @@
 
 #include <cstddef>
 #include <cstdlib>
-#include <initializer_list>
 #include <cassert>
 #include <algorithm>
 
 // This should not be used with any types that allocate memory
 template <typename T, size_t N>
-struct StackVector{
+struct StackVec{
     static constexpr size_t capacity = N;
     T data[N]{};
     size_t size{};
 
     constexpr auto& operator[](this auto& vec, size_t i){
         assert(i < vec.data.size());
+        
         return vec.data[i];
     }
 
@@ -50,11 +50,11 @@ struct StackVector{
         vec.size = {};
     }
 
-    constexpr bool empty(this auto& vec){
+    constexpr bool empty(this const auto& vec){
         return vec.size == 0;
     }
     
-    constexpr bool full(this auto& vec){
+    constexpr bool full(this const auto& vec){
         return vec.size == vec.capacity;
     }
 };

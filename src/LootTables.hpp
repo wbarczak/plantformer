@@ -5,7 +5,7 @@
 #include "Inventory.hpp"
 #include "TileId.hpp"
 #include "ItemId.hpp"
-#include "StackVector.hpp"
+#include "StackVec.hpp"
 
 struct Entry{
     ItemId item_id{};
@@ -13,15 +13,15 @@ struct Entry{
 };
 
 struct Pool{
-    StackVector<Entry, LOOTTABLE_MAX_POOL_ENTRIES> entries;
+    StackVec<Entry, LOOTTABLE_MAX_POOL_ENTRIES> entries;
     int32_t rolls = 1, weights_total{};
 };
 
-using LootTable = StackVector<Pool, LOOTTABLE_MAX_POOLS>;
+using LootTable = StackVec<Pool, LOOTTABLE_MAX_POOLS>;
 
 using LootTables = EnumArray<TileId, LootTable, TILE_COUNT>;
 
-using LootTableResults = StackVector<ItemStack, LOOTTABLE_MAX_RESULTS>;
+using LootTableResults = StackVec<ItemStack, LOOTTABLE_MAX_RESULTS>;
 
 LootTables make_loot_tables();
 LootTableResults roll_loot_table(const LootTable& ltb);

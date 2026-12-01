@@ -1,7 +1,7 @@
 #include "Global.hpp"
 
-void init_global(){
-    global.assets = make_assets();
+void Global::init(this Global& global){
+    global.assets.init();
     global.screens = make_screens();
     global.tiles = make_tiles();
     global.items = make_items();

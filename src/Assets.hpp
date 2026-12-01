@@ -5,7 +5,6 @@
 #include <raylib.h>
 
 #include "Tiles.hpp"
-#include "Items.hpp"
 #include "EnumArray.hpp"
 
 struct Sprite{
@@ -44,6 +43,6 @@ struct Assets{
     EnumArray<TileId, TileSprite, TILE_COUNT> tile_sprites;
     EnumArray<ItemId, Sprite, ITEM_COUNT> item_sprites;
     EnumArray<ItemId, Sprite, ITEM_COUNT> mini_icon_sprites;
-};
 
-Assets make_assets();
+    void init(this Assets& assets);
+};

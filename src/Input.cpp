@@ -4,7 +4,7 @@
 
 #include "Constants.hpp"
 
-void read_button_input(Input& input, Rectangle window_destination){
+void Input::read(this Input& input, Rectangle window_destination){
     Vector2 mouse = GetMousePosition();
     mouse.x -= window_destination.x;
     mouse.y -= window_destination.y;
@@ -29,7 +29,7 @@ void read_button_input(Input& input, Rectangle window_destination){
     input.break_held = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
 }
 
-void consume_presses(Input& input){
+void Input::consume_presses(this Input& input){
     input.right_click = false;
     input.left_click = false;
     input.toggle_inventory = false;

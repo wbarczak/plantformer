@@ -12,7 +12,7 @@ struct Input{
     bool toggle_inventory{};
     bool jump_pressed{};
     bool jump_held{};
-};
 
-void read_button_input(Input& input, Rectangle window_destination);
-void consume_presses(Input& input);
+    void read(this Input& input, Rectangle window_destination);
+    void consume_presses(this Input& input);
+};

@@ -41,7 +41,7 @@ int main(){
     //     UnloadFileText(db);
     // }
 
-    init_global();
+    global.init();
     ScreenId active_screen_id = global.active_screen_id;
     const Screen* active_screen = &global.screens[active_screen_id];
     active_screen->on_enter();
@@ -51,11 +51,11 @@ int main(){
     float timer{};
     while (!WindowShouldClose()){
         global.render_texture_destination_rectangle = calculate_window_destination();
-        read_button_input(global.input, global.render_texture_destination_rectangle);
+        global.input.read(global.render_texture_destination_rectangle);
 
         // Temporary hot reloading of assets, it does not deallocate the old assets
         if(IsKeyPressed(KEY_R)){
-            global.assets = make_assets();
+            global.assets.init();
         }
 
         global.elapsed += GetFrameTime();
@@ -65,7 +65,7 @@ int main(){
         while (timer >= DT){
             timer -= DT;
             active_screen->update();
-            consume_presses(global.input);
+            global.input.consume_presses();
         }
 
         BeginDrawing();

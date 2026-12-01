@@ -26,6 +26,6 @@ inline struct Global{
     std::mt19937 rng;
 
     Rectangle render_texture_destination_rectangle{};
-}global;
 
-void init_global();
+    void init(this Global& global);
+}global;

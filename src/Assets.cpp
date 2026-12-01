@@ -1,16 +1,16 @@
 #include "Assets.hpp"
 
+#include "Constants.hpp"
+
 Rectangle constexpr static make_spritesheet_source_rectangle(float x, float y){
-    return {x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE};
+    return Rectangle{x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE};
 }
 
 Rectangle constexpr static make_mini_spritesheet_source_rectangle(float x, float y){
-    return {x * PIXELS_PER_MINI_ICON, y * PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON};
+    return Rectangle{x * PIXELS_PER_MINI_ICON, y * PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON};
 }
 
-Assets make_assets(){
-    Assets assets;
-
+void Assets::init(this Assets& assets){
     assets.spritesheet = LoadTexture(ASSETS "spritesheet.png");
 
     assets.player = Sprite{
@@ -127,6 +127,4 @@ Assets make_assets(){
         .rect = make_mini_spritesheet_source_rectangle(3, 0)
     };
     assets.mini_icon_sprites[ItemId::SeedCheckpoint] = seed_mini_sprite;
-    
-    return assets;
 }
