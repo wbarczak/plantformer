@@ -12,14 +12,14 @@
 inline struct Global{
     Assets assets;
     
-    Screens screens;
+    static constexpr Screens screens = make_screens();
     ScreenId active_screen_id = ScreenId::Game;
     float elapsed{};
 
-    Tiles tiles;
-    Items items;
+    static constexpr Tiles tiles = make_tiles();
+    static constexpr Items items = make_items();
 
-    LootTables loot;
+    static constexpr LootTables loot = make_loot_tables();
 
     Input input;
 
@@ -27,5 +27,8 @@ inline struct Global{
 
     Rectangle render_texture_destination_rectangle{};
 
-    void init(this Global& global);
+    void init(this Global& global){
+        global.assets.init();
+        global.rng.seed(std::random_device{}());
+    }
 }global;

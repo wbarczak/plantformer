@@ -23,5 +23,65 @@ using LootTables = EnumArray<TileId, LootTable, TILE_COUNT>;
 
 using LootTableResults = StackVec<ItemStack, LOOTTABLE_MAX_RESULTS>;
 
-LootTables make_loot_tables();
 LootTableResults roll_loot_table(const LootTable& ltb);
+
+void constexpr pool_calculate_total_weights(Pool& pool){
+    pool.weights_total = {};
+    for(auto& entry : pool.entries){
+        pool.weights_total += entry.weight;
+    }
+}
+
+LootTable constexpr make_tile_loottable(ItemId tile, ItemId seed){
+    LootTable ltb;
+
+    Pool pool;
+    pool.entries.add(Entry{tile});
+    pool.entries.add(Entry{seed});
+
+    pool_calculate_total_weights(pool);
+
+    ltb.add(pool);
+
+    return ltb;
+}
+
+LootTable constexpr make_tree_loottable(ItemId tile, ItemId seed){
+    LootTable ltb;
+
+    Pool item_pool;
+    item_pool.entries.add(Entry{.item_id = tile, .min = 2, .max = 5,});
+    pool_calculate_total_weights(item_pool);
+
+    Pool seed_pool;
+    seed_pool.entries.add(Entry{seed});
+    seed_pool.entries.add(Entry{ItemId::Air});
+    pool_calculate_total_weights(seed_pool);
+
+    ltb.add(item_pool);
+    ltb.add(seed_pool);
+
+    return ltb;
+}
+
+LootTables constexpr make_loot_tables(){
+    LootTables ltb;
+
+    ltb[TileId::Air] = {};
+    ltb[TileId::Dirt] = make_tile_loottable(ItemId::Dirt, ItemId::SeedDirt);
+    ltb[TileId::TreeDirt] = make_tree_loottable(ItemId::Dirt, ItemId::SeedDirt);
+    ltb[TileId::Platform] = make_tile_loottable(ItemId::Platform, ItemId::SeedPlatform);
+    ltb[TileId::TreePlatform] = make_tree_loottable(ItemId::Platform, ItemId::SeedPlatform);
+    ltb[TileId::Spike] = make_tile_loottable(ItemId::Spike, ItemId::SeedSpike);
+    ltb[TileId::TreeSpike] = make_tree_loottable(ItemId::Spike, ItemId::SeedSpike);
+    ltb[TileId::Checkpoint] = make_tile_loottable(ItemId::Checkpoint, ItemId::SeedCheckpoint);
+    ltb[TileId::TreeCheckpoint] = make_tree_loottable(ItemId::Checkpoint, ItemId::SeedCheckpoint);
+
+    for(auto& loot : ltb.data){
+        for(auto& pool : loot){
+            pool_calculate_total_weights(pool);
+        }
+    }
+
+    return ltb;
+}

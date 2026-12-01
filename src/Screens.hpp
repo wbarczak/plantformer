@@ -20,7 +20,7 @@ static constexpr size_t SCREEN_COUNT = static_cast<size_t>(ScreenId::Game) + 1;
 
 using Screens = EnumArray<ScreenId, Screen, SCREEN_COUNT>;
 
-Screens inline make_screens(){
+Screens constexpr make_screens(){
     Screens screens;
 
     screens[ScreenId::Game] = Screen{
