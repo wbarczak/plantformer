@@ -15,12 +15,12 @@ LootTable static make_tile_loottable(ItemId tile, ItemId seed){
     LootTable ltb;
 
     Pool pool;
-    stack_vector_add(pool.entries, Entry{tile});
-    stack_vector_add(pool.entries, Entry{seed});
+    pool.entries.add(Entry{tile});
+    pool.entries.add(Entry{seed});
 
     pool_calculate_total_weights(pool);
 
-    stack_vector_add(ltb, pool);
+    ltb.add(pool);
 
     return ltb;
 }
@@ -29,16 +29,16 @@ LootTable static make_tree_loottable(ItemId tile, ItemId seed){
     LootTable ltb;
 
     Pool item_pool;
-    stack_vector_add(item_pool.entries, Entry{.item_id = tile, .min = 2, .max = 5,});
+    item_pool.entries.add(Entry{.item_id = tile, .min = 2, .max = 5,});
     pool_calculate_total_weights(item_pool);
 
     Pool seed_pool;
-    stack_vector_add(seed_pool.entries, Entry{seed});
-    stack_vector_add(seed_pool.entries, Entry{ItemId::Air});
+    seed_pool.entries.add(Entry{seed});
+    seed_pool.entries.add(Entry{ItemId::Air});
     pool_calculate_total_weights(seed_pool);
 
-    stack_vector_add(ltb, item_pool);
-    stack_vector_add(ltb, seed_pool);
+    ltb.add(item_pool);
+    ltb.add(seed_pool);
 
     return ltb;
 }
@@ -79,7 +79,7 @@ LootTableResults roll_loot_table(const LootTable& ltb){
 
                 if(weights_so_far > rolled_weight){
                     std::uniform_int_distribution<> item_dist(entry.min, entry.max);
-                    stack_vector_add(results, ItemStack{entry.item_id, item_dist(global.rng)});
+                    results.add(ItemStack{entry.item_id, item_dist(global.rng)});
                     break;
                 }
             }
