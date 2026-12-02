@@ -387,7 +387,7 @@ void world_break_tile(World& world, Vector2 pos){
         return;
     }
 
-    auto dropped = roll_loot_table(global.loot[tile_id]);
+    auto dropped = global.loot[tile_id].roll();
     for(auto& stack : dropped){
         world_drop_item(world, pos, stack);
     }

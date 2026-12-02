@@ -259,25 +259,26 @@ void game_draw(){
                     break;
                 }
                 case TileSpriteType::Attached:{
-                    auto is_solid = [&](int32_t test_x, int32_t test_y){
+                    auto is_attachable = [&](int32_t test_x, int32_t test_y){
                         if (test_x < 0 || test_y < 0 || test_x >= WORLD_WIDTH || test_y >= WORLD_HEIGHT){
                             return true;
                         }
 
-                        auto& tile_colision = global.tiles[world.map[test_y][test_x]].colision;
-                        return tile_colision == TileColision::Solid || (tile_colision == TileColision::Platform && test_y == y + 1);
+                        const TileId checked_id = world.map[test_y][test_x];
+                        const Tile& tile = global.tiles[checked_id];
+                        return (tile.colision == TileColision::Solid || (tile.colision == TileColision::Platform && test_y == y + 1)) && checked_id != tile_id;
                     };
 
-                    if(is_solid(x, y + 1)){
+                    if(is_attachable(x, y + 1)){
                         draw(sprite.rects.attached.up);
                     }
-                    else if(is_solid(x, y - 1)){
+                    else if(is_attachable(x, y - 1)){
                         draw(sprite.rects.attached.down);
                     }
-                    else if(is_solid(x - 1, y)){
+                    else if(is_attachable(x - 1, y)){
                         draw(sprite.rects.attached.right);
                     }
-                    else if(is_solid(x + 1, y)){
+                    else if(is_attachable(x + 1, y)){
                         draw(sprite.rects.attached.left);
                     }
                     else{

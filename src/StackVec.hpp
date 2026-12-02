@@ -8,7 +8,7 @@
 
 // This should not be used with any types that allocate memory
 template <typename T, size_t N>
-struct StackVec{
+struct StackVec final{
     static constexpr size_t capacity = N;
     size_t size{};
     T data[N]{};
@@ -20,6 +20,25 @@ struct StackVec{
         assert(vec.capacity >= list.size());
 
         for(auto& it : list){
+            vec.add(it);
+        }
+    }
+
+    constexpr StackVec(const StackVec& other){
+        auto& vec = *this;
+
+        for(auto& it : other){
+            vec.add(it);
+        }
+    }
+
+    constexpr void operator=(this StackVec& vec, const StackVec& other){
+        if(&vec == &other){
+            return;
+        }
+
+        vec.clear();
+        for(auto& it : other){
             vec.add(it);
         }
     }

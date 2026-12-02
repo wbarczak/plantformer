@@ -44,4 +44,4 @@ static constexpr size_t TOOLBAR_INVENTORY_ROW = 0;
 
 static constexpr size_t LOOTTABLE_MAX_POOL_ENTRIES = 10;
 static constexpr size_t LOOTTABLE_MAX_POOLS = 10;
-static constexpr int32_t LOOTTABLE_MAX_RESULTS = 10;
+static constexpr int32_t LOOTTABLE_MAX_RESULTS = 20;

@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cassert>
-#include <array>
 
 #include "Constants.hpp"
 #include "ItemId.hpp"
