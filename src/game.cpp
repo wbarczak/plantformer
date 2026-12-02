@@ -27,7 +27,7 @@ static constexpr int32_t OFFSET_BETWEEN_SLOTS = 2;
 
 void game_on_enter(){
     game.world = make_new_world();
-    game.inv = make_new_inventory();
+    game.inv = Inventory::make();
 }
 
 void game_on_exit(){
@@ -42,8 +42,9 @@ void game_update(){
         game.inv_on = !game.inv_on;
         if(!game.inv_on){
             bool break_out{};
-            for(auto& row : game.inv.items){
-                for(auto& item : row){
+            for(size_t y{}; y < PLAYER_INVENTORY_Y; y++){
+                for(size_t x{}; x < PLAYER_INVENTORY_X; x++){
+                    auto& item = game.inv[y * PLAYER_INVENTORY_X + x];
                     if(item.item_id == ItemId::Air){
                         item = game.mouse;
                         game.mouse = {};
@@ -59,33 +60,34 @@ void game_update(){
     }
 
     bool clicked_inv{};
-    const int32_t inv_rows_to_display = game.inv_on? INVENTORY_ITEM_COUNT_ON_Y_AXIS : 1;
+    const int32_t inv_rows_to_display = game.inv_on? PLAYER_INVENTORY_Y : 1;
     Rectangle slot_rect{.width = PIXELS_PER_TILE, .height = PIXELS_PER_TILE};
     const int32_t which_x = static_cast<int32_t>(input.mouse.x) / (static_cast<int32_t>(PIXELS_PER_TILE) + OFFSET_BETWEEN_SLOTS);
     const int32_t which_y = static_cast<int32_t>(input.mouse.y) / (static_cast<int32_t>(PIXELS_PER_TILE) + OFFSET_BETWEEN_SLOTS);
-    if(which_x >= 0 && which_x < INVENTORY_ITEM_COUNT_ON_X_AXIS && which_x >= 0 && which_y < inv_rows_to_display){
+    if(which_x >= 0 && which_x < PLAYER_INVENTORY_X && which_x >= 0 && which_y < inv_rows_to_display){
         slot_rect.x = which_x * (PIXELS_PER_TILE + OFFSET_BETWEEN_SLOTS);
         slot_rect.y = which_y * (PIXELS_PER_TILE + OFFSET_BETWEEN_SLOTS);
+        auto& slot = game.inv.items[which_y * PLAYER_INVENTORY_X + which_x];
 
         if(CheckCollisionPointRec(input.mouse, slot_rect)){
             if(input.left_click){
                 if(!game.inv_on){
                     game.selected = which_x;
                 }
-                else if(game.inv.items[which_y][which_x].item_id == game.mouse.item_id){
-                    game.inv.items[which_y][which_x].merge(game.mouse);
+                else if(slot.item_id == game.mouse.item_id && !slot.empty()){
+                    slot.merge(game.mouse);
                 }
                 else{
-                    std::swap(game.mouse, game.inv.items[which_y][which_x]);
+                    std::swap(game.mouse, slot);
                 }
             }
             else if(input.right_click){
-                if(game.mouse.item_id == ItemId::Air){
-                    const int32_t half = game.inv.items[which_y][which_x].count / 2;
-                    game.mouse.merge_some(game.inv.items[which_y][which_x], half);
+                if(game.mouse.item_id == ItemId::Air && game.mouse.can_merge(slot)){
+                    const int32_t half = slot.count / 2;
+                    game.mouse.merge_some(slot, half);
                 }
-                else{
-                    game.inv.items[which_y][which_x].merge_some(game.mouse, 1);
+                else if(slot.can_merge(game.mouse)){
+                    slot.merge_some(game.mouse, 1);
                 }
             }
             clicked_inv = true;
@@ -111,7 +113,7 @@ void game_update(){
         world_break_tile(world, cursor_tile_pos);
     }
     else if(input.place_held && !clicked_inv && !game.inv_on){
-        ItemStack& selected_item = game.inv.items[TOOLBAR_INVENTORY_ROW][game.selected];
+        ItemStack& selected_item = game.inv.items[game.selected];
         world_place_item(world, cursor_tile_pos, selected_item);
     }
 
@@ -178,10 +180,13 @@ void game_update(){
                 continue;
             }
             for(auto& stack : world.dropped[world.player.pos.y][world.player.pos.x]){
+                if(stack.empty()){
+                    continue;
+                }
                 if(CheckCollisionRecs(
                     move_rect_by_vector(PLAYER_HITBOX, world.player.pos),
                     move_rect_by_vector(DROPPED_STACK_HITBOX, stack.pos_within + vector2_floor(world.player.pos)))){
-                    inventory_pickup(game.inv, stack.stack);
+                    game.inv.add(stack);
                 }
             }
         }
@@ -311,7 +316,7 @@ void game_draw(){
     for(int32_t y{}; y < WORLD_HEIGHT; y++){
         for(int32_t x{}; x < WORLD_WIDTH; x++){
             for(auto& dropped : world.dropped[y][x]){
-                Sprite sprite = global.assets.mini_icon_sprites[dropped.stack.item_id];
+                Sprite sprite = global.assets.mini_icon_sprites[dropped.item_id];
                 Rectangle dropped_rect{
                     .x = (x + dropped.pos_within.x)* PIXELS_PER_TILE,
                     .y = (y + dropped.pos_within.y) * PIXELS_PER_TILE,
@@ -320,8 +325,8 @@ void game_draw(){
                 };
                 dropped_rect.y += sin(global.elapsed * 4) * 2;
                 DrawTexturePro(sprite.tex, sprite.rect, dropped_rect, DROPPED_STACK_DRAWING_ORIGIN, {}, WHITE);
-                if(dropped.stack.count > 1){
-                    DrawText(std::to_string(dropped.stack.count).c_str(), dropped_rect.x, dropped_rect.y, 8, BLACK);
+                if(dropped.count > 1){
+                    DrawText(std::to_string(dropped.count).c_str(), dropped_rect.x, dropped_rect.y, 8, BLACK);
                 }
             }
         }
@@ -339,12 +344,13 @@ void game_draw(){
     EndMode2D();
     
     Rectangle slot_dest{.width = PIXELS_PER_TILE, .height = PIXELS_PER_TILE};
-    for(auto& row : game.inv.items){
-        for(auto& item : row){
+    for(size_t y{}; y < PLAYER_INVENTORY_Y; y++){
+        for(size_t x{}; x < PLAYER_INVENTORY_X; x++){
+            auto& item = game.inv[y * PLAYER_INVENTORY_X + x];
             DrawRectangleRec(slot_dest, {0, 0, 0, 100});
             Sprite item_sprite = global.assets.item_sprites[item.item_id];
             DrawTexturePro(item_sprite.tex, item_sprite.rect, slot_dest, {}, {}, WHITE);
-            if(&item == &game.inv.items[0][game.selected]){
+            if(game.selected == x && y == 0){
                 DrawRectangleLinesEx(slot_dest, 1, WHITE);
             }
             if(global.items[item.item_id].type == ItemType::Seed){

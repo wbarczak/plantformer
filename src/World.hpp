@@ -21,16 +21,10 @@ struct Player{
     bool respawning = false;
 };
 
-struct DroppedItem{
-    ItemId item_id{};
-    Vector2 position{};
-};
-
 // To access a tile at (x, y) do tiles[y][x] cuz that's more intuitive for me
 using TileMap = std::array<std::array<TileId, WORLD_WIDTH>, WORLD_HEIGHT>;
 
-struct DroppedStack{
-    ItemStack stack;
+struct DroppedStack : public ItemStack{
     Vector2 pos_within{};
 };
 

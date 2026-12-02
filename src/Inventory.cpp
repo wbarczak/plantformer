@@ -36,7 +36,7 @@ void ItemStack::remove(this ItemStack& stack, int32_t count){
 }
 
 bool ItemStack::can_merge(this const ItemStack& stack, const ItemStack& other){
-    return stack.item_id == other.item_id || (stack.empty() && !other.empty());
+    return (stack.item_id == other.item_id && !stack.empty()) || (stack.empty() && !other.empty());
 }
 
 void ItemStack::merge_some(this ItemStack& stack, ItemStack& other, int32_t count){
@@ -52,45 +52,54 @@ void ItemStack::merge(this ItemStack& stack, ItemStack& other){
     stack.merge_some(other, count);
 }
 
-Inventory make_new_inventory(){
-    Inventory inv;
+Inventory Inventory::make(){
+    Inventory inv{.items = {}};
 
-    for(auto& row : inv.items){
-        row.fill({});
-    };
-
-    inv.items[0][0] = {ItemId::Dirt, 10};
-    inv.items[0][1] = {ItemId::Platform, 10};
-    inv.items[0][2] = {ItemId::Spike, 10};
-    inv.items[0][3] = {ItemId::Checkpoint, 10};
+    inv.items[0] = {ItemId::Dirt, 10};
+    inv.items[1] = {ItemId::Platform, 10};
+    inv.items[2] = {ItemId::Spike, 10};
+    inv.items[3] = {ItemId::Checkpoint, 10};
 
     return inv;
 }
 
-void inventory_pickup(Inventory& inv, ItemStack& stack){
-    if(stack.item_id == ItemId::Air){
-        return;
-    }
-    
-    for(auto& row : inv.items){
-        for(auto& inv_stack : row){
-            if(inv_stack.item_id != stack.item_id){
-                continue;
-            }
-            inv_stack.merge(stack);
+int32_t Inventory::space(this Inventory& inv, ItemId item_id){
+    int32_t count{};
 
-            if(stack.empty()){
-                return;
-            }
+    for(auto& stack : inv.items){
+        if(stack.item_id == item_id){
+            count += stack.free();
+        }
+        else if(stack.empty()){
+            count += global.items[item_id].stack_size;
         }
     }
 
-    for(auto& row : inv.items){
-        for(auto& inv_stack : row){
-            if(inv_stack.item_id == ItemId::Air){
-                inv_stack.merge(stack);
-                return;
-            }
+    return count;
+}
+
+void Inventory::add(this Inventory& inv, ItemStack& stack){
+    assert(!stack.empty());
+
+    ItemStack* empty = nullptr;
+
+    for(auto& inv_stack : inv.items){
+        if(!empty && inv_stack.empty()){
+            empty = &inv_stack;
         }
+
+        if(inv_stack.item_id != stack.item_id){
+            continue;
+        }
+
+        inv_stack.merge(stack);
+
+        if(stack.empty()){
+            return;
+        }
+    }
+
+    if(empty){
+        empty->merge(stack);
     }
 }

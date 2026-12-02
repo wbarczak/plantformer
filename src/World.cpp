@@ -315,7 +315,7 @@ bool world_drop_item(World& world, Vector2 pos, ItemStack& stack){
     }
     auto& dropped = world.dropped[pos.y][pos.x];
 
-    for(auto& [dropped_stack, _] : dropped){
+    for(auto& dropped_stack : dropped){
         if(!dropped_stack.empty() && dropped_stack.item_id == stack.item_id){
             dropped_stack.merge(stack);
 
@@ -327,11 +327,11 @@ bool world_drop_item(World& world, Vector2 pos, ItemStack& stack){
 
     std::uniform_real_distribution<> dist(.25f, .75f);
 
-    for(auto& [dropped_stack, stack_pos] : dropped){
+    for(auto& dropped_stack : dropped){
         if(dropped_stack.empty()){
             dropped_stack.merge(stack);
-            stack_pos.x = dist(global.rng);
-            stack_pos.y = dist(global.rng);
+            dropped_stack.pos_within.x = dist(global.rng);
+            dropped_stack.pos_within.y = dist(global.rng);
             return true;
         }
     }
@@ -359,7 +359,7 @@ bool world_player_drop_item(World& world, ItemStack& stack){
     }
     auto& dropped = world.dropped[pos.y][pos.x];
 
-    for(auto& [dropped_stack, _] : dropped){
+    for(auto& dropped_stack : dropped){
         if(!dropped_stack.empty() && dropped_stack.item_id == stack.item_id){
             dropped_stack.merge(stack);
 
@@ -371,11 +371,11 @@ bool world_player_drop_item(World& world, ItemStack& stack){
 
     std::uniform_real_distribution<> dist(.25f, .75f);
 
-    for(auto& [dropped_stack, stack_pos] : dropped){
+    for(auto& dropped_stack : dropped){
         if(dropped_stack.item_id == ItemId::Air){
             dropped_stack.merge(stack);
-            stack_pos.x = pos.x - floorf(pos.x);
-            stack_pos.y = dist(global.rng);
+            dropped_stack.pos_within.x = pos.x - floorf(pos.x);
+            dropped_stack.pos_within.y = dist(global.rng);
             return true;
         }
     }

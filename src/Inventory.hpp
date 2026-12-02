@@ -21,8 +21,25 @@ struct ItemStack{
 };
 
 struct Inventory{
-    std::array<std::array<ItemStack, INVENTORY_ITEM_COUNT_ON_X_AXIS>, INVENTORY_ITEM_COUNT_ON_Y_AXIS> items;
-};
+    static constexpr size_t size = PLAYER_INVENTORY_X * PLAYER_INVENTORY_Y;
+    ItemStack items[size];
 
-Inventory make_new_inventory();
-void inventory_pickup(Inventory& inv, ItemStack& stack);
+    Inventory static make();
+
+    auto& operator[](this auto& inv, size_t index){
+        assert(index < inv.size);
+        
+        return inv.items[index];
+    }
+
+    auto* begin(this Inventory& inv){
+        return inv.items;
+    }
+
+    auto* end(this Inventory& inv){
+        return inv.items + inv.size;
+    }
+
+    int32_t space(this Inventory& inv, ItemId item_id);
+    void add(this Inventory& inv, ItemStack& stack);
+};
