@@ -32,6 +32,11 @@ struct Inventory{
         return inv.items[index];
     }
 
+    auto& at(this auto& inv, size_t x, size_t y){
+        const size_t i = y * PLAYER_INVENTORY_X + x;
+        return inv[i];
+    }
+
     auto* begin(this Inventory& inv){
         return inv.items;
     }

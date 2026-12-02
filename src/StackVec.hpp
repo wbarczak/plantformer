@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <cassert>
 #include <algorithm>
+#include <initializer_list>
 
 // This should not be used with any types that allocate memory
 template <typename T, size_t N>
@@ -11,6 +12,28 @@ struct StackVec{
     static constexpr size_t capacity = N;
     size_t size{};
     T data[N]{};
+
+    constexpr StackVec() = default;
+
+    constexpr StackVec(std::initializer_list<T> list){
+        auto& vec = *this;
+        assert(vec.capacity >= list.size());
+
+        for(auto& it : list){
+            vec.add(it);
+        }
+    }
+
+    StackVec constexpr static make(size_t size, const T& fill){
+        assert(capacity >= size);
+        StackVec vec;
+
+        for(size_t i{}; i < size; i++){
+            vec.add(fill);
+        }
+
+        return vec;
+    }
 
     constexpr auto& operator[](this auto& vec, size_t index){
         assert(index < vec.data.size());
@@ -51,7 +74,10 @@ struct StackVec{
     constexpr void swap_remove(this auto& vec, size_t index){
         assert(index < vec.size);
     
-        std::swap(vec.data[index], vec.data[vec.size - 1]);
+        if(index != vec.size - 1){
+            std::swap(vec.data[index], vec.data[vec.size - 1]);
+        }
+        
         vec.size -= 1;
     }
 

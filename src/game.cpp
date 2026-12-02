@@ -26,7 +26,7 @@ static struct GameData{
 static constexpr int32_t OFFSET_BETWEEN_SLOTS = 2;
 
 void game_on_enter(){
-    game.world = make_new_world();
+    game.world = World::make();
     game.inv = Inventory::make();
 }
 
@@ -65,6 +65,7 @@ void game_update(){
     const int32_t which_x = static_cast<int32_t>(input.mouse.x) / (static_cast<int32_t>(PIXELS_PER_TILE) + OFFSET_BETWEEN_SLOTS);
     const int32_t which_y = static_cast<int32_t>(input.mouse.y) / (static_cast<int32_t>(PIXELS_PER_TILE) + OFFSET_BETWEEN_SLOTS);
     if(which_x >= 0 && which_x < PLAYER_INVENTORY_X && which_x >= 0 && which_y < inv_rows_to_display){
+        clicked_inv = true;
         slot_rect.x = which_x * (PIXELS_PER_TILE + OFFSET_BETWEEN_SLOTS);
         slot_rect.y = which_y * (PIXELS_PER_TILE + OFFSET_BETWEEN_SLOTS);
         auto& slot = game.inv.items[which_y * PLAYER_INVENTORY_X + which_x];
@@ -74,14 +75,16 @@ void game_update(){
                 if(!game.inv_on){
                     game.selected = which_x;
                 }
-                else if(slot.item_id == game.mouse.item_id && !slot.empty()){
-                    slot.merge(game.mouse);
-                }
                 else{
-                    std::swap(game.mouse, slot);
+                    if(slot.item_id == game.mouse.item_id && !slot.empty()){
+                        slot.merge(game.mouse);
+                    }
+                    else{
+                        std::swap(game.mouse, slot);
+                    }
                 }
             }
-            else if(input.right_click){
+            else if(input.right_click && game.inv_on){
                 if(game.mouse.item_id == ItemId::Air && game.mouse.can_merge(slot)){
                     const int32_t half = slot.count / 2;
                     game.mouse.merge_some(slot, half);
@@ -90,11 +93,7 @@ void game_update(){
                     slot.merge_some(game.mouse, 1);
                 }
             }
-            clicked_inv = true;
         }
-    }
-    if(input.mouse.x <= slot_rect.x + slot_rect.width && input.mouse.y <= slot_rect.y + slot_rect.height){
-        clicked_inv = true;
     }
 
     if(!clicked_inv && game.inv_on && game.mouse.item_id != ItemId::Air){
@@ -162,8 +161,7 @@ void game_update(){
     }
 
     world.player.respawning= false;
-    world_colisions_x(world);
-    world_colisions_y(world);
+    world.collisions();
 
     Position player_position;
     player_position.x = world.player.pos.x;
@@ -173,10 +171,10 @@ void game_update(){
     }
 
     // Scan for items from all the tiles a player is in ! ! ! ! ! !
-    auto rect_info = make_rect_coords(move_rect_by_vector(PLAYER_HITBOX, world.player.pos));
+    auto rect_info = RectCoords::make(move_rect_by_vector(PLAYER_HITBOX, world.player.pos));
     for(int32_t y = rect_info.min_y; y <= rect_info.max_y; y++){
         for(int32_t x = rect_info.min_x; x <= rect_info.max_x; x++){
-            if(!world_contains_position(Vector2{static_cast<float>(x), static_cast<float>(y)})){
+            if(!world.contains(x, y)){
                 continue;
             }
             for(auto& stack : world.dropped[world.player.pos.y][world.player.pos.x]){
