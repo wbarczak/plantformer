@@ -25,9 +25,13 @@ using LootTableResults = StackVec<ItemStack, LOOTTABLE_MAX_RESULTS>;
 
 LootTableResults roll_loot_table(const LootTable& ltb);
 
-void constexpr pool_calculate_total_weights(Pool& pool){
+void constexpr pool_fix(Pool& pool){
     pool.weights_total = {};
     for(auto& entry : pool.entries){
+        if(entry.item_id == ItemId::Air){
+            entry.min = 0;
+            entry.max = 0;
+        }
         pool.weights_total += entry.weight;
     }
 }
@@ -39,7 +43,7 @@ LootTable constexpr make_tile_loottable(ItemId tile, ItemId seed){
     pool.entries.add(Entry{tile});
     pool.entries.add(Entry{seed});
 
-    pool_calculate_total_weights(pool);
+    pool_fix(pool);
 
     ltb.add(pool);
 
@@ -51,12 +55,12 @@ LootTable constexpr make_tree_loottable(ItemId tile, ItemId seed){
 
     Pool item_pool;
     item_pool.entries.add(Entry{.item_id = tile, .min = 2, .max = 5,});
-    pool_calculate_total_weights(item_pool);
+    pool_fix(item_pool);
 
     Pool seed_pool;
     seed_pool.entries.add(Entry{seed});
     seed_pool.entries.add(Entry{ItemId::Air});
-    pool_calculate_total_weights(seed_pool);
+    pool_fix(seed_pool);
 
     ltb.add(item_pool);
     ltb.add(seed_pool);
@@ -79,7 +83,7 @@ LootTables constexpr make_loot_tables(){
 
     for(auto& loot : ltb.data){
         for(auto& pool : loot){
-            pool_calculate_total_weights(pool);
+            pool_fix(pool);
         }
     }
 

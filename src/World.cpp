@@ -1,9 +1,8 @@
 #include "World.hpp"
 
 #include "Constants.hpp"
-#include "Items.hpp"
-#include "Tiles.hpp"
 #include "math_helpers.hpp"
+#include "Global.hpp"
 
 TreeInfo static make_tree_info(float time_to_grow){
     TreeInfo info;
@@ -287,23 +286,21 @@ void world_place_item(World& world, Vector2 pos, ItemStack& stack){
 
     ItemType type = global.items[stack.item_id].type;
 
-    assert(stack_valid(stack));
+    assert(stack.valid());
 
     TileId tile_id{};
 
     switch(type){
         case ItemType::Tile:
             tile_id = global.items[stack.item_id].tile;
-            if(stack_remove_exact(stack)){
-                world.map[pos.y][pos.x] = tile_id;
-            }
+            stack.remove(1);
+            world.map[pos.y][pos.x] = tile_id;
             break;
         case ItemType::Seed:{
             tile_id = global.items[stack.item_id].seed_of;
-            if(stack_remove_exact(stack)){
-                world.map[pos.y][pos.x] = tile_id;
-                world.trees[pos.y][pos.x] = make_tree_info(5);
-            }
+            stack.remove(1);
+            world.map[pos.y][pos.x] = tile_id;
+            world.trees[pos.y][pos.x] = make_tree_info(5);
             break;
         }
         case ItemType::Dummy:
@@ -319,16 +316,20 @@ bool world_drop_item(World& world, Vector2 pos, ItemStack& stack){
     auto& dropped = world.dropped[pos.y][pos.x];
 
     for(auto& [dropped_stack, _] : dropped){
-        if(dropped_stack.item_id == stack.item_id && stack_merge(dropped_stack, stack)){
-            return true;
+        if(!dropped_stack.empty() && dropped_stack.item_id == stack.item_id){
+            dropped_stack.merge(stack);
+
+            if(stack.empty()){
+                return true;
+            }
         }
     }
 
     std::uniform_real_distribution<> dist(.25f, .75f);
 
     for(auto& [dropped_stack, stack_pos] : dropped){
-        if(dropped_stack.item_id == ItemId::Air){
-            std::swap(dropped_stack, stack);
+        if(dropped_stack.empty()){
+            dropped_stack.merge(stack);
             stack_pos.x = dist(global.rng);
             stack_pos.y = dist(global.rng);
             return true;
@@ -340,9 +341,9 @@ bool world_drop_item(World& world, Vector2 pos, ItemStack& stack){
 
 bool world_drop_some_item(World& world, Vector2 pos, ItemStack& stack, int32_t count){
     ItemStack to_drop{};
-    stack_move_some(to_drop, stack, count);
+    to_drop.merge_some(stack, count);
     if(!world_drop_item(world, pos, to_drop)){
-        stack_merge(stack, to_drop);
+        stack.merge(to_drop);
         return false;
     }
     return true;
@@ -359,8 +360,12 @@ bool world_player_drop_item(World& world, ItemStack& stack){
     auto& dropped = world.dropped[pos.y][pos.x];
 
     for(auto& [dropped_stack, _] : dropped){
-        if(dropped_stack.item_id == stack.item_id && stack_merge(dropped_stack, stack)){
-            return true;
+        if(!dropped_stack.empty() && dropped_stack.item_id == stack.item_id){
+            dropped_stack.merge(stack);
+
+            if(stack.empty()){
+                return true;
+            }
         }
     }
 
@@ -368,7 +373,7 @@ bool world_player_drop_item(World& world, ItemStack& stack){
 
     for(auto& [dropped_stack, stack_pos] : dropped){
         if(dropped_stack.item_id == ItemId::Air){
-            std::swap(dropped_stack, stack);
+            dropped_stack.merge(stack);
             stack_pos.x = pos.x - floorf(pos.x);
             stack_pos.y = dist(global.rng);
             return true;
@@ -380,9 +385,9 @@ bool world_player_drop_item(World& world, ItemStack& stack){
 
 bool world_player_drop_some_item(World& world, ItemStack& stack, int32_t count){
     ItemStack to_drop{};
-    stack_move_some(to_drop, stack, count);
+    to_drop.merge_some(stack, count);
     if(!world_player_drop_item(world, to_drop)){
-        stack_merge(stack, to_drop);
+        stack.merge(to_drop);
         return false;
     }
     return true;

@@ -1,16 +1,12 @@
 #pragma once
 
 #include <array>
-#include <random>
-#include <algorithm>
-#include <unordered_map>
 
 #include <raylib.h>
 
 #include "Constants.hpp"
-#include "Global.hpp"
-#include "Items.hpp"
 #include "Tiles.hpp"
+#include "Inventory.hpp"
 
 struct Position{
     int32_t x{}, y{};

@@ -18,6 +18,9 @@ LootTableResults roll_loot_table(const LootTable& ltb){
 
                 if(weights_so_far > rolled_weight){
                     std::uniform_int_distribution<> item_dist(entry.min, entry.max);
+                    if(entry.item_id == ItemId::Air){
+                        break;
+                    }
                     results.add(ItemStack{entry.item_id, item_dist(global.rng)});
                     break;
                 }

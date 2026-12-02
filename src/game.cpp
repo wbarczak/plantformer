@@ -73,7 +73,7 @@ void game_update(){
                     game.selected = which_x;
                 }
                 else if(game.inv.items[which_y][which_x].item_id == game.mouse.item_id){
-                    stack_merge(game.inv.items[which_y][which_x], game.mouse);
+                    game.inv.items[which_y][which_x].merge(game.mouse);
                 }
                 else{
                     std::swap(game.mouse, game.inv.items[which_y][which_x]);
@@ -82,10 +82,10 @@ void game_update(){
             else if(input.right_click){
                 if(game.mouse.item_id == ItemId::Air){
                     const int32_t half = game.inv.items[which_y][which_x].count / 2;
-                    stack_move_some(game.mouse, game.inv.items[which_y][which_x], half);
+                    game.mouse.merge_some(game.inv.items[which_y][which_x], half);
                 }
                 else{
-                    stack_move_some(game.inv.items[which_y][which_x], game.mouse, 1);
+                    game.inv.items[which_y][which_x].merge_some(game.mouse, 1);
                 }
             }
             clicked_inv = true;

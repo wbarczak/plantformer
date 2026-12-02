@@ -9,13 +9,13 @@
 template <typename T, size_t N>
 struct StackVec{
     static constexpr size_t capacity = N;
-    T data[N]{};
     size_t size{};
+    T data[N]{};
 
-    constexpr auto& operator[](this auto& vec, size_t i){
-        assert(i < vec.data.size());
+    constexpr auto& operator[](this auto& vec, size_t index){
+        assert(index < vec.data.size());
         
-        return vec.data[i];
+        return vec.data[index];
     }
 
     constexpr auto* begin(this auto& vec){
@@ -26,23 +26,38 @@ struct StackVec{
         return vec.data + vec.size;
     }
 
-    constexpr void add(this auto& vec, T val){
+    constexpr void add(this auto& vec, const T& val){
         assert(vec.size < N);
     
         vec.data[vec.size] = val;
         vec.size += 1;
     }
 
-    constexpr void remove(this auto& vec, size_t i){
-        assert(i < vec.size);
-    
-        std::swap(vec.data[i], vec.data[vec.size - 1]);
+    constexpr void remove(this auto& vec, size_t index){
+        assert(index < vec.size);
+
+        for(size_t i = index; i < vec.size; i++){
+            vec.data[i] = vec.data[i + 1];
+        }
         vec.size -= 1;
     }
 
-    constexpr T* remove(this auto& vec, T* ptr){
-        const size_t i = ptr - vec.data;
-        stack_vector_remove(vec, i);
+    constexpr void remove(this auto& vec, T* ptr){
+        const size_t index = ptr - vec.data;
+        vec.remove(vec, index);
+        return ptr;
+    }
+
+    constexpr void swap_remove(this auto& vec, size_t index){
+        assert(index < vec.size);
+    
+        std::swap(vec.data[index], vec.data[vec.size - 1]);
+        vec.size -= 1;
+    }
+
+    constexpr T* swap_remove(this auto& vec, T* ptr){
+        const size_t index = ptr - vec.data;
+        vec.swap_remove(vec, index);
         return ptr;
     }
 

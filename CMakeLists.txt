@@ -23,7 +23,7 @@ PRIVATE
 )
 
 target_compile_features(plantformer PRIVATE cxx_std_23)
-target_compile_options(plantformer PRIVATE -Wall -Wpedantic -Werror)
+target_compile_options(plantformer PRIVATE -Wall -Wpedantic -Werror -O0)
 
 add_compile_definitions(plantformer PRIVATE ASSETS="${PROJECT_SOURCE_DIR}/assets/")
 #add_compile_definitions(plantformer PRIVATE ASSETS="/assets/")

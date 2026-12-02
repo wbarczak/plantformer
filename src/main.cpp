@@ -5,7 +5,6 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "Assets.hpp"
 #include "Global.hpp"
 #include "Constants.hpp"
 

@@ -1,93 +1,55 @@
 #include "Inventory.hpp"
 
 #include <cassert>
+#include <algorithm>
 
 #include "Global.hpp"
+#include "ItemId.hpp"
 
-bool stack_valid_item_count(ItemStack stack){
-    return stack.count > 0 && stack.count <= global.items[stack.item_id].stack_size;
+bool ItemStack::valid(this const ItemStack& stack){
+    return (stack.count > 0 && stack.count <= global.items[stack.item_id].stack_size)
+        || (stack.item_id == ItemId::Air && stack.count == 0);
 }
 
-bool stack_valid(ItemStack stack){
-    return stack_valid_item_count(stack) || stack.item_id == ItemId::Air;
+bool ItemStack::empty(this const ItemStack& stack){
+    return stack.item_id == ItemId::Air;
 }
 
-int32_t stack_remove_clamped(ItemStack& stack, int32_t count){
-    assert(stack.item_id != ItemId::Air);
+int32_t ItemStack::free(this const ItemStack& stack){
+    return global.items[stack.item_id].stack_size - stack.count;
+}
 
-    if(stack.count <= count){
-        count -= stack.count;
-        stack = {};
-        return count;
-    }
+void ItemStack::add(this ItemStack& stack, int32_t count){
+    assert(stack.free() >= count && !stack.empty());
+
+    stack.count += count;
+}
+
+void ItemStack::remove(this ItemStack& stack, int32_t count){
+    assert(stack.count >= count);
 
     stack.count -= count;
 
-    return 0;
+    if(!stack.count){
+        stack = {};
+    }
 }
 
-bool stack_remove_exact(ItemStack& stack, int32_t count){
-    if(stack.count >= count){
-        stack_remove_clamped(stack, count);
-        return true;
-    }
-    return false;
+bool ItemStack::can_merge(this const ItemStack& stack, const ItemStack& other){
+    return stack.item_id == other.item_id || (stack.empty() && !other.empty());
 }
 
-int32_t stack_add_clamped(ItemStack& stack, int32_t count){
-    assert(stack.item_id != ItemId::Air);
+void ItemStack::merge_some(this ItemStack& stack, ItemStack& other, int32_t count){
+    assert(other.count >= count && stack.free() >= count && stack.can_merge(other));
 
-    const int32_t free = global.items[stack.item_id].stack_size - stack.count;
-    if(free >= count){
-        stack.count += count;
-        return 0;
-    }
-
-    stack.count = global.items[stack.item_id].stack_size;
-    return count - free;
+    stack.item_id = other.item_id;
+    stack.add(count);
+    other.remove(count);
 }
 
-// Attempts to increase a stack, returns if it could
-bool stack_add_exact(ItemStack& stack, int32_t count){
-    if(global.items[stack.item_id].stack_size - stack.count >= count){
-        stack_add_clamped(stack, 1);
-        return true;
-    }
-    return false;
-}
-
-bool stack_merge(ItemStack& stack1, ItemStack& stack2){
-    if(stack1.item_id != stack2.item_id || stack1.item_id == ItemId::Air){
-        return false;
-    }
-    stack2.count = stack_add_clamped(stack1, stack2.count);
-
-    if(stack2.count == 0){
-        stack2 = {};
-        return true;
-    }
-
-    return false;
-}
-
-bool stack_move_some(ItemStack& stack1, ItemStack& stack2, int32_t count){
-    bool can_move = ((stack1.item_id == stack2.item_id && stack1.item_id != ItemId::Air)
-        || (stack1.item_id == ItemId::Air && stack2.item_id != ItemId::Air))
-        && stack2.count >= count;
-    if(!can_move){
-        return false;
-    }
-
-    stack1.item_id = stack2.item_id;
-    const int32_t leftover = stack_add_clamped(stack1, count);
-    stack2.count -= count - leftover;
-
-    if(stack2.count == 0){
-        stack2 = {};
-        return true;
-    }
-
-    return false;
+void ItemStack::merge(this ItemStack& stack, ItemStack& other){
+    const int32_t count = std::min(stack.free(), other.count);
+    stack.merge_some(other, count);
 }
 
 Inventory make_new_inventory(){
@@ -112,7 +74,12 @@ void inventory_pickup(Inventory& inv, ItemStack& stack){
     
     for(auto& row : inv.items){
         for(auto& inv_stack : row){
-            if(stack_merge(inv_stack, stack)){
+            if(inv_stack.item_id != stack.item_id){
+                continue;
+            }
+            inv_stack.merge(stack);
+
+            if(stack.empty()){
                 return;
             }
         }
@@ -121,7 +88,7 @@ void inventory_pickup(Inventory& inv, ItemStack& stack){
     for(auto& row : inv.items){
         for(auto& inv_stack : row){
             if(inv_stack.item_id == ItemId::Air){
-                std::swap(inv_stack, stack);
+                inv_stack.merge(stack);
                 return;
             }
         }
