@@ -45,3 +45,11 @@ static constexpr size_t TOOLBAR_INVENTORY_ROW = 0;
 static constexpr size_t LOOTTABLE_MAX_POOL_ENTRIES = 10;
 static constexpr size_t LOOTTABLE_MAX_POOLS = 10;
 static constexpr int32_t LOOTTABLE_MAX_RESULTS = 20;
+
+static constexpr float GROW_STAGE_LENGTH = 1.f / 6.f;
+static constexpr float GROW_0 = GROW_STAGE_LENGTH * 1;
+static constexpr float GROW_1 = GROW_STAGE_LENGTH * 2;
+static constexpr float GROW_2 = GROW_STAGE_LENGTH * 3;
+static constexpr float GROW_3 = GROW_STAGE_LENGTH * 4;
+static constexpr float GROW_4 = GROW_STAGE_LENGTH * 5;
+static constexpr float GROW_5_END = 1.f;

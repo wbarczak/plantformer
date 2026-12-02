@@ -113,7 +113,11 @@ void game_update(){
     }
     else if(input.place_held && !clicked_inv && !game.inv_on){
         ItemStack& selected_item = game.inv.items[game.selected];
-        world_place_item(world, cursor_tile_pos, selected_item);
+        if(world.contains(cursor_tile_pos.x, cursor_tile_pos.y)
+            && world.can_place_at(cursor_tile_pos.x, cursor_tile_pos.y, selected_item.item_id)){
+
+            world.place_at(cursor_tile_pos.x, cursor_tile_pos.y, selected_item);
+        }
     }
 
     bool could_be_platforms_under_player = world.player.grounded && world.player.pos.y + SKIN_WIDTH < WORLD_HEIGHT;

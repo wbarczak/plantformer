@@ -32,7 +32,18 @@ struct StackVec final{
         }
     }
 
-    constexpr void operator=(this StackVec& vec, const StackVec& other){
+    StackVec constexpr static make(size_t size, const T& fill){
+        assert(capacity >= size);
+        StackVec vec;
+
+        for(size_t i{}; i < size; i++){
+            vec.add(fill);
+        }
+
+        return vec;
+    }
+
+    constexpr const StackVec& operator=(this auto& vec, const StackVec& other){
         if(&vec == &other){
             return;
         }
@@ -41,14 +52,16 @@ struct StackVec final{
         for(auto& it : other){
             vec.add(it);
         }
+
+        return vec;
     }
 
-    StackVec constexpr static make(size_t size, const T& fill){
-        assert(capacity >= size);
-        StackVec vec;
+    constexpr const StackVec& operator=(this auto& vec, std::initializer_list<T> list){
+        assert(vec.capacity >= list.size());
 
-        for(size_t i{}; i < size; i++){
-            vec.add(fill);
+        vec.clear();
+        for(auto& it : list){
+            vec.add(it);
         }
 
         return vec;

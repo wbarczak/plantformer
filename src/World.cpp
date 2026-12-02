@@ -68,6 +68,33 @@ bool World::can_place_at(this World& world, int32_t x, int32_t y, ItemId item_id
     }
 }
 
+void World::place_at(this World& world, int32_t x, int32_t y, ItemStack& stack){
+    assert(world.can_place_at(x, y, stack.item_id));
+
+    ItemType type = global.items[stack.item_id].type;
+
+    assert(stack.valid());
+
+    TileId tile_id{};
+
+    switch(type){
+        case ItemType::Dummy:
+            return;
+        case ItemType::Tile:
+            tile_id = global.items[stack.item_id].tile;
+            stack.remove(1);
+            world.map[y][x] = tile_id;
+            break;
+        case ItemType::Seed:{
+            tile_id = global.items[stack.item_id].seed_of;
+            stack.remove(1);
+            world.map[y][x] = tile_id;
+            world.trees[y][x] = make_tree_info(5);
+            break;
+        }
+    };
+}
+
 void World::respawn(this World& world){
     auto& player = world.player;
     
@@ -257,34 +284,20 @@ void World::collisions(this World& world){
     }
 }
 
-// Places an item if it can be
-void world_place_item(World& world, Vector2 pos, ItemStack& stack){
-    if(!world.can_place_at(pos.x, pos.y, stack.item_id)){
-        return;
+int32_t World::space(this World& world, int32_t x, int32_t y, ItemId item_id){
+    assert(world.contains(x, y));
+
+    int32_t count{};
+    for(auto& stack : world.dropped[y][x]){
+        if(stack.item_id == item_id){
+            count += stack.free();
+        }
+        else if(stack.empty()){
+            count += global.items[item_id].stack_size;
+        }
     }
 
-    ItemType type = global.items[stack.item_id].type;
-
-    assert(stack.valid());
-
-    TileId tile_id{};
-
-    switch(type){
-        case ItemType::Tile:
-            tile_id = global.items[stack.item_id].tile;
-            stack.remove(1);
-            world.map[pos.y][pos.x] = tile_id;
-            break;
-        case ItemType::Seed:{
-            tile_id = global.items[stack.item_id].seed_of;
-            stack.remove(1);
-            world.map[pos.y][pos.x] = tile_id;
-            world.trees[pos.y][pos.x] = make_tree_info(5);
-            break;
-        }
-        case ItemType::Dummy:
-            return;
-    };
+    return count;
 }
 
 // Drops as much of an item as it can into a specified position in the world, returns if it dropped everything

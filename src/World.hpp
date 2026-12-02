@@ -49,13 +49,12 @@ struct World{
     World static make();
     bool contains(this World& world, int32_t x, int32_t y);
     bool can_place_at(this World& world, int32_t x, int32_t y, ItemId item_id);
+    void place_at(this World& world, int32_t x, int32_t y, ItemStack& stack);
     void respawn(this World& world);
     void collisions(this World& world);
-    int32_t space(this World& world, int32_t x, int32_t y);
+    int32_t space(this World& world, int32_t x, int32_t y, ItemId item_id);
 };
 
-// Places an item if it can be
-void world_place_item(World& world, Vector2 pos, ItemStack& stack);
 // Drops as much of an item as it can into a specified position in the world, returns if it dropped everything
 bool world_drop_item(World& world, Vector2 pos, ItemStack& stack);
 bool world_drop_some_item(World& world, Vector2 pos, ItemStack& stack, int32_t count);
