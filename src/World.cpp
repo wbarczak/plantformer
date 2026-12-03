@@ -1,6 +1,7 @@
 #include "World.hpp"
 
 #include "Constants.hpp"
+#include "Inventory.hpp"
 #include "math_helpers.hpp"
 #include "Global.hpp"
 
@@ -112,8 +113,41 @@ void World::break_at(this World& world, int32_t x, int32_t y){
 
     auto dropped = global.loot[tile_id].roll();
     for(auto& stack : dropped){
-        world_drop_item(world, {(float)x, (float)y}, stack);
+        std::uniform_real_distribution<> dist(.25f, .75f);
+        world.drop_at(x, y, stack, {static_cast<float>(dist(global.rng)), static_cast<float>(dist(global.rng))});
     }
+}
+
+void World::drop_some_at(this World& world, int32_t x, int32_t y, ItemStack& stack, Vector2 pos_within, int32_t count){
+    assert(stack.count >= count && world.space_at(x, y, stack.item_id) > count);
+
+    DroppedStack* empty = nullptr;
+    for(auto& dropped : world.dropped[y][x]){
+        if(dropped.empty()){
+            if(!empty){
+                empty = &dropped;
+            }
+        }
+        else if(dropped.item_id == stack.item_id){
+            const int32_t to_drop = std::min(dropped.free(), count);
+            dropped.merge_some(stack, to_drop);
+            count -= to_drop;
+
+            if(!count){
+                return;
+            }
+        }
+    }
+
+    if(empty){
+        empty->merge_some(stack, count);
+        empty->pos_within = pos_within;
+    }
+}
+
+void World::drop_at(this World& world, int32_t x, int32_t y, ItemStack& stack, Vector2 pos_within){
+    const int32_t count = std::min(world.space_at(x, y, stack.item_id), stack.count);
+    world.drop_some_at(x, y, stack, pos_within, count);
 }
 
 void World::respawn(this World& world){
@@ -305,103 +339,18 @@ void World::collisions(this World& world){
     }
 }
 
-int32_t World::space(this World& world, int32_t x, int32_t y, ItemId item_id){
+int32_t World::space_at(this World& world, int32_t x, int32_t y, ItemId item_id){
     assert(world.contains(x, y));
 
     int32_t count{};
     for(auto& stack : world.dropped[y][x]){
-        if(stack.item_id == item_id){
-            count += stack.free();
-        }
-        else if(stack.empty()){
+        if(stack.empty()){
             count += global.items[item_id].stack_size;
+        }
+        else if(stack.item_id == item_id){
+            count += stack.free();
         }
     }
 
     return count;
-}
-
-// Drops as much of an item as it can into a specified position in the world, returns if it dropped everything
-bool world_drop_item(World& world, Vector2 pos, ItemStack& stack){
-    if(!world.contains(pos.x, pos.y)){
-        return false;
-    }
-    auto& dropped = world.dropped[pos.y][pos.x];
-
-    for(auto& dropped_stack : dropped){
-        if(!dropped_stack.empty() && dropped_stack.item_id == stack.item_id){
-            dropped_stack.merge(stack);
-
-            if(stack.empty()){
-                return true;
-            }
-        }
-    }
-
-    std::uniform_real_distribution<> dist(.25f, .75f);
-
-    for(auto& dropped_stack : dropped){
-        if(dropped_stack.empty()){
-            dropped_stack.merge(stack);
-            dropped_stack.pos_within.x = dist(global.rng);
-            dropped_stack.pos_within.y = dist(global.rng);
-            return true;
-        }
-    }
-
-    return false;
-}
-
-bool world_drop_some_item(World& world, Vector2 pos, ItemStack& stack, int32_t count){
-    ItemStack to_drop{};
-    to_drop.merge_some(stack, count);
-    if(!world_drop_item(world, pos, to_drop)){
-        stack.merge(to_drop);
-        return false;
-    }
-    return true;
-}
-
-bool world_player_drop_item(World& world, ItemStack& stack){
-    Vector2 pos = world.player.pos;
-    pos.y += PLAYER_HITBOX.y + PLAYER_HITBOX.height / 2;
-    pos.x += world.player.facing_left? -1 : 1;
-
-    if(!world.contains(pos.x, pos.y)){
-        return false;
-    }
-    auto& dropped = world.dropped[pos.y][pos.x];
-
-    for(auto& dropped_stack : dropped){
-        if(!dropped_stack.empty() && dropped_stack.item_id == stack.item_id){
-            dropped_stack.merge(stack);
-
-            if(stack.empty()){
-                return true;
-            }
-        }
-    }
-
-    std::uniform_real_distribution<> dist(.25f, .75f);
-
-    for(auto& dropped_stack : dropped){
-        if(dropped_stack.item_id == ItemId::Air){
-            dropped_stack.merge(stack);
-            dropped_stack.pos_within.x = pos.x - floorf(pos.x);
-            dropped_stack.pos_within.y = dist(global.rng);
-            return true;
-        }
-    }
-
-    return false;
-}
-
-bool world_player_drop_some_item(World& world, ItemStack& stack, int32_t count){
-    ItemStack to_drop{};
-    to_drop.merge_some(stack, count);
-    if(!world_player_drop_item(world, to_drop)){
-        stack.merge(to_drop);
-        return false;
-    }
-    return true;
 }

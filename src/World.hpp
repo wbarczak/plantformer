@@ -51,13 +51,9 @@ struct World{
     bool can_place_at(this World& world, int32_t x, int32_t y, ItemId item_id);
     void place_at(this World& world, int32_t x, int32_t y, ItemStack& stack);
     void break_at(this World& world, int32_t x, int32_t y);
+    void drop_some_at(this World& world, int32_t x, int32_t y, ItemStack& stack, Vector2 pos_within, int32_t count);
+    void drop_at(this World& world, int32_t x, int32_t y, ItemStack& stack, Vector2 pos_within);
     void respawn(this World& world);
     void collisions(this World& world);
-    int32_t space(this World& world, int32_t x, int32_t y, ItemId item_id);
+    int32_t space_at(this World& world, int32_t x, int32_t y, ItemId item_id);
 };
-
-// Drops as much of an item as it can into a specified position in the world, returns if it dropped everything
-bool world_drop_item(World& world, Vector2 pos, ItemStack& stack);
-bool world_drop_some_item(World& world, Vector2 pos, ItemStack& stack, int32_t count);
-bool world_player_drop_item(World& world, ItemStack& stack);
-bool world_player_drop_some_item(World& world, ItemStack& stack, int32_t count);

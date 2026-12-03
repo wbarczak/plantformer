@@ -8,6 +8,7 @@
 #include <raymath.h>
 
 #include "Global.hpp"
+#include "ItemId.hpp"
 #include "World.hpp"
 #include "Constants.hpp"
 #include "math_helpers.hpp"
@@ -98,12 +99,30 @@ void game_update(){
 
     if(!clicked_inv && game.inv_on && game.mouse.item_id != ItemId::Air){
         Vector2 drop_pos = world.player.pos;
+        drop_pos.y += PLAYER_HITBOX.y + PLAYER_HITBOX.height / 2;
         drop_pos.x += world.player.facing_left? -1 : 1;
-        if(input.right_click){
-            world_player_drop_some_item(world, game.mouse, 1);
-        }
-        else if(input.left_click){
-            world_player_drop_item(world, game.mouse);
+
+        if(world.contains(drop_pos.x, drop_pos.y)){
+            std::uniform_real_distribution<> dist(.25f, .75f);
+            Vector2 pos_within{drop_pos.x - floorf(drop_pos.x), static_cast<float>(dist(global.rng))};
+
+            if(input.right_click){
+                world.drop_some_at(
+                    drop_pos.x,
+                    drop_pos.y,
+                    game.mouse,
+                    pos_within,
+                    1
+                );
+            }
+            else if(input.left_click){
+                world.drop_at(
+                    drop_pos.x,
+                    drop_pos.y,
+                    game.mouse,
+                    pos_within
+                );
+            }
         }
     }
 
