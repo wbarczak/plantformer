@@ -95,6 +95,27 @@ void World::place_at(this World& world, int32_t x, int32_t y, ItemStack& stack){
     };
 }
 
+void World::break_at(this World& world, int32_t x, int32_t y){
+    assert(world.contains(x, y));
+
+    TileId tile_id = world.map[y][x];
+    if(tile_id == TileId::Air){
+        return;
+    }
+
+    world.map[y][x] = {};
+
+    auto grow_end = world.trees[y][x].grow_end;
+    if(global.tiles[tile_id].type == TileType::Tree && global.elapsed < grow_end){
+        return;
+    }
+
+    auto dropped = global.loot[tile_id].roll();
+    for(auto& stack : dropped){
+        world_drop_item(world, {(float)x, (float)y}, stack);
+    }
+}
+
 void World::respawn(this World& world){
     auto& player = world.player;
     
@@ -383,25 +404,4 @@ bool world_player_drop_some_item(World& world, ItemStack& stack, int32_t count){
         return false;
     }
     return true;
-}
-
-void world_break_tile(World& world, Vector2 pos){
-    assert(world.contains(pos.x, pos.y));
-
-    TileId tile_id = world.map[pos.y][pos.x];
-    if(tile_id == TileId::Air){
-        return;
-    }
-
-    world.map[pos.y][pos.x] = {};
-
-    auto grow_end = world.trees[pos.y][pos.x].grow_end;
-    if(global.tiles[tile_id].type == TileType::Tree && global.elapsed < grow_end){
-        return;
-    }
-
-    auto dropped = global.loot[tile_id].roll();
-    for(auto& stack : dropped){
-        world_drop_item(world, pos, stack);
-    }
 }

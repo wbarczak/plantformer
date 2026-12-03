@@ -89,7 +89,7 @@ void game_update(){
                     const int32_t half = slot.count / 2;
                     game.mouse.merge_some(slot, half);
                 }
-                else if(slot.can_merge(game.mouse)){
+                else if(slot.can_merge(game.mouse) && slot.free() >= 1){
                     slot.merge_some(game.mouse, 1);
                 }
             }
@@ -109,7 +109,7 @@ void game_update(){
 
     Vector2 cursor_tile_pos = (input.mouse - game.cam.offset + game.cam.target) / PIXELS_PER_TILE;
     if(input.break_held && !clicked_inv && !game.inv_on){
-        world_break_tile(world, cursor_tile_pos);
+        world.break_at(cursor_tile_pos.x, cursor_tile_pos.y);
     }
     else if(input.place_held && !clicked_inv && !game.inv_on){
         ItemStack& selected_item = game.inv.items[game.selected];
