@@ -27,7 +27,7 @@ struct TileSprite{
     Texture tex{};
     union{
         struct Rectangle normal = {};
-        struct {Rectangle just_planted{}, half_grown{}, fully_grown{}; ItemId grown_item{};} tree;
+        struct {Rectangle grow_0{}, grow_1{}, grow_2{}, grow_3{}, grow_4{}, grow_5{}; Color tint = WHITE; ItemId grown_item{};} tree;
         struct {Rectangle top{}, normal{};} special_top;
         struct {Rectangle normal{}, up{}, down{}, left{}, right{};} attached;
         struct {Rectangle normal{}, active{};} checkpoint;

@@ -232,14 +232,14 @@ void game_draw(){
             TileId tile_id = world.map[y][x];
             TileSprite& sprite = global.assets.tile_sprites[tile_id];
 
-            auto draw = [&](Rectangle src){
+            auto draw = [&](Rectangle src, Color tint = WHITE){
                 DrawTexturePro(
                     sprite.tex,
                     src,
                     {x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE}, 
                     {},
                     {},
-                    WHITE
+                    tint
                 );
             };
 
@@ -258,17 +258,29 @@ void game_draw(){
                 }
                 case TileSpriteType::Tree:{
                     TreeInfo info = world.trees[y][x];
-                    if(global.elapsed < info.grow_start + (info.grow_end - info.grow_start) / 3.f){
-                        draw(sprite.rects.tree.just_planted);
+                    Color tree_color = sprite.rects.tree.tint;
+                    float grow_fraction = (global.elapsed - info.grow_start) / (info.grow_end - info.grow_start);
+
+                    if(grow_fraction < GROW_0){
+                        draw(sprite.rects.tree.grow_0, tree_color);
                     }
-                    else if(global.elapsed < info.grow_start + (info.grow_end - info.grow_start) / 3.f * 2.f){
-                        draw(sprite.rects.tree.half_grown);
+                    else if(grow_fraction < GROW_1){
+                        draw(sprite.rects.tree.grow_1, tree_color);
                     }
-                    else if(global.elapsed < info.grow_start + info.grow_end - info.grow_start){
-                        draw(sprite.rects.tree.fully_grown);
+                    else if(grow_fraction < GROW_2){
+                        draw(sprite.rects.tree.grow_2, tree_color);
+                    }
+                    else if(grow_fraction < GROW_3){
+                        draw(sprite.rects.tree.grow_3, tree_color);
+                    }
+                    else if(grow_fraction < GROW_4){
+                        draw(sprite.rects.tree.grow_4, tree_color);
+                    }
+                    else if(grow_fraction < GROW_5_END){
+                        draw(sprite.rects.tree.grow_5, tree_color);
                     }
                     else{
-                        draw(sprite.rects.tree.fully_grown);
+                        draw(sprite.rects.tree.grow_5, tree_color);
                         Sprite item_sprite = global.assets.mini_icon_sprites[sprite.rects.tree.grown_item];
                         DrawTexturePro(
                             item_sprite.tex,
