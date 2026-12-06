@@ -1,6 +1,7 @@
 #include "Assets.hpp"
 
 #include "Constants.hpp"
+#include "ItemId.hpp"
 
 Rectangle constexpr static make_spritesheet_source_rectangle(float x, float y){
     return Rectangle{x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE};
@@ -83,52 +84,67 @@ void Assets::init(this Assets& assets){
     };
     assets.tile_sprites[TileId::TreeCheckpoint] = make_tree_sprite(ItemId::Checkpoint, COLOR.FLOWER_CHECKPOINT);
 
-    Sprite seed_sprite{.tex = assets.spritesheet, .rect = make_spritesheet_source_rectangle(2, 3)};
+    auto make_seed_sprite = [&](ItemId item_id, Color tint){
+        return ItemSprite{
+            .type = ItemSpriteType::Seed,
+            .tex = assets.spritesheet,
+            .rects = {
+                .seed = {
+                    .seed = make_spritesheet_source_rectangle(2, 3),
+                    .mini_item = item_id,
+                    .tint = tint,
+                },
+            },
+        };
+    };
 
     assets.item_sprites[ItemId::Air] = {};
-    assets.item_sprites[ItemId::Dirt] = Sprite{
+    assets.item_sprites[ItemId::Dirt] = ItemSprite{
         .tex = assets.spritesheet,
-        .rect = make_spritesheet_source_rectangle(1, 2)
+        .rects = {.normal = make_spritesheet_source_rectangle(1, 2)},
     };
-    assets.item_sprites[ItemId::SeedDirt] = seed_sprite;
-    assets.item_sprites[ItemId::Platform] = Sprite{
+    assets.item_sprites[ItemId::SeedDirt] = make_seed_sprite(ItemId::Dirt, COLOR.DIRT);
+    assets.item_sprites[ItemId::Platform] = ItemSprite{
         .tex = assets.spritesheet,
-        .rect = make_spritesheet_source_rectangle(1, 1)
+        .rects = {.normal = make_spritesheet_source_rectangle(1, 1)},
     };
-    assets.item_sprites[ItemId::SeedPlatform] = seed_sprite;
-    assets.item_sprites[ItemId::Spike] = Sprite{
+    assets.item_sprites[ItemId::SeedPlatform] = make_seed_sprite(ItemId::Platform, COLOR.WOODEN_PLATFORM);
+    assets.item_sprites[ItemId::Spike] = ItemSprite{
         .tex = assets.spritesheet,
-        .rect = make_spritesheet_source_rectangle(0, 0)
+        .rects = {.normal = make_spritesheet_source_rectangle(0, 0)},
     };
-    assets.item_sprites[ItemId::SeedSpike] = seed_sprite;
-    assets.item_sprites[ItemId::Checkpoint] = Sprite{
+    assets.item_sprites[ItemId::SeedSpike] = make_seed_sprite(ItemId::Spike, COLOR.IRON_SPIKE);
+    assets.item_sprites[ItemId::Checkpoint] = ItemSprite{
         .tex = assets.spritesheet,
-        .rect = make_spritesheet_source_rectangle(2, 1)
+        .rects = {.normal = make_spritesheet_source_rectangle(2, 1)},
     };
-    assets.item_sprites[ItemId::SeedCheckpoint] = seed_sprite;
+    assets.item_sprites[ItemId::SeedCheckpoint] = make_seed_sprite(ItemId::Checkpoint, COLOR.FLOWER_CHECKPOINT);
 
     assets.mini_icon_spritesheet = LoadTexture(ASSETS "mini_icons.png");
-    Sprite seed_mini_sprite{.tex = assets.mini_icon_spritesheet, .rect = make_mini_spritesheet_source_rectangle(0, 1)};
+
+    auto make_mini_seed_sprite = [&](Color tint){
+        return Sprite{.tex = assets.mini_icon_spritesheet, .rect = make_mini_spritesheet_source_rectangle(0, 1), .tint = tint};
+    };
 
     assets.mini_icon_sprites[ItemId::Air] = {};
     assets.mini_icon_sprites[ItemId::Dirt] = Sprite{
         .tex = assets.mini_icon_spritesheet,
         .rect = make_mini_spritesheet_source_rectangle(2, 0)
     };
-    assets.mini_icon_sprites[ItemId::SeedDirt] = seed_mini_sprite;
+    assets.mini_icon_sprites[ItemId::SeedDirt] = make_mini_seed_sprite(COLOR.DIRT);
     assets.mini_icon_sprites[ItemId::Platform] = Sprite{
         .tex = assets.mini_icon_spritesheet,
         .rect = make_mini_spritesheet_source_rectangle(1, 0)
     };
-    assets.mini_icon_sprites[ItemId::SeedPlatform] = seed_mini_sprite;
+    assets.mini_icon_sprites[ItemId::SeedPlatform] = make_mini_seed_sprite(COLOR.WOODEN_PLATFORM);
     assets.mini_icon_sprites[ItemId::Spike] = Sprite{
         .tex = assets.mini_icon_spritesheet,
         .rect = make_mini_spritesheet_source_rectangle(0, 0)
     };
-    assets.mini_icon_sprites[ItemId::SeedSpike] = seed_mini_sprite;
+    assets.mini_icon_sprites[ItemId::SeedSpike] = make_mini_seed_sprite(COLOR.IRON_SPIKE);
     assets.mini_icon_sprites[ItemId::Checkpoint] = Sprite{
         .tex = assets.mini_icon_spritesheet,
         .rect = make_mini_spritesheet_source_rectangle(3, 0)
     };
-    assets.mini_icon_sprites[ItemId::SeedCheckpoint] = seed_mini_sprite;
+    assets.mini_icon_sprites[ItemId::SeedCheckpoint] = make_mini_seed_sprite(COLOR.FLOWER_CHECKPOINT);
 }
