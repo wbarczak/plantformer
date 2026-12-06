@@ -53,3 +53,10 @@ static constexpr float GROW_2 = GROW_STAGE_LENGTH * 3;
 static constexpr float GROW_3 = GROW_STAGE_LENGTH * 4;
 static constexpr float GROW_4 = GROW_STAGE_LENGTH * 5;
 static constexpr float GROW_5_END = 1.f;
+
+static constexpr struct{
+    Color DIRT = RED;
+    Color IRON_SPIKE = WHITE;
+    Color WOODEN_PLATFORM = BLUE;
+    Color FLOWER_CHECKPOINT = YELLOW;
+}COLOR;

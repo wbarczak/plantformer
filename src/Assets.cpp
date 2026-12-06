@@ -48,7 +48,7 @@ void Assets::init(this Assets& assets){
             }
         },
     };
-    assets.tile_sprites[TileId::TreeDirt] = make_tree_sprite(ItemId::Dirt, RED);
+    assets.tile_sprites[TileId::TreeDirt] = make_tree_sprite(ItemId::Dirt, COLOR.DIRT);
     assets.tile_sprites[TileId::Platform] = TileSprite{
         .type = TileSpriteType::Normal,
         .tex = assets.spritesheet,
@@ -56,7 +56,7 @@ void Assets::init(this Assets& assets){
             .normal = make_spritesheet_source_rectangle(1, 1)
         },
     };
-    assets.tile_sprites[TileId::TreePlatform] = make_tree_sprite(ItemId::Platform, BLUE);
+    assets.tile_sprites[TileId::TreePlatform] = make_tree_sprite(ItemId::Platform, COLOR.WOODEN_PLATFORM);
     assets.tile_sprites[TileId::Spike] = TileSprite{
         .type = TileSpriteType::Attached,
         .tex = assets.spritesheet,
@@ -70,7 +70,7 @@ void Assets::init(this Assets& assets){
             }
         },
     };
-    assets.tile_sprites[TileId::TreeSpike] = make_tree_sprite(ItemId::Spike, WHITE);
+    assets.tile_sprites[TileId::TreeSpike] = make_tree_sprite(ItemId::Spike, COLOR.IRON_SPIKE);
     assets.tile_sprites[TileId::Checkpoint] = TileSprite{
         .type = TileSpriteType::Checkpoint,
         .tex = assets.spritesheet,
@@ -81,7 +81,7 @@ void Assets::init(this Assets& assets){
             }
         }
     };
-    assets.tile_sprites[TileId::TreeCheckpoint] = make_tree_sprite(ItemId::Checkpoint, YELLOW);
+    assets.tile_sprites[TileId::TreeCheckpoint] = make_tree_sprite(ItemId::Checkpoint, COLOR.FLOWER_CHECKPOINT);
 
     Sprite seed_sprite{.tex = assets.spritesheet, .rect = make_spritesheet_source_rectangle(2, 3)};
 
