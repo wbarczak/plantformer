@@ -8,31 +8,9 @@
 #include "Global.hpp"
 #include "Constants.hpp"
 
-Rectangle inline calculate_window_destination(){
-    const float render_width = GetRenderWidth();
-    const float render_height = GetRenderHeight();
-    const float width_ratio = render_width / WINDOW_WIDTH;
-    const float height_ratio = render_height / WINDOW_HEIGHT;
-
-    Rectangle dest{};
-
-    if (height_ratio < width_ratio){
-        dest.width = WINDOW_WIDTH * height_ratio;
-        dest.height = render_height;
-        dest.x = (render_width - dest.width) / 2;
-    }
-    else{
-        dest.width = render_width;
-        dest.height = WINDOW_HEIGHT * width_ratio;
-        dest.y = (render_height - dest.height) / 2;
-    }
-
-    return dest;
-}
-
 int main(){
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_RESIZABLE);
-    InitWindow(WINDOW_WIDTH * DEFAULT_WINDOW_SCALE, WINDOW_HEIGHT * DEFAULT_WINDOW_SCALE, WINDOW_NAME);
+    InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_NAME);
 
     // char* db = LoadFileText("gamecontrollerdb.txt");
     // if (db) {
@@ -45,12 +23,9 @@ int main(){
     const Screen* active_screen = &global.screens[active_screen_id];
     active_screen->on_enter();
 
-    RenderTexture2D target = LoadRenderTexture(WINDOW_WIDTH, WINDOW_HEIGHT);
-
     float timer{};
     while (!WindowShouldClose()){
-        global.render_texture_destination_rectangle = calculate_window_destination();
-        global.input.read(global.render_texture_destination_rectangle);
+        global.input.read();
 
         // Temporary hot reloading of assets, it does not deallocate the old assets
         if(IsKeyPressed(KEY_R)){
@@ -69,21 +44,9 @@ int main(){
 
         BeginDrawing();
         ClearBackground(BLACK);
-        BeginTextureMode(target);
-        ClearBackground(DARKGRAY);
 
         active_screen->draw();
 
-        EndTextureMode();
-
-        DrawTexturePro(
-            target.texture, 
-            {0, 0, WINDOW_WIDTH, -WINDOW_HEIGHT}, 
-            global.render_texture_destination_rectangle,
-            {},
-            {}, 
-            WHITE
-        );
 
         EndDrawing();
 

@@ -25,8 +25,6 @@ inline struct Global{
 
     std::mt19937 rng;
 
-    Rectangle render_texture_destination_rectangle{};
-
     void init(this Global& global){
         global.assets.init();
         global.rng.seed(std::random_device{}());

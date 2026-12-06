@@ -4,6 +4,7 @@
 
 struct Input{
     Vector2 mouse{};
+    float scroll{};
     Vector2 dir{};
     bool right_click{};
     bool left_click{};
@@ -13,6 +14,6 @@ struct Input{
     bool jump_pressed{};
     bool jump_held{};
 
-    void read(this Input& input, Rectangle window_destination);
+    void read(this Input& input);
     void consume_presses(this Input& input);
 };

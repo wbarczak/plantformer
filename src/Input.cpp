@@ -3,16 +3,12 @@
 #include <cmath>
 
 #include "Constants.hpp"
+#include "raylib.h"
 
-void Input::read(this Input& input, Rectangle window_destination){
-    Vector2 mouse = GetMousePosition();
-    mouse.x -= window_destination.x;
-    mouse.y -= window_destination.y;
-    mouse.x /= window_destination.width / WINDOW_WIDTH;
-    mouse.y /= window_destination.height / WINDOW_HEIGHT;
-    input.mouse.x = floorf(mouse.x);
-    input.mouse.y = floorf(mouse.y);
+void Input::read(this Input& input){
+    input.mouse = GetMousePosition();
 
+    input.scroll = GetMouseWheelMove();
 
     input.right_click = input.right_click || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
     input.left_click = input.left_click || IsMouseButtonPressed(MOUSE_BUTTON_LEFT);

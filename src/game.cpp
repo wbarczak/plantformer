@@ -17,7 +17,7 @@
 
 static struct GameData{
     World world;
-    Camera2D cam{.offset{static_cast<float>(WINDOW_WIDTH) / 2, static_cast<float>(WINDOW_HEIGHT) / 2}, .zoom = 1};
+    Camera2D cam{.offset{static_cast<float>(WINDOW_WIDTH) / 2, static_cast<float>(WINDOW_HEIGHT) / 2}, .zoom = 2};
 
     Inventory inv;
     int32_t selected{};
@@ -127,7 +127,7 @@ void game_update(){
         }
     }
 
-    Vector2 cursor_tile_pos = (input.mouse - game.cam.offset + game.cam.target) / PIXELS_PER_TILE;
+    Vector2 cursor_tile_pos = GetScreenToWorld2D(input.mouse, game.cam) / PIXELS_PER_TILE;
     if(input.break_held && !clicked_inv && !game.inv_on){
         world.break_at(cursor_tile_pos.x, cursor_tile_pos.y);
     }
@@ -213,19 +213,35 @@ void game_update(){
             }
         }
     }
+
+    Vector2 screen_dimensions{static_cast<float>(GetRenderWidth()), static_cast<float>(GetRenderHeight())};
+    game.cam.zoom = std::clamp(expf(logf(game.cam.zoom) + input.scroll * .2f), 1.f, 6.f);
+    game.cam.offset = screen_dimensions / 2.f;
+    game.cam.target = world.player.pos * PIXELS_PER_TILE;
+    game.cam.target.y -= PIXELS_PER_TILE * .5f;
+    Vector2 minimum_offset = screen_dimensions / 2.f / game.cam.zoom;
+    game.cam.target.x = std::max(game.cam.target.x, minimum_offset.x);
+    game.cam.target.y = std::max(game.cam.target.y, minimum_offset.y);
+    game.cam.target.x = std::min(game.cam.target.x, WORLD_WIDTH * PIXELS_PER_TILE - minimum_offset.x);
+    game.cam.target.y = std::min(game.cam.target.y, WORLD_HEIGHT * PIXELS_PER_TILE - minimum_offset.y);
 }
 
 void game_draw(){
     const auto& world = game.world;
 
-    DrawRectangleGradientEx({0,0,WINDOW_WIDTH,WINDOW_HEIGHT}, SKYBLUE, BLUE, BLUE, SKYBLUE);
+    DrawRectangleGradientEx(
+        {
+            0,
+            0,
+            static_cast<float>(GetRenderWidth()),
+            static_cast<float>(GetRenderHeight())
+        }, 
+        SKYBLUE,
+        BLUE,
+        BLUE,
+        SKYBLUE
+    );
     
-    game.cam.target = world.player.pos * PIXELS_PER_TILE;
-    game.cam.target.y -= PIXELS_PER_TILE * .5f;
-    game.cam.target.x = std::max(game.cam.target.x, 0.f + game.cam.offset.x);
-    game.cam.target.y = std::max(game.cam.target.y, 0.f + game.cam.offset.y);
-    game.cam.target.x = std::min(game.cam.target.x, WORLD_WIDTH * PIXELS_PER_TILE - game.cam.offset.x);
-    game.cam.target.y = std::min(game.cam.target.y, WORLD_HEIGHT * PIXELS_PER_TILE - game.cam.offset.y);
     BeginMode2D(game.cam);
 
     for(int32_t y{}; y < WORLD_HEIGHT; y++){

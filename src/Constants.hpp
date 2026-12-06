@@ -8,7 +8,6 @@
 static constexpr int32_t WINDOW_WIDTH = 640;
 static constexpr int32_t WINDOW_HEIGHT = 360;
 inline const char* WINDOW_NAME = "Plantformer";
-static constexpr float DEFAULT_WINDOW_SCALE = 2;
 
 static constexpr float PIXELS_PER_TILE = 32;
 static constexpr float PIXELS_PER_MINI_ICON = PIXELS_PER_TILE / 2;
