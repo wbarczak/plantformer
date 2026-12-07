@@ -4,7 +4,8 @@
 
 #include <raylib.h>
 
-#include "Tiles.hpp"
+#include "ItemId.hpp"
+#include "TileId.hpp"
 #include "EnumArray.hpp"
 
 struct Sprite{

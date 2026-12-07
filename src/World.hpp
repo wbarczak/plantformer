@@ -5,7 +5,7 @@
 #include <raylib.h>
 
 #include "Constants.hpp"
-#include "Tiles.hpp"
+#include "TileId.hpp"
 #include "Inventory.hpp"
 #include "Timer.hpp"
 

@@ -2,10 +2,9 @@
 
 #include <cmath>
 
-#include "Constants.hpp"
-#include "raylib.h"
+#include <raylib.h>
 
-#include "Global.hpp"
+#include "Constants.hpp"
 
 void Input::read(this Input& input){
     input.mouse = GetMousePosition();

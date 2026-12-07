@@ -53,7 +53,7 @@ void Assets::init(this Assets& assets){
             }
         },
     };
-    assets.tile_sprites[TileId::TreeDirt] = make_tree_sprite(ItemId::Dirt, BROWN);
+    assets.tile_sprites[TileId::TreeDirt] = make_tree_sprite(ItemId::Dirt, ORANGE);
     assets.tile_sprites[TileId::Platform] = TileSprite{
         .type = TileSpriteType::Normal,
         .tex = assets.spritesheet,

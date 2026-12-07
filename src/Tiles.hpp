@@ -2,7 +2,6 @@
 
 #include "TileId.hpp"
 #include "EnumArray.hpp"
-#include "ItemId.hpp"
 
 enum class TileColision : uint8_t{
     Air,
@@ -16,8 +15,6 @@ enum class TileType : uint8_t{
     Hazard,
     Checkpoint,
 };
-
-enum class ItemId : uint16_t;
 
 struct Tile{
     TileColision colision{};

@@ -2,6 +2,8 @@
 
 #include "Constants.hpp"
 #include "Inventory.hpp"
+#include "TileId.hpp"
+#include "Tiles.hpp"
 #include "math_helpers.hpp"
 #include "Global.hpp"
 
@@ -99,9 +101,17 @@ void World::break_at(this World& world, int32_t x, int32_t y){
 
     world.map[y][x] = {};
 
-    bool fully_grown = world.trees[y][x].done();
-    if(global.tiles[tile_id].type == TileType::Tree && global.elapsed < fully_grown){
-        return;
+    Tile tile = global.tiles[tile_id];
+    switch(tile.type){
+        case TileType::None:
+        case TileType::Checkpoint:
+        case TileType::Hazard:
+            break;
+        case TileType::Tree:
+            if(!world.trees[y][x].done()){
+                return;
+            }
+            break;
     }
 
     auto dropped = global.loot[tile_id].roll();
@@ -332,6 +342,10 @@ void World::collisions(this World& world){
 
 int32_t World::space_at(this World& world, int32_t x, int32_t y, ItemId item_id){
     assert(world.contains(x, y));
+
+    if(world.map[y][x] != TileId::Air){
+        return 0;
+    }
 
     int32_t count{};
     for(auto& stack : world.dropped[y][x]){

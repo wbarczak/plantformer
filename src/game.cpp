@@ -107,26 +107,29 @@ void game_update(){
         drop_pos.y += PLAYER_HITBOX.y + PLAYER_HITBOX.height / 2;
         drop_pos.x += world.player.facing_left? -1 : 1;
 
-        if(world.contains(drop_pos.x, drop_pos.y)){
+        if(world.contains(floorf(drop_pos.x), floorf(drop_pos.y))){
             std::uniform_real_distribution<> dist(.25f, .75f);
             Vector2 pos_within{drop_pos.x - floorf(drop_pos.x), static_cast<float>(dist(global.rng))};
+            bool space = world.space_at(drop_pos.x, drop_pos.y, game.mouse.item_id) >= 1;
 
-            if(input.right_click){
-                world.drop_some_at(
-                    drop_pos.x,
-                    drop_pos.y,
-                    game.mouse,
-                    pos_within,
-                    1
-                );
-            }
-            else if(input.left_click){
-                world.drop_at(
-                    drop_pos.x,
-                    drop_pos.y,
-                    game.mouse,
-                    pos_within
-                );
+            if(space){
+                if(input.right_click){
+                    world.drop_some_at(
+                        drop_pos.x,
+                        drop_pos.y,
+                        game.mouse,
+                        pos_within,
+                        1
+                    );
+                }
+                else if(input.left_click){
+                    world.drop_at(
+                        drop_pos.x,
+                        drop_pos.y,
+                        game.mouse,
+                        pos_within
+                    );
+                }
             }
         }
     }
