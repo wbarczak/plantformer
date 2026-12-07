@@ -11,6 +11,7 @@
 int main(){
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_RESIZABLE);
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_NAME);
+    SetExitKey(KEY_NULL);
 
     // char* db = LoadFileText("gamecontrollerdb.txt");
     // if (db) {
@@ -26,11 +27,6 @@ int main(){
     float timer{};
     while (!WindowShouldClose()){
         global.input.read();
-
-        // Temporary hot reloading of assets, it does not deallocate the old assets
-        if(IsKeyPressed(KEY_R)){
-            global.assets.init();
-        }
 
         global.elapsed += GetFrameTime();
 

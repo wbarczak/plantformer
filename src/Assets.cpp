@@ -2,6 +2,7 @@
 
 #include "Constants.hpp"
 #include "ItemId.hpp"
+#include "raylib.h"
 
 void Assets::init(this Assets& assets){
     assets.spritesheet = LoadTexture(ASSETS "spritesheet.png");
@@ -87,6 +88,134 @@ void Assets::init(this Assets& assets){
         }
     };
     assets.tile_sprites[TileId::TreeFlowerCheckpoint] = make_tree_sprite(ItemId::FlowerCheckpoint, YELLOW);
+    assets.tile_sprites[TileId::BlackBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(8, 0)
+        },
+    };
+    assets.tile_sprites[TileId::TreeBlackBlock] = make_tree_sprite(ItemId::BlackBlock, DARKGRAY);
+    assets.tile_sprites[TileId::DarkBlueBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(8, 1)
+        },
+    };
+    assets.tile_sprites[TileId::TreeDarkBlueBlock] = make_tree_sprite(ItemId::DarkBlueBlock, DARKBLUE);
+    assets.tile_sprites[TileId::DarkGreenBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(8, 2)
+        },
+    };
+    assets.tile_sprites[TileId::TreeDarkGreenBlock] = make_tree_sprite(ItemId::DarkGreenBlock, DARKGREEN);
+    assets.tile_sprites[TileId::TurquoiseBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(8, 3)
+        },
+    };
+    assets.tile_sprites[TileId::TreeTurquoiseBlock] = make_tree_sprite(ItemId::TurquoiseBlock, GREEN);
+    assets.tile_sprites[TileId::DarkRedBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(8, 4)
+        },
+    };
+    assets.tile_sprites[TileId::TreeDarkRedBlock] = make_tree_sprite(ItemId::DarkRedBlock, RED);
+    assets.tile_sprites[TileId::PurpleBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(8, 5)
+        },
+    };
+    assets.tile_sprites[TileId::TreePurpleBlock] = make_tree_sprite(ItemId::PurpleBlock, PURPLE);
+    assets.tile_sprites[TileId::OrangeBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(8, 6)
+        },
+    };
+    assets.tile_sprites[TileId::TreeOrangeBlock] = make_tree_sprite(ItemId::OrangeBlock, ORANGE);
+    assets.tile_sprites[TileId::GrayBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(8, 7)
+        },
+    };
+    assets.tile_sprites[TileId::TreeGrayBlock] = make_tree_sprite(ItemId::GrayBlock, GRAY);
+    assets.tile_sprites[TileId::LilacBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(10, 0)
+        },
+    };
+    assets.tile_sprites[TileId::TreeLilacBlock] = make_tree_sprite(ItemId::LilacBlock, PURPLE);
+    assets.tile_sprites[TileId::BlueBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(10, 1)
+        },
+    };
+    assets.tile_sprites[TileId::TreeBlueBlock] = make_tree_sprite(ItemId::BlueBlock, BLUE);
+    assets.tile_sprites[TileId::GreenBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(10, 2)
+        },
+    };
+    assets.tile_sprites[TileId::TreeGreenBlock] = make_tree_sprite(ItemId::GreenBlock, GREEN);
+    assets.tile_sprites[TileId::CyanBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(10, 3)
+        },
+    };
+    assets.tile_sprites[TileId::TreeCyanBlock] = make_tree_sprite(ItemId::CyanBlock, SKYBLUE);
+    assets.tile_sprites[TileId::RedBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(10, 4)
+        },
+    };
+    assets.tile_sprites[TileId::TreeRedBlock] = make_tree_sprite(ItemId::RedBlock, RED);
+    assets.tile_sprites[TileId::PinkBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(10, 5)
+        },
+    };
+    assets.tile_sprites[TileId::TreePinkBlock] = make_tree_sprite(ItemId::PinkBlock, PINK);
+    assets.tile_sprites[TileId::YellowBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(10, 6)
+        },
+    };
+    assets.tile_sprites[TileId::TreeYellowBlock] = make_tree_sprite(ItemId::YellowBlock, YELLOW);
+    assets.tile_sprites[TileId::WhiteBlock] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(10, 7)
+        },
+    };
+    assets.tile_sprites[TileId::TreeWhiteBlock] = make_tree_sprite(ItemId::WhiteBlock, WHITE);
 
     assets.item_sprites[ItemId::Air] = {};
     assets.item_sprites[ItemId::Dirt] = Sprite{
@@ -120,5 +249,133 @@ void Assets::init(this Assets& assets){
     assets.item_sprites[ItemId::SeedFlowerCheckpoint] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(0, 7),
+    };
+    assets.item_sprites[ItemId::BlackBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(8, 0),
+    };
+    assets.item_sprites[ItemId::SeedBlackBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(9, 0),
+    };
+    assets.item_sprites[ItemId::DarkBlueBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(8, 1),
+    };
+    assets.item_sprites[ItemId::SeedDarkBlueBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(9, 1),
+    };
+    assets.item_sprites[ItemId::DarkGreenBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(8, 2),
+    };
+    assets.item_sprites[ItemId::SeedDarkGreenBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(9, 2),
+    };
+    assets.item_sprites[ItemId::TurquoiseBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(8, 3),
+    };
+    assets.item_sprites[ItemId::SeedTurquoiseBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(9, 3),
+    };
+    assets.item_sprites[ItemId::DarkRedBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(8, 4),
+    };
+    assets.item_sprites[ItemId::SeedDarkRedBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(9, 4),
+    };
+    assets.item_sprites[ItemId::PurpleBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(8, 5),
+    };
+    assets.item_sprites[ItemId::SeedPurpleBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(9, 5),
+    };
+    assets.item_sprites[ItemId::OrangeBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(8, 6),
+    };
+    assets.item_sprites[ItemId::SeedOrangeBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(9, 6),
+    };
+    assets.item_sprites[ItemId::GrayBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(8, 7),
+    };
+    assets.item_sprites[ItemId::SeedGrayBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(9, 7),
+    };
+    assets.item_sprites[ItemId::LilacBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(10, 0),
+    };
+    assets.item_sprites[ItemId::SeedLilacBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(11, 0),
+    };
+    assets.item_sprites[ItemId::BlueBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(10, 1),
+    };
+    assets.item_sprites[ItemId::SeedBlueBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(11, 1),
+    };
+    assets.item_sprites[ItemId::GreenBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(10, 2),
+    };
+    assets.item_sprites[ItemId::SeedGreenBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(11, 2),
+    };
+    assets.item_sprites[ItemId::CyanBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(10, 3),
+    };
+    assets.item_sprites[ItemId::SeedCyanBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(11, 3),
+    };
+    assets.item_sprites[ItemId::RedBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(10, 4),
+    };
+    assets.item_sprites[ItemId::SeedRedBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(11, 4),
+    };
+    assets.item_sprites[ItemId::PinkBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(10, 5),
+    };
+    assets.item_sprites[ItemId::SeedPinkBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(11, 5),
+    };
+    assets.item_sprites[ItemId::YellowBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(10, 6),
+    };
+    assets.item_sprites[ItemId::SeedYellowBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(11, 6),
+    };
+    assets.item_sprites[ItemId::WhiteBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(10, 7),
+    };
+    assets.item_sprites[ItemId::SeedWhiteBlock] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(11, 7),
     };
 }

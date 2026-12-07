@@ -63,6 +63,38 @@ Inventory Inventory::make(){
     inv.items[5] = {ItemId::SeedWoodenPlatform, 1000};
     inv.items[6] = {ItemId::SeedIronSpike, 1000};
     inv.items[7] = {ItemId::SeedFlowerCheckpoint, 1000};
+    inv.items[8] = {ItemId::BlackBlock, 1000};
+    inv.items[9] = {ItemId::SeedBlackBlock, 1000};
+    inv.items[10] = {ItemId::DarkBlueBlock, 1000};
+    inv.items[11] = {ItemId::SeedDarkBlueBlock, 1000};
+    inv.items[12] = {ItemId::DarkGreenBlock, 1000};
+    inv.items[13] = {ItemId::SeedDarkGreenBlock, 1000};
+    inv.items[14] = {ItemId::TurquoiseBlock, 1000};
+    inv.items[15] = {ItemId::SeedTurquoiseBlock, 1000};
+    inv.items[16] = {ItemId::DarkRedBlock, 1000};
+    inv.items[17] = {ItemId::SeedDarkRedBlock, 1000};
+    inv.items[18] = {ItemId::PurpleBlock, 1000};
+    inv.items[19] = {ItemId::SeedPurpleBlock, 1000};
+    inv.items[20] = {ItemId::OrangeBlock, 1000};
+    inv.items[21] = {ItemId::SeedOrangeBlock, 1000};
+    inv.items[22] = {ItemId::GrayBlock, 1000};
+    inv.items[23] = {ItemId::SeedGrayBlock, 1000};
+    inv.items[24] = {ItemId::LilacBlock, 1000};
+    inv.items[25] = {ItemId::SeedLilacBlock, 1000};
+    inv.items[26] = {ItemId::BlueBlock, 1000};
+    inv.items[27] = {ItemId::SeedBlueBlock, 1000};
+    inv.items[28] = {ItemId::GreenBlock, 1000};
+    inv.items[29] = {ItemId::SeedGreenBlock, 1000};
+    inv.items[30] = {ItemId::CyanBlock, 1000};
+    inv.items[31] = {ItemId::SeedCyanBlock, 1000};
+    inv.items[32] = {ItemId::RedBlock, 1000};
+    inv.items[33] = {ItemId::SeedRedBlock, 1000};
+    inv.items[34] = {ItemId::PinkBlock, 1000};
+    inv.items[35] = {ItemId::SeedPinkBlock, 1000};
+    inv.items[36] = {ItemId::YellowBlock, 1000};
+    inv.items[37] = {ItemId::SeedYellowBlock, 1000};
+    inv.items[38] = {ItemId::WhiteBlock, 1000};
+    inv.items[39] = {ItemId::SeedWhiteBlock, 1000};
 
     return inv;
 }

@@ -84,6 +84,38 @@ LootTables constexpr make_loot_tables(){
     ltb[TileId::TreeIronSpike] = make_tree_loottable(ItemId::IronSpike, ItemId::SeedIronSpike);
     ltb[TileId::FlowerCheckpoint] = make_tile_loottable(ItemId::FlowerCheckpoint, ItemId::SeedFlowerCheckpoint);
     ltb[TileId::TreeFlowerCheckpoint] = make_tree_loottable(ItemId::FlowerCheckpoint, ItemId::SeedFlowerCheckpoint);
+    ltb[TileId::BlackBlock] = make_tile_loottable(ItemId::BlackBlock, ItemId::SeedBlackBlock);
+    ltb[TileId::TreeBlackBlock] = make_tree_loottable(ItemId::BlackBlock, ItemId::SeedBlackBlock);
+    ltb[TileId::DarkBlueBlock] = make_tile_loottable(ItemId::DarkBlueBlock, ItemId::SeedDarkBlueBlock);
+    ltb[TileId::TreeDarkBlueBlock] = make_tree_loottable(ItemId::DarkBlueBlock, ItemId::SeedDarkBlueBlock);
+    ltb[TileId::DarkGreenBlock] = make_tile_loottable(ItemId::DarkGreenBlock, ItemId::SeedDarkGreenBlock);
+    ltb[TileId::TreeDarkGreenBlock] = make_tree_loottable(ItemId::DarkGreenBlock, ItemId::SeedDarkGreenBlock);
+    ltb[TileId::TurquoiseBlock] = make_tile_loottable(ItemId::TurquoiseBlock, ItemId::SeedTurquoiseBlock);
+    ltb[TileId::TreeTurquoiseBlock] = make_tree_loottable(ItemId::TurquoiseBlock, ItemId::SeedTurquoiseBlock);
+    ltb[TileId::DarkRedBlock] = make_tile_loottable(ItemId::DarkRedBlock, ItemId::SeedDarkRedBlock);
+    ltb[TileId::TreeDarkRedBlock] = make_tree_loottable(ItemId::DarkRedBlock, ItemId::SeedDarkRedBlock);
+    ltb[TileId::PurpleBlock] = make_tile_loottable(ItemId::PurpleBlock, ItemId::SeedPurpleBlock);
+    ltb[TileId::TreePurpleBlock] = make_tree_loottable(ItemId::PurpleBlock, ItemId::SeedPurpleBlock);
+    ltb[TileId::OrangeBlock] = make_tile_loottable(ItemId::OrangeBlock, ItemId::SeedOrangeBlock);
+    ltb[TileId::TreeOrangeBlock] = make_tree_loottable(ItemId::OrangeBlock, ItemId::SeedOrangeBlock);
+    ltb[TileId::GrayBlock] = make_tile_loottable(ItemId::GrayBlock, ItemId::SeedGrayBlock);
+    ltb[TileId::TreeGrayBlock] = make_tree_loottable(ItemId::GrayBlock, ItemId::SeedGrayBlock);
+    ltb[TileId::LilacBlock] = make_tile_loottable(ItemId::LilacBlock, ItemId::SeedLilacBlock);
+    ltb[TileId::TreeLilacBlock] = make_tree_loottable(ItemId::LilacBlock, ItemId::SeedLilacBlock);
+    ltb[TileId::BlueBlock] = make_tile_loottable(ItemId::BlueBlock, ItemId::SeedBlueBlock);
+    ltb[TileId::TreeBlueBlock] = make_tree_loottable(ItemId::BlueBlock, ItemId::SeedBlueBlock);
+    ltb[TileId::GreenBlock] = make_tile_loottable(ItemId::GreenBlock, ItemId::SeedGreenBlock);
+    ltb[TileId::TreeGreenBlock] = make_tree_loottable(ItemId::GreenBlock, ItemId::SeedGreenBlock);
+    ltb[TileId::CyanBlock] = make_tile_loottable(ItemId::CyanBlock, ItemId::SeedCyanBlock);
+    ltb[TileId::TreeCyanBlock] = make_tree_loottable(ItemId::CyanBlock, ItemId::SeedCyanBlock);
+    ltb[TileId::RedBlock] = make_tile_loottable(ItemId::RedBlock, ItemId::SeedRedBlock);
+    ltb[TileId::TreeRedBlock] = make_tree_loottable(ItemId::RedBlock, ItemId::SeedRedBlock);
+    ltb[TileId::PinkBlock] = make_tile_loottable(ItemId::PinkBlock, ItemId::SeedPinkBlock);
+    ltb[TileId::TreePinkBlock] = make_tree_loottable(ItemId::PinkBlock, ItemId::SeedPinkBlock);
+    ltb[TileId::YellowBlock] = make_tile_loottable(ItemId::YellowBlock, ItemId::SeedYellowBlock);
+    ltb[TileId::TreeYellowBlock] = make_tree_loottable(ItemId::YellowBlock, ItemId::SeedYellowBlock);
+    ltb[TileId::WhiteBlock] = make_tile_loottable(ItemId::WhiteBlock, ItemId::SeedWhiteBlock);
+    ltb[TileId::TreeWhiteBlock] = make_tree_loottable(ItemId::WhiteBlock, ItemId::SeedWhiteBlock);
 
     return ltb;
 }
