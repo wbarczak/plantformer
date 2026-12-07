@@ -9,17 +9,15 @@
 #include "Inventory.hpp"
 #include "Timer.hpp"
 
-struct Position{
-    int32_t x{}, y{};
-};
-
 struct Player{
     Vector2 pos{50, 40};
     Vector2 vel{};
-    Position spawnpoint;
-    bool grounded = false;
-    bool facing_left = false;
-    bool respawning = false;
+    int32_t spawn_x{}, spawn_y{};
+    Timer ground_buffer = Timer::make(.2f);
+    Timer jump_buffer = Timer::make(.2f);
+    bool jumped{};
+    bool facing_left{};
+    bool respawning{};
 };
 
 // To access a tile at (x, y) do tiles[y][x] cuz that's more intuitive for me

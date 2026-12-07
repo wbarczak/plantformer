@@ -17,7 +17,7 @@
 
 static struct GameData{
     World world;
-    Camera2D cam{.offset{static_cast<float>(WINDOW_WIDTH) / 2, static_cast<float>(WINDOW_HEIGHT) / 2}, .zoom = 2};
+    Camera2D cam{.offset{static_cast<float>(WINDOW_WIDTH) / 2, static_cast<float>(WINDOW_HEIGHT) / 2}, .zoom = ZOOM_STARTING};
 
     Inventory inv;
     int32_t selected{};
@@ -39,6 +39,10 @@ void game_on_exit(){
 void game_update(){
     const auto& input = global.input;
     auto& world = game.world;
+
+    if(input.jump_pressed){
+        world.player.jump_buffer.restart();
+    }
 
     if(input.toggle_inventory){
         game.inv_on = !game.inv_on;
@@ -140,7 +144,7 @@ void game_update(){
         }
     }
 
-    bool could_be_platforms_under_player = world.player.grounded && world.player.pos.y + SKIN_WIDTH < WORLD_HEIGHT;
+    bool could_be_platforms_under_player = !world.player.ground_buffer.done() && world.player.pos.y + SKIN_WIDTH < WORLD_HEIGHT;
     bool platforms_under_player{};
     if (could_be_platforms_under_player){
         const float y_position = world.player.pos.y + PLAYER_HITBOX.y + PLAYER_HITBOX.height + SKIN_WIDTH;
@@ -169,7 +173,7 @@ void game_update(){
     }
     
     world.player.vel.y += GRAVITY_ACCELERATION * DT;
-    if (input.jump_pressed && world.player.grounded && !(platforms_under_player && input.dir.y >= Y_THRESHHOLD_TO_GO_DOWN_A_PLATFORM)){
+    if (!world.player.jump_buffer.done() && !world.player.ground_buffer.done() && !(platforms_under_player && input.dir.y >= Y_THRESHHOLD_TO_GO_DOWN_A_PLATFORM)){
         world.player.vel.y = -JUMP_ACCELERATION;
     }
     else if (world.player.vel.y > 0){
@@ -187,11 +191,9 @@ void game_update(){
     world.player.respawning= false;
     world.collisions();
 
-    Position player_position;
-    player_position.x = world.player.pos.x;
-    player_position.y = world.player.pos.y - SKIN_WIDTH;
-    if (global.tiles[world.map[player_position.y][player_position.x]].type == TileType::Checkpoint){
-        world.player.spawnpoint = player_position;
+    if (global.tiles[world.map[world.player.pos.y][world.player.pos.x]].type == TileType::Checkpoint){
+        world.player.spawn_x = world.player.pos.x;
+        world.player.spawn_y = world.player.pos.y;
     }
 
     // Scan for items from all the tiles a player is in ! ! ! ! ! !
@@ -215,7 +217,7 @@ void game_update(){
     }
 
     Vector2 screen_dimensions{static_cast<float>(GetRenderWidth()), static_cast<float>(GetRenderHeight())};
-    game.cam.zoom = std::clamp(expf(logf(game.cam.zoom) + input.scroll * .2f), 1.f, 6.f);
+    game.cam.zoom = std::clamp(expf(logf(game.cam.zoom) + input.scroll), ZOOM_MIN, ZOOM_MAX);
     game.cam.offset = screen_dimensions / 2.f;
     game.cam.target = world.player.pos * PIXELS_PER_TILE;
     game.cam.target.y -= PIXELS_PER_TILE * .5f;
@@ -344,7 +346,7 @@ void game_draw(){
                     break;
                 }
                 case TileSpriteType::Checkpoint:
-                    if(world.player.spawnpoint.x == x && world.player.spawnpoint.y == y){
+                    if(world.player.spawn_x == x && world.player.spawn_y == y){
                         draw(sprite.rects.checkpoint.active);
                     }
                     else{

@@ -5,10 +5,12 @@
 #include "Constants.hpp"
 #include "raylib.h"
 
+#include "Global.hpp"
+
 void Input::read(this Input& input){
     input.mouse = GetMousePosition();
 
-    input.scroll = GetMouseWheelMove();
+    input.scroll = GetMouseWheelMove() * SCROLL_SENSIVITY;
 
     input.right_click = input.right_click || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
     input.left_click = input.left_click || IsMouseButtonPressed(MOUSE_BUTTON_LEFT);

@@ -17,6 +17,9 @@ void Timer::begin(this Timer& timer, float duration){
 }
 
 float Timer::progress(this const Timer& timer){
+    if(!timer.duration){
+        return 1.f;
+    }
     return std::min(1.f, timer.time_passed() / timer.duration);
 }
 

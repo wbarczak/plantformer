@@ -146,9 +146,9 @@ void World::drop_at(this World& world, int32_t x, int32_t y, ItemStack& stack, V
 void World::respawn(this World& world){
     auto& player = world.player;
     
-    if(world.map[player.spawnpoint.y][player.spawnpoint.x] == TileId::Checkpoint){
-        player.pos.x = player.spawnpoint.x + .5;
-        player.pos.y = player.spawnpoint.y + 1 - SKIN_WIDTH;
+    if(world.map[player.spawn_y][player.spawn_x] == TileId::Checkpoint){
+        player.pos.x = player.spawn_x + .5;
+        player.pos.y = player.spawn_y + 1 - SKIN_WIDTH;
     }
     else{
         player.pos = {};
@@ -160,8 +160,6 @@ void World::respawn(this World& world){
 
 void World::collisions(this World& world){
     auto& player = world.player;
-
-    player.grounded = false;
     
     Rectangle starting_hurtbox = move_rect_by_vector(PLAYER_HITBOX, player.pos);
     Rectangle hurtbox = starting_hurtbox;
@@ -244,7 +242,7 @@ void World::collisions(this World& world){
     if (coords.max_y > WORLD_HEIGHT){
         hurtbox.y = WORLD_HEIGHT - hurtbox.height - SKIN_WIDTH;
         player.vel.y = 0;
-        player.grounded = true;
+        player.ground_buffer.restart();
     }
 
     coords.calcualte(hurtbox);
@@ -283,7 +281,7 @@ void World::collisions(this World& world){
         auto ground_colision = [&]{
             hurtbox.y = floorf(coords.max_y) - hurtbox.height - SKIN_WIDTH;
             player.vel.y = 0;
-            player.grounded = true;
+            player.ground_buffer.restart();
         };
 
         switch(tile.colision){
