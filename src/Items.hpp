@@ -34,21 +34,21 @@ Items constexpr make_items(){
         .tile = TileId::Dirt,
     };
     items[ItemId::SeedDirt] = make_seed(TileId::TreeDirt, ItemId::Dirt);
-    items[ItemId::Platform] = Item{
+    items[ItemId::WoodenPlatform] = Item{
         .type = ItemType::Tile,
-        .tile = TileId::Platform,
+        .tile = TileId::WoodenPlatform,
     };
-    items[ItemId::SeedPlatform] = make_seed(TileId::TreePlatform, ItemId::Platform);
-    items[ItemId::Spike] = Item{
+    items[ItemId::SeedWoodenPlatform] = make_seed(TileId::TreeWoodenPlatform, ItemId::WoodenPlatform);
+    items[ItemId::IronSpike] = Item{
         .type = ItemType::Tile,
-        .tile = TileId::Spike,
+        .tile = TileId::IronSpike,
     };
-    items[ItemId::SeedSpike] = make_seed(TileId::TreeSpike, ItemId::Spike);
-    items[ItemId::Checkpoint] = Item{
+    items[ItemId::SeedIronSpike] = make_seed(TileId::TreeIronSpike, ItemId::IronSpike);
+    items[ItemId::FlowerCheckpoint] = Item{
         .type = ItemType::Tile,
-        .tile = TileId::Checkpoint,
+        .tile = TileId::FlowerCheckpoint,
     };
-    items[ItemId::SeedCheckpoint] = make_seed(TileId::TreeCheckpoint, ItemId::Checkpoint);
+    items[ItemId::SeedFlowerCheckpoint] = make_seed(TileId::TreeFlowerCheckpoint, ItemId::FlowerCheckpoint);
 
     return items;
 }

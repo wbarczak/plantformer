@@ -35,8 +35,8 @@ static constexpr float SKIN_WIDTH = 1e-4f;
 
 static constexpr float Y_THRESHHOLD_TO_GO_DOWN_A_PLATFORM = .8;
 
-static constexpr int32_t PLAYER_INVENTORY_X = 5;
-static constexpr int32_t PLAYER_INVENTORY_Y = 3;
+static constexpr int32_t PLAYER_INVENTORY_X = 10;
+static constexpr int32_t PLAYER_INVENTORY_Y = 6;
 static constexpr int32_t NORMAL_STACK_SIZE = 1000;
 static constexpr int32_t SINGLE_STACK_SIZE = 1;
 static constexpr size_t TOOLBAR_INVENTORY_ROW = 0;

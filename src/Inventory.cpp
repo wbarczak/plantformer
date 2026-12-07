@@ -56,13 +56,13 @@ Inventory Inventory::make(){
     Inventory inv{.items = {}};
 
     inv.items[0] = {ItemId::Dirt, 1000};
-    inv.items[1] = {ItemId::Platform, 1000};
-    inv.items[2] = {ItemId::Spike, 1000};
-    inv.items[3] = {ItemId::Checkpoint, 1000};
+    inv.items[1] = {ItemId::WoodenPlatform, 1000};
+    inv.items[2] = {ItemId::IronSpike, 1000};
+    inv.items[3] = {ItemId::FlowerCheckpoint, 1000};
     inv.items[4] = {ItemId::SeedDirt, 1000};
-    inv.items[5] = {ItemId::SeedPlatform, 1000};
-    inv.items[6] = {ItemId::SeedSpike, 1000};
-    inv.items[7] = {ItemId::SeedCheckpoint, 1000};
+    inv.items[5] = {ItemId::SeedWoodenPlatform, 1000};
+    inv.items[6] = {ItemId::SeedIronSpike, 1000};
+    inv.items[7] = {ItemId::SeedFlowerCheckpoint, 1000};
 
     return inv;
 }

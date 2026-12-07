@@ -54,15 +54,15 @@ void Assets::init(this Assets& assets){
         },
     };
     assets.tile_sprites[TileId::TreeDirt] = make_tree_sprite(ItemId::Dirt, ORANGE);
-    assets.tile_sprites[TileId::Platform] = TileSprite{
+    assets.tile_sprites[TileId::WoodenPlatform] = TileSprite{
         .type = TileSpriteType::Normal,
         .tex = assets.spritesheet,
         .rects{
             .normal = make_spritesheet_source_rectangle(1, 1)
         },
     };
-    assets.tile_sprites[TileId::TreePlatform] = make_tree_sprite(ItemId::Platform, BLUE);
-    assets.tile_sprites[TileId::Spike] = TileSprite{
+    assets.tile_sprites[TileId::TreeWoodenPlatform] = make_tree_sprite(ItemId::WoodenPlatform, BLUE);
+    assets.tile_sprites[TileId::IronSpike] = TileSprite{
         .type = TileSpriteType::Attached,
         .tex = assets.spritesheet,
         .rects{
@@ -75,8 +75,8 @@ void Assets::init(this Assets& assets){
             }
         },
     };
-    assets.tile_sprites[TileId::TreeSpike] = make_tree_sprite(ItemId::Spike, WHITE);
-    assets.tile_sprites[TileId::Checkpoint] = TileSprite{
+    assets.tile_sprites[TileId::TreeIronSpike] = make_tree_sprite(ItemId::IronSpike, WHITE);
+    assets.tile_sprites[TileId::FlowerCheckpoint] = TileSprite{
         .type = TileSpriteType::Checkpoint,
         .tex = assets.spritesheet,
         .rects{
@@ -86,7 +86,7 @@ void Assets::init(this Assets& assets){
             }
         }
     };
-    assets.tile_sprites[TileId::TreeCheckpoint] = make_tree_sprite(ItemId::Checkpoint, YELLOW);
+    assets.tile_sprites[TileId::TreeFlowerCheckpoint] = make_tree_sprite(ItemId::FlowerCheckpoint, YELLOW);
 
     assets.item_sprites[ItemId::Air] = {};
     assets.item_sprites[ItemId::Dirt] = Sprite{
@@ -97,27 +97,27 @@ void Assets::init(this Assets& assets){
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(0, 5),
     };
-    assets.item_sprites[ItemId::Platform] = Sprite{
+    assets.item_sprites[ItemId::WoodenPlatform] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(1, 1),
     };
-    assets.item_sprites[ItemId::SeedPlatform] = Sprite{
+    assets.item_sprites[ItemId::SeedWoodenPlatform] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(0, 6),
     };
-    assets.item_sprites[ItemId::Spike] = Sprite{
+    assets.item_sprites[ItemId::IronSpike] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(0, 0),
     };
-    assets.item_sprites[ItemId::SeedSpike] = Sprite{
+    assets.item_sprites[ItemId::SeedIronSpike] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(0, 4),
     };
-    assets.item_sprites[ItemId::Checkpoint] = Sprite{
+    assets.item_sprites[ItemId::FlowerCheckpoint] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(2, 1),
     };
-    assets.item_sprites[ItemId::SeedCheckpoint] = Sprite{
+    assets.item_sprites[ItemId::SeedFlowerCheckpoint] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(0, 7),
     };

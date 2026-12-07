@@ -122,7 +122,7 @@ void World::break_at(this World& world, int32_t x, int32_t y){
 }
 
 void World::drop_some_at(this World& world, int32_t x, int32_t y, ItemStack& stack, Vector2 pos_within, int32_t count){
-    assert(stack.count >= count && world.space_at(x, y, stack.item_id) > count);
+    assert(stack.count >= count && world.space_at(x, y, stack.item_id) >= count);
 
     DroppedStack* empty = nullptr;
     for(auto& dropped : world.dropped[y][x]){
@@ -156,7 +156,7 @@ void World::drop_at(this World& world, int32_t x, int32_t y, ItemStack& stack, V
 void World::respawn(this World& world){
     auto& player = world.player;
     
-    if(world.map[player.spawn_y][player.spawn_x] == TileId::Checkpoint){
+    if(global.tiles[world.map[player.spawn_y][player.spawn_x]].type == TileType::Checkpoint){
         player.pos.x = player.spawn_x + .5;
         player.pos.y = player.spawn_y + 1 - SKIN_WIDTH;
     }

@@ -33,18 +33,18 @@ Tiles constexpr make_tiles(){
         .type = TileType::Tree,
         .growth_time = 30,
     };
-    tiles[TileId::Platform].colision = TileColision::Platform;
-    tiles[TileId::TreePlatform] = Tile{
+    tiles[TileId::WoodenPlatform].colision = TileColision::Platform;
+    tiles[TileId::TreeWoodenPlatform] = Tile{
         .type = TileType::Tree,
         .growth_time = 30,
     };
-    tiles[TileId::Spike]= Tile{.colision = TileColision::Solid, .type = TileType::Hazard};
-    tiles[TileId::TreeSpike] = Tile{
+    tiles[TileId::IronSpike]= Tile{.colision = TileColision::Solid, .type = TileType::Hazard};
+    tiles[TileId::TreeIronSpike] = Tile{
         .type = TileType::Tree,
         .growth_time = 30,
     };
-    tiles[TileId::Checkpoint].type = TileType::Checkpoint;
-    tiles[TileId::TreeCheckpoint] = Tile{
+    tiles[TileId::FlowerCheckpoint].type = TileType::Checkpoint;
+    tiles[TileId::TreeFlowerCheckpoint] = Tile{
         .type = TileType::Tree,
         .growth_time = 30,
     };
