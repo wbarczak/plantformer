@@ -22,6 +22,7 @@ enum class ItemId : uint16_t;
 struct Tile{
     TileColision colision{};
     TileType type{};
+    float growth_time{};
 };
 
 using Tiles = EnumArray<TileId, Tile, TILE_COUNT>;
@@ -31,13 +32,25 @@ Tiles constexpr make_tiles(){
 
     tiles[TileId::Air] = {};
     tiles[TileId::Dirt].colision = TileColision::Solid;
-    tiles[TileId::TreeDirt].type = TileType::Tree;
+    tiles[TileId::TreeDirt] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
     tiles[TileId::Platform].colision = TileColision::Platform;
-    tiles[TileId::TreePlatform].type = TileType::Tree;
+    tiles[TileId::TreePlatform] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
     tiles[TileId::Spike]= Tile{.colision = TileColision::Solid, .type = TileType::Hazard};
-    tiles[TileId::TreeSpike].type = TileType::Tree;
+    tiles[TileId::TreeSpike] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
     tiles[TileId::Checkpoint].type = TileType::Checkpoint;
-    tiles[TileId::TreeCheckpoint].type = TileType::Tree;
+    tiles[TileId::TreeCheckpoint] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
 
     return tiles;
 }

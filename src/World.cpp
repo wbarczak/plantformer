@@ -5,13 +5,6 @@
 #include "math_helpers.hpp"
 #include "Global.hpp"
 
-TreeInfo static make_tree_info(float time_to_grow){
-    TreeInfo info;
-    info.grow_start = global.elapsed;
-    info.grow_end = global.elapsed + time_to_grow;
-    return info;
-}
-
 World World::make(){
     World world;
     
@@ -72,13 +65,13 @@ bool World::can_place_at(this World& world, int32_t x, int32_t y, ItemId item_id
 void World::place_at(this World& world, int32_t x, int32_t y, ItemStack& stack){
     assert(world.can_place_at(x, y, stack.item_id));
 
-    ItemType type = global.items[stack.item_id].type;
+    Item item = global.items[stack.item_id];
 
     assert(stack.valid());
 
     TileId tile_id{};
 
-    switch(type){
+    switch(item.type){
         case ItemType::Dummy:
             return;
         case ItemType::Tile:
@@ -90,7 +83,7 @@ void World::place_at(this World& world, int32_t x, int32_t y, ItemStack& stack){
             tile_id = global.items[stack.item_id].seed_of;
             stack.remove(1);
             world.map[y][x] = tile_id;
-            world.trees[y][x] = make_tree_info(5);
+            world.trees[y][x].begin(global.tiles[item.seed_of].growth_time);
             break;
         }
     };
@@ -106,8 +99,8 @@ void World::break_at(this World& world, int32_t x, int32_t y){
 
     world.map[y][x] = {};
 
-    auto grow_end = world.trees[y][x].grow_end;
-    if(global.tiles[tile_id].type == TileType::Tree && global.elapsed < grow_end){
+    bool fully_grown = world.trees[y][x].done();
+    if(global.tiles[tile_id].type == TileType::Tree && global.elapsed < fully_grown){
         return;
     }
 

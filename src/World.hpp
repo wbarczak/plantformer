@@ -7,6 +7,7 @@
 #include "Constants.hpp"
 #include "Tiles.hpp"
 #include "Inventory.hpp"
+#include "Timer.hpp"
 
 struct Position{
     int32_t x{}, y{};
@@ -32,17 +33,12 @@ using DroppedOnTile = std::array<DroppedStack, MAX_DROPPED_STACKS_PER_TILE>;
 
 using DroppedMap = std::array<std::array<DroppedOnTile, WORLD_WIDTH>, WORLD_HEIGHT>;
 
-struct TreeInfo{
-    float grow_start{};
-    float grow_end{};
-};
-
-using TreeMap = std::array<std::array<TreeInfo, WORLD_WIDTH>, WORLD_HEIGHT>;
+using TreeTimers = std::array<std::array<Timer, WORLD_WIDTH>, WORLD_HEIGHT>;
 
 struct World{
     TileMap map;
     DroppedMap dropped;
-    TreeMap trees;
+    TreeTimers trees;
     
     Player player;
 

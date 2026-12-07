@@ -272,9 +272,8 @@ void game_draw(){
                     break;
                 }
                 case TileSpriteType::Tree:{
-                    TreeInfo info = world.trees[y][x];
+                    float grow_fraction = world.trees[y][x].progress();
                     Color tree_color = sprite.rects.tree.tint;
-                    float grow_fraction = (global.elapsed - info.grow_start) / (info.grow_end - info.grow_start);
 
                     if(grow_fraction < GROW_0){
                         draw(sprite.rects.tree.grow_0, tree_color);

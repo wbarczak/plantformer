@@ -13,6 +13,7 @@ PRIVATE
     src/Inventory.cpp
     src/World.cpp
     src/LootTables.cpp
+    src/Timer.cpp
 )
 
 add_subdirectory(vendor/raylib)
