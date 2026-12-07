@@ -21,11 +21,11 @@ World World::make(){
     return world;
 }
 
-bool World::contains(this World& world, int32_t x, int32_t y){
+bool World::contains(this const World& world, int32_t x, int32_t y){
     return x >= 0 && y >= 0 && x < WORLD_WIDTH && y < WORLD_HEIGHT;
 }
 
-bool World::can_place_at(this World& world, int32_t x, int32_t y, ItemId item_id){
+bool World::can_place_at(this const World& world, int32_t x, int32_t y, ItemId item_id){
     assert(world.contains(x, y));
 
     if(world.map[y][x] != TileId::Air){
@@ -158,7 +158,7 @@ void World::respawn(this World& world){
     
     if(global.tiles[world.map[player.spawn_y][player.spawn_x]].type == TileType::Checkpoint){
         player.pos.x = player.spawn_x + .5;
-        player.pos.y = player.spawn_y + 1 - SKIN_WIDTH;
+        player.pos.y = player.spawn_y + .5;
     }
     else{
         player.pos = {};

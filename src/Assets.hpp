@@ -41,6 +41,7 @@ struct Assets{
     Sprite player{};
     Sprite dropped_outline{};
     Sprite grown_outline{};
+    Sprite place_indicator{};
     
     EnumArray<TileId, TileSprite, TILE_COUNT> tile_sprites;
     EnumArray<ItemId, Sprite, ITEM_COUNT> item_sprites;

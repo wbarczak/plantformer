@@ -23,6 +23,10 @@ void Assets::init(this Assets& assets){
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(3, 1),
     };
+    assets.place_indicator = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(3, 2),
+    };
 
     auto make_tree_sprite = [&](ItemId item_id, Color tint){
         return TileSprite{

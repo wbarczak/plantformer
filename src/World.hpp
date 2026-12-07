@@ -41,8 +41,8 @@ struct World{
     Player player;
 
     World static make();
-    bool contains(this World& world, int32_t x, int32_t y);
-    bool can_place_at(this World& world, int32_t x, int32_t y, ItemId item_id);
+    bool contains(this const World& world, int32_t x, int32_t y);
+    bool can_place_at(this const World& world, int32_t x, int32_t y, ItemId item_id);
     void place_at(this World& world, int32_t x, int32_t y, ItemStack& stack);
     void break_at(this World& world, int32_t x, int32_t y);
     void drop_some_at(this World& world, int32_t x, int32_t y, ItemStack& stack, Vector2 pos_within, int32_t count);

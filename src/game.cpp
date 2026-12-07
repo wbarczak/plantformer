@@ -27,6 +27,19 @@ static struct GameData{
 
 static constexpr int32_t OFFSET_BETWEEN_SLOTS = 2;
 
+bool static within_range(int32_t x, int32_t y){
+    // This is probably overcomplicated but I was tired while working on it and it works
+
+    auto& world = game.world;
+    const auto coords = RectCoords::make(move_rect_by_vector(PLAYER_HITBOX, world.player.pos));
+    return ((x <= floorf(coords.min_x) && x - floorf(coords.min_x) >= -PLAYER_RANGE.x) || (x >= floorf(coords.max_x) && x - floorf(coords.max_x) <= PLAYER_RANGE.x))
+        && ((y <= floorf(coords.min_y) && y - floorf(coords.min_y) >= -PLAYER_RANGE.y) || (y >= floorf(coords.max_y) && y - floorf(coords.max_y) <= PLAYER_RANGE.y));
+}
+
+bool static within_range(Vector2 pos){
+    return within_range(pos.x, pos.y);
+}
+
 void game_on_enter(){
     game.world = World::make();
     game.inv = Inventory::make();
@@ -135,10 +148,10 @@ void game_update(){
     }
 
     Vector2 cursor_tile_pos = GetScreenToWorld2D(input.mouse, game.cam) / PIXELS_PER_TILE;
-    if(input.break_held && !clicked_inv && !game.inv_on){
+    if(input.break_held && !clicked_inv && !game.inv_on && within_range(cursor_tile_pos)){
         world.break_at(cursor_tile_pos.x, cursor_tile_pos.y);
     }
-    else if(input.place_held && !clicked_inv && !game.inv_on){
+    else if(input.place_held && !clicked_inv && !game.inv_on && within_range(cursor_tile_pos)){
         ItemStack& selected_item = game.inv.items[game.selected];
         if(world.contains(cursor_tile_pos.x, cursor_tile_pos.y)
             && world.can_place_at(cursor_tile_pos.x, cursor_tile_pos.y, selected_item.item_id)){
@@ -357,6 +370,17 @@ void game_draw(){
                     }
                     break;
             }
+
+            if(within_range(x, y) && world.can_place_at(x, y, game.inv[game.selected].item_id)){
+                DrawTexturePro(
+                    global.assets.place_indicator.tex,
+                    global.assets.place_indicator.rect,
+                    {x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE},
+                    {},
+                    {},
+                    {255, 255, 255, 50}
+                );
+            }
         }
     }
 
@@ -368,8 +392,8 @@ void game_draw(){
     DrawTexturePro(
         global.assets.player.tex,
         player_rect,
-        {(world.player.pos.x - .5f) * PIXELS_PER_TILE, (world.player.pos.y - 1) * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE},
-        {},
+        {world.player.pos.x * PIXELS_PER_TILE, world.player.pos.y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE},
+        PLAYER_DRAWING_ORIGIN,
         {},
         WHITE
     );
