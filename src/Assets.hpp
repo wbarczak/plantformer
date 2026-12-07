@@ -10,7 +10,6 @@
 struct Sprite{
     Texture tex{};
     Rectangle rect{};
-    Color tint = WHITE;
 };
 
 using TileSpriteNormal = Sprite;
@@ -35,29 +34,15 @@ struct TileSprite{
     }rects;
 };
 
-enum class ItemSpriteType : uint8_t{
-    Normal,
-    Seed,
-};
-
-struct ItemSprite{
-    ItemSpriteType type{};
-    Texture tex{};
-    union{
-        Rectangle normal = {};
-        struct {Rectangle seed{}; ItemId mini_item{}; Color tint = WHITE;} seed;
-    }rects;
-};
-
 struct Assets{
     Texture spritesheet{};
-    Texture mini_icon_spritesheet{};
 
     Sprite player{};
+    Sprite dropped_outline{};
+    Sprite grown_outline{};
     
     EnumArray<TileId, TileSprite, TILE_COUNT> tile_sprites;
-    EnumArray<ItemId, ItemSprite, ITEM_COUNT> item_sprites;
-    EnumArray<ItemId, Sprite, ITEM_COUNT> mini_icon_sprites;
+    EnumArray<ItemId, Sprite, ITEM_COUNT> item_sprites;
 
     void init(this Assets& assets);
 };

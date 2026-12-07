@@ -220,10 +220,8 @@ void game_update(){
     game.cam.target = world.player.pos * PIXELS_PER_TILE;
     game.cam.target.y -= PIXELS_PER_TILE * .5f;
     Vector2 minimum_offset = screen_dimensions / 2.f / game.cam.zoom;
-    game.cam.target.x = std::max(game.cam.target.x, minimum_offset.x);
-    game.cam.target.y = std::max(game.cam.target.y, minimum_offset.y);
-    game.cam.target.x = std::min(game.cam.target.x, WORLD_WIDTH * PIXELS_PER_TILE - minimum_offset.x);
-    game.cam.target.y = std::min(game.cam.target.y, WORLD_HEIGHT * PIXELS_PER_TILE - minimum_offset.y);
+    game.cam.target.x = std::clamp(game.cam.target.x, minimum_offset.x, WORLD_WIDTH * PIXELS_PER_TILE - minimum_offset.x);
+    game.cam.target.y = std::clamp(game.cam.target.y, minimum_offset.y, WORLD_HEIGHT * PIXELS_PER_TILE - minimum_offset.y);
 }
 
 void game_draw(){
@@ -253,7 +251,7 @@ void game_draw(){
                 DrawTexturePro(
                     sprite.tex,
                     src,
-                    {x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE}, 
+                    {x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE},
                     {},
                     {},
                     tint
@@ -298,14 +296,22 @@ void game_draw(){
                     }
                     else{
                         draw(sprite.rects.tree.grow_5, tree_color);
-                        Sprite item_sprite = global.assets.mini_icon_sprites[sprite.rects.tree.grown_item];
+                        Sprite item_sprite = global.assets.item_sprites[sprite.rects.tree.grown_item];
+                        DrawTexturePro(
+                            global.assets.grown_outline.tex,
+                            global.assets.grown_outline.rect,
+                            {x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE},
+                            {},
+                            {},
+                            WHITE
+                        );
                         DrawTexturePro(
                             item_sprite.tex,
                             item_sprite.rect,
                             {(x + .25f) * PIXELS_PER_TILE, (y + .25f) * PIXELS_PER_TILE, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON}, 
                             {},
                             {},
-                            item_sprite.tint
+                            WHITE
                         );
                     }
                     break;
@@ -367,15 +373,27 @@ void game_draw(){
     for(int32_t y{}; y < WORLD_HEIGHT; y++){
         for(int32_t x{}; x < WORLD_WIDTH; x++){
             for(auto& dropped : world.dropped[y][x]){
-                Sprite sprite = global.assets.mini_icon_sprites[dropped.item_id];
+                if(dropped.empty()){
+                    continue;
+                }
+
+                Sprite sprite = global.assets.item_sprites[dropped.item_id];
                 Rectangle dropped_rect{
-                    .x = (x + dropped.pos_within.x)* PIXELS_PER_TILE,
+                    .x = (x + dropped.pos_within.x) * PIXELS_PER_TILE,
                     .y = (y + dropped.pos_within.y) * PIXELS_PER_TILE,
                     .width = PIXELS_PER_MINI_ICON,
                     .height = PIXELS_PER_MINI_ICON,
                 };
+                Rectangle outline_rect{
+                    .x = (x + dropped.pos_within.x) * PIXELS_PER_TILE,
+                    .y = (y + dropped.pos_within.y) * PIXELS_PER_TILE,
+                    .width = PIXELS_PER_TILE,
+                    .height = PIXELS_PER_TILE,
+                };
                 dropped_rect.y += sin(global.elapsed * 4) * 2;
-                DrawTexturePro(sprite.tex, sprite.rect, dropped_rect, DROPPED_STACK_DRAWING_ORIGIN, {}, sprite.tint);
+                outline_rect.y += sin(global.elapsed * 4) * 2;
+                DrawTexturePro(sprite.tex, sprite.rect, dropped_rect, DROPPED_STACK_DRAWING_ORIGIN, {}, WHITE);
+                DrawTexturePro(global.assets.dropped_outline.tex, global.assets.dropped_outline.rect, outline_rect, Vector2{PIXELS_PER_TILE, PIXELS_PER_TILE} / 2.f, {}, WHITE);
                 if(dropped.count > 1){
                     DrawText(std::to_string(dropped.count).c_str(), dropped_rect.x, dropped_rect.y, 8, BLACK);
                 }
@@ -399,19 +417,9 @@ void game_draw(){
         for(size_t x{}; x < PLAYER_INVENTORY_X; x++){
             auto& item = game.inv[y * PLAYER_INVENTORY_X + x];
             DrawRectangleRec(slot_dest, {0, 0, 0, 100});
-            ItemSprite item_sprite = global.assets.item_sprites[item.item_id];
+            Sprite sprite = global.assets.item_sprites[item.item_id];
             
-            switch(item_sprite.type){
-                case ItemSpriteType::Normal:
-                    DrawTexturePro(item_sprite.tex, item_sprite.rects.normal, slot_dest, {}, {}, WHITE);
-                    break;
-                case ItemSpriteType::Seed:{
-                    DrawTexturePro(item_sprite.tex, item_sprite.rects.seed.seed, slot_dest, {}, {}, item_sprite.rects.seed.tint);
-                    Sprite mini_sprite = global.assets.mini_icon_sprites[item_sprite.rects.seed.mini_item];
-                    DrawTexturePro(mini_sprite.tex, mini_sprite.rect, {slot_dest.x + .25f * PIXELS_PER_TILE, slot_dest.y + .25f * PIXELS_PER_TILE, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON}, {}, {}, mini_sprite.tint);
-                    break;
-                }
-            };
+            DrawTexturePro(sprite.tex, sprite.rect, slot_dest, {}, {}, WHITE);
             if(game.selected == x && y == 0){
                 DrawRectangleLinesEx(slot_dest, 1, WHITE);
             }
@@ -428,19 +436,9 @@ void game_draw(){
     }
 
     Rectangle mouse_rect{global.input.mouse.x, global.input.mouse.y, PIXELS_PER_TILE, PIXELS_PER_TILE};
-    ItemSprite mouse_sprite = global.assets.item_sprites[game.mouse.item_id];
+    Sprite mouse_sprite = global.assets.item_sprites[game.mouse.item_id];
             
-    switch(mouse_sprite.type){
-        case ItemSpriteType::Normal:
-            DrawTexturePro(mouse_sprite.tex, mouse_sprite.rects.normal, mouse_rect, {}, {}, WHITE);
-            break;
-        case ItemSpriteType::Seed:{
-            DrawTexturePro(mouse_sprite.tex, mouse_sprite.rects.seed.seed, mouse_rect, {}, {}, mouse_sprite.rects.seed.tint);
-            Sprite mini_sprite = global.assets.mini_icon_sprites[mouse_sprite.rects.seed.mini_item];
-            DrawTexturePro(mini_sprite.tex, mini_sprite.rect, {mouse_rect.x + .25f * PIXELS_PER_TILE, mouse_rect.y + .25f * PIXELS_PER_TILE, PIXELS_PER_MINI_ICON, PIXELS_PER_MINI_ICON}, {}, {}, WHITE);
-            break;
-        }
-    };
+    DrawTexturePro(mouse_sprite.tex, mouse_sprite.rect, mouse_rect, {}, {}, WHITE);
     if(game.mouse.item_id != ItemId::Air){
         DrawText(std::to_string(game.mouse.count).c_str(), mouse_rect.x, mouse_rect.y, 8, BLACK);
     }

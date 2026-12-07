@@ -47,7 +47,6 @@ int main(){
 
         active_screen->draw();
 
-
         EndDrawing();
 
         if(active_screen_id != global.active_screen_id){
