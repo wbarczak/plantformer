@@ -23,6 +23,9 @@ static struct GameData{
     int32_t selected{};
     bool inv_on{};
     ItemStack mouse{};
+
+    bool hovering{};
+    size_t hovered_index{};
 }game;
 
 static constexpr int32_t OFFSET_BETWEEN_SLOTS = 2;
@@ -78,6 +81,7 @@ void game_update(){
         }
     }
 
+    game.hovering = false;
     bool clicked_inv{};
     const int32_t inv_rows_to_display = game.inv_on? PLAYER_INVENTORY_Y : 1;
     Rectangle slot_rect{.width = PIXELS_PER_TILE, .height = PIXELS_PER_TILE};
@@ -90,6 +94,8 @@ void game_update(){
         auto& slot = game.inv.items[which_y * PLAYER_INVENTORY_X + which_x];
 
         if(CheckCollisionPointRec(input.mouse, slot_rect)){
+            game.hovering = true;
+            game.hovered_index = which_y * PLAYER_INVENTORY_X + which_x;
             if(input.left_click){
                 if(!game.inv_on){
                     game.selected = which_x;
@@ -472,5 +478,9 @@ void game_draw(){
     DrawTexturePro(mouse_sprite.tex, mouse_sprite.rect, mouse_rect, {}, {}, WHITE);
     if(game.mouse.item_id != ItemId::Air){
         DrawText(std::to_string(game.mouse.count).c_str(), mouse_rect.x, mouse_rect.y, 8, BLACK);
+    }
+
+    if(game.hovering){
+        DrawText(global.item_names[game.inv[game.hovered_index].item_id], mouse_rect.x, mouse_rect.y - 8, 8, WHITE);
     }
 }
