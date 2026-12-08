@@ -8,6 +8,7 @@
 #include "TileId.hpp"
 #include "Inventory.hpp"
 #include "Timer.hpp"
+#include "StackVec.hpp"
 
 struct Player{
     Vector2 pos{50, 40};
@@ -27,7 +28,7 @@ struct DroppedStack : public ItemStack{
     Vector2 pos_within{};
 };
 
-using DroppedOnTile = std::array<DroppedStack, MAX_DROPPED_STACKS_PER_TILE>;
+using DroppedOnTile = StackVec<DroppedStack, MAX_DROPPED_STACKS_PER_TILE>;
 
 using DroppedMap = std::array<std::array<DroppedOnTile, WORLD_WIDTH>, WORLD_HEIGHT>;
 

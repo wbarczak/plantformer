@@ -68,7 +68,7 @@ struct StackVec final{
     }
 
     constexpr auto& operator[](this auto& vec, size_t index){
-        assert(index < vec.data.size());
+        assert(index < vec.size);
         
         return vec.data[index];
     }
@@ -81,6 +81,14 @@ struct StackVec final{
         return vec.data + vec.size;
     }
 
+    constexpr auto& front(this auto& vec){
+        return vec[0];
+    }
+
+    constexpr auto& back(this auto& vec){
+        return vec[vec.size - 1];
+    }
+
     constexpr void add(this auto& vec, const T& val){
         assert(vec.size < N);
     
@@ -88,18 +96,22 @@ struct StackVec final{
         vec.size += 1;
     }
 
+    constexpr size_t free_capacity(this auto& vec){
+        return vec.capacity - vec.size;
+    }
+
     constexpr void remove(this auto& vec, size_t index){
         assert(index < vec.size);
 
-        for(size_t i = index; i < vec.size; i++){
+        for(size_t i = index; i + 1 < vec.size; i++){
             vec.data[i] = vec.data[i + 1];
         }
         vec.size -= 1;
     }
 
-    constexpr void remove(this auto& vec, T* ptr){
+    constexpr T* remove(this auto& vec, T* ptr){
         const size_t index = ptr - vec.data;
-        vec.remove(vec, index);
+        vec.remove(index);
         return ptr;
     }
 
@@ -115,7 +127,7 @@ struct StackVec final{
 
     constexpr T* swap_remove(this auto& vec, T* ptr){
         const size_t index = ptr - vec.data;
-        vec.swap_remove(vec, index);
+        vec.swap_remove(index);
         return ptr;
     }
 

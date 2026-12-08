@@ -212,22 +212,25 @@ void game_update(){
         world.player.spawn_y = world.player.pos.y;
     }
 
-    // Scan for items from all the tiles a player is in ! ! ! ! ! !
     auto rect_info = RectCoords::make(move_rect_by_vector(PLAYER_HITBOX, world.player.pos));
     for(int32_t y = rect_info.min_y; y <= rect_info.max_y; y++){
         for(int32_t x = rect_info.min_x; x <= rect_info.max_x; x++){
             if(!world.contains(x, y)){
                 continue;
             }
-            for(auto& stack : world.dropped[world.player.pos.y][world.player.pos.x]){
-                if(stack.empty()){
-                    continue;
-                }
+            auto& stacks = world.dropped[world.player.pos.y][world.player.pos.x];
+            for(auto stack_it = stacks.begin(); stack_it != stacks.end();){
                 if(CheckCollisionRecs(
                     move_rect_by_vector(PLAYER_HITBOX, world.player.pos),
-                    move_rect_by_vector(DROPPED_STACK_HITBOX, stack.pos_within + vector2_floor(world.player.pos)))){
-                    game.inv.add(stack);
+                    move_rect_by_vector(DROPPED_STACK_HITBOX, stack_it->pos_within + vector2_floor(world.player.pos)))){
+                    game.inv.add(*stack_it);
+                    
+                    if(stack_it->empty()){
+                        stack_it = stacks.remove(stack_it);
+                        continue;
+                    }
                 }
+                stack_it += 1;
             }
         }
     }

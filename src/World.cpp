@@ -124,14 +124,9 @@ void World::break_at(this World& world, int32_t x, int32_t y){
 void World::drop_some_at(this World& world, int32_t x, int32_t y, ItemStack& stack, Vector2 pos_within, int32_t count){
     assert(stack.count >= count && world.space_at(x, y, stack.item_id) >= count);
 
-    DroppedStack* empty = nullptr;
-    for(auto& dropped : world.dropped[y][x]){
-        if(dropped.empty()){
-            if(!empty){
-                empty = &dropped;
-            }
-        }
-        else if(dropped.item_id == stack.item_id){
+    auto& stacks = world.dropped[y][x];
+    for(auto& dropped : stacks){
+        if(dropped.item_id == stack.item_id){
             const int32_t to_drop = std::min(dropped.free(), count);
             dropped.merge_some(stack, to_drop);
             count -= to_drop;
@@ -142,9 +137,10 @@ void World::drop_some_at(this World& world, int32_t x, int32_t y, ItemStack& sta
         }
     }
 
-    if(empty){
-        empty->merge_some(stack, count);
-        empty->pos_within = pos_within;
+    if(!stack.free()){
+        stacks.add({});
+        stacks.back().merge_some(stack, count);
+        stacks.back().pos_within = pos_within;
     }
 }
 
@@ -348,14 +344,15 @@ int32_t World::space_at(this World& world, int32_t x, int32_t y, ItemId item_id)
     }
 
     int32_t count{};
-    for(auto& stack : world.dropped[y][x]){
-        if(stack.empty()){
-            count += global.items[item_id].stack_size;
-        }
-        else if(stack.item_id == item_id){
+
+    auto& stacks = world.dropped[y][x];
+    for(auto& stack : stacks){
+        if(stack.item_id == item_id){
             count += stack.free();
         }
     }
+
+    count += stacks.free_capacity() * global.items[item_id].stack_size;
 
     return count;
 }
