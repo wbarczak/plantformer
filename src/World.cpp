@@ -137,7 +137,7 @@ void World::drop_some_at(this World& world, int32_t x, int32_t y, ItemStack& sta
         }
     }
 
-    if(!stack.free()){
+    if(stacks.free_capacity()){
         stacks.add({});
         stacks.back().merge_some(stack, count);
         stacks.back().pos_within = pos_within;
