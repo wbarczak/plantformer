@@ -58,6 +58,7 @@ void game_update(){
 
     if(input.jump_pressed){
         world.player.jump_buffer.restart();
+        world.player.jumped = false;
     }
 
     if(input.toggle_inventory){
@@ -176,6 +177,7 @@ void game_update(){
         platforms_under_player = (tile1.colision == TileColision::Air || tile1.colision == TileColision::Platform)
             && (tile2.colision == TileColision::Air || tile2.colision == TileColision::Platform);
     }
+    bool player_going_down_platform = platforms_under_player && input.dir.y >= Y_THRESHHOLD_TO_GO_DOWN_A_PLATFORM;
 
     if(input.dir.x < 0){
         world.player.vel.x -= PLAYER_ACCELERATION * DT;
@@ -195,7 +197,8 @@ void game_update(){
     }
     
     world.player.vel.y += GRAVITY_ACCELERATION * DT;
-    if (!world.player.jump_buffer.done() && !world.player.ground_buffer.done() && !(platforms_under_player && input.dir.y >= Y_THRESHHOLD_TO_GO_DOWN_A_PLATFORM)){
+    if (!world.player.jump_buffer.done() && !world.player.ground_buffer.done() && !player_going_down_platform && !world.player.jumped){
+        world.player.jumped = true;
         world.player.vel.y = -JUMP_ACCELERATION;
     }
     else if (world.player.vel.y > 0){
@@ -204,6 +207,10 @@ void game_update(){
     }
     else if(!input.jump_held){
         world.player.vel.y = 0;
+    }
+
+    if(!world.player.jump_buffer.done() && player_going_down_platform){
+        world.player.jumped = true;
     }
 
     if(world.player.vel.x != 0){

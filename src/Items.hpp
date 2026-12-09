@@ -14,8 +14,6 @@ enum class ItemType : uint8_t{
 struct Item{
     ItemType type{};
     TileId tile{};
-    TileId seed_of{};
-    ItemId tree_drop{};
     int32_t stack_size = NORMAL_STACK_SIZE;
 };
 
@@ -24,8 +22,8 @@ using Items = EnumArray<ItemId, Item, ITEM_COUNT>;
 Items constexpr make_items(){
     Items items;
 
-    auto make_seed = [](TileId tree, ItemId item){
-        return Item{.type = ItemType::Seed, .seed_of = tree, .tree_drop = item};
+    auto make_seed = [](TileId tree){
+        return Item{.type = ItemType::Seed, .tile = tree};
     };
 
     items[ItemId::Air] = {};
@@ -33,102 +31,112 @@ Items constexpr make_items(){
         .type = ItemType::Tile,
         .tile = TileId::Dirt,
     };
-    items[ItemId::SeedDirt] = make_seed(TileId::TreeDirt, ItemId::Dirt);
+    items[ItemId::SeedDirt] = make_seed(TileId::TreeDirt);
     items[ItemId::WoodenPlatform] = Item{
         .type = ItemType::Tile,
         .tile = TileId::WoodenPlatform,
     };
-    items[ItemId::SeedWoodenPlatform] = make_seed(TileId::TreeWoodenPlatform, ItemId::WoodenPlatform);
+    items[ItemId::SeedWoodenPlatform] = make_seed(TileId::TreeWoodenPlatform);
     items[ItemId::IronSpike] = Item{
         .type = ItemType::Tile,
         .tile = TileId::IronSpike,
     };
-    items[ItemId::SeedIronSpike] = make_seed(TileId::TreeIronSpike, ItemId::IronSpike);
+    items[ItemId::SeedIronSpike] = make_seed(TileId::TreeIronSpike);
     items[ItemId::FlowerCheckpoint] = Item{
         .type = ItemType::Tile,
         .tile = TileId::FlowerCheckpoint,
     };
-    items[ItemId::SeedFlowerCheckpoint] = make_seed(TileId::TreeFlowerCheckpoint, ItemId::FlowerCheckpoint);
+    items[ItemId::SeedFlowerCheckpoint] = make_seed(TileId::TreeFlowerCheckpoint);
     items[ItemId::BlackBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::BlackBlock,
     };
-    items[ItemId::SeedBlackBlock] = make_seed(TileId::TreeBlackBlock, ItemId::BlackBlock);
+    items[ItemId::SeedBlackBlock] = make_seed(TileId::TreeBlackBlock);
     items[ItemId::DarkBlueBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::DarkBlueBlock,
     };
-    items[ItemId::SeedDarkBlueBlock] = make_seed(TileId::TreeDarkBlueBlock, ItemId::DarkBlueBlock);
+    items[ItemId::SeedDarkBlueBlock] = make_seed(TileId::TreeDarkBlueBlock);
     items[ItemId::DarkGreenBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::DarkGreenBlock,
     };
-    items[ItemId::SeedDarkGreenBlock] = make_seed(TileId::TreeDarkGreenBlock, ItemId::DarkGreenBlock);
+    items[ItemId::SeedDarkGreenBlock] = make_seed(TileId::TreeDarkGreenBlock);
     items[ItemId::TurquoiseBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::TurquoiseBlock,
     };
-    items[ItemId::SeedTurquoiseBlock] = make_seed(TileId::TreeTurquoiseBlock, ItemId::TurquoiseBlock);
+    items[ItemId::SeedTurquoiseBlock] = make_seed(TileId::TreeTurquoiseBlock);
     items[ItemId::DarkRedBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::DarkRedBlock,
     };
-    items[ItemId::SeedDarkRedBlock] = make_seed(TileId::TreeDarkRedBlock, ItemId::DarkRedBlock);
+    items[ItemId::SeedDarkRedBlock] = make_seed(TileId::TreeDarkRedBlock);
     items[ItemId::PurpleBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::PurpleBlock,
     };
-    items[ItemId::SeedPurpleBlock] = make_seed(TileId::TreePurpleBlock, ItemId::PurpleBlock);
+    items[ItemId::SeedPurpleBlock] = make_seed(TileId::TreePurpleBlock);
     items[ItemId::OrangeBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::OrangeBlock,
     };
-    items[ItemId::SeedOrangeBlock] = make_seed(TileId::TreeOrangeBlock, ItemId::OrangeBlock);
+    items[ItemId::SeedOrangeBlock] = make_seed(TileId::TreeOrangeBlock);
     items[ItemId::GrayBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::GrayBlock,
     };
-    items[ItemId::SeedGrayBlock] = make_seed(TileId::TreeGrayBlock, ItemId::GrayBlock);
+    items[ItemId::SeedGrayBlock] = make_seed(TileId::TreeGrayBlock);
     items[ItemId::LilacBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::LilacBlock,
     };
-    items[ItemId::SeedLilacBlock] = make_seed(TileId::TreeLilacBlock, ItemId::LilacBlock);
+    items[ItemId::SeedLilacBlock] = make_seed(TileId::TreeLilacBlock);
     items[ItemId::BlueBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::BlueBlock,
     };
-    items[ItemId::SeedBlueBlock] = make_seed(TileId::TreeBlueBlock, ItemId::BlueBlock);
+    items[ItemId::SeedBlueBlock] = make_seed(TileId::TreeBlueBlock);
     items[ItemId::GreenBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::GreenBlock,
     };
-    items[ItemId::SeedGreenBlock] = make_seed(TileId::TreeGreenBlock, ItemId::GreenBlock);
+    items[ItemId::SeedGreenBlock] = make_seed(TileId::TreeGreenBlock);
     items[ItemId::CyanBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::CyanBlock,
     };
-    items[ItemId::SeedCyanBlock] = make_seed(TileId::TreeCyanBlock, ItemId::CyanBlock);
+    items[ItemId::SeedCyanBlock] = make_seed(TileId::TreeCyanBlock);
     items[ItemId::RedBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::RedBlock,
     };
-    items[ItemId::SeedRedBlock] = make_seed(TileId::TreeRedBlock, ItemId::RedBlock);
+    items[ItemId::SeedRedBlock] = make_seed(TileId::TreeRedBlock);
     items[ItemId::PinkBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::PinkBlock,
     };
-    items[ItemId::SeedPinkBlock] = make_seed(TileId::TreePinkBlock, ItemId::PinkBlock);
+    items[ItemId::SeedPinkBlock] = make_seed(TileId::TreePinkBlock);
     items[ItemId::YellowBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::YellowBlock,
     };
-    items[ItemId::SeedYellowBlock] = make_seed(TileId::TreeYellowBlock, ItemId::YellowBlock);
+    items[ItemId::SeedYellowBlock] = make_seed(TileId::TreeYellowBlock);
     items[ItemId::WhiteBlock] = Item{
         .type = ItemType::Tile,
         .tile = TileId::WhiteBlock,
     };
-    items[ItemId::SeedWhiteBlock] = make_seed(TileId::TreeWhiteBlock, ItemId::WhiteBlock);
+    items[ItemId::SeedWhiteBlock] = make_seed(TileId::TreeWhiteBlock);
+    items[ItemId::Foliage] = Item{
+        .type = ItemType::Tile,
+        .tile = TileId::Foliage,
+    };
+    items[ItemId::SeedFoliage] = make_seed(TileId::TreeFoliage);
+    items[ItemId::Log] = Item{
+        .type = ItemType::Tile,
+        .tile = TileId::Log,
+    };
+    items[ItemId::SeedLog] = make_seed(TileId::TreeLog);
 
     return items;
 }

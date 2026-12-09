@@ -116,6 +116,10 @@ LootTables constexpr make_loot_tables(){
     ltb[TileId::TreeYellowBlock] = make_tree_loottable(ItemId::YellowBlock, ItemId::SeedYellowBlock);
     ltb[TileId::WhiteBlock] = make_tile_loottable(ItemId::WhiteBlock, ItemId::SeedWhiteBlock);
     ltb[TileId::TreeWhiteBlock] = make_tree_loottable(ItemId::WhiteBlock, ItemId::SeedWhiteBlock);
+    ltb[TileId::Foliage] = make_tile_loottable(ItemId::Foliage, ItemId::SeedFoliage);
+    ltb[TileId::TreeFoliage] = make_tree_loottable(ItemId::Foliage, ItemId::SeedFoliage);
+    ltb[TileId::Log] = make_tile_loottable(ItemId::Log, ItemId::SeedLog);
+    ltb[TileId::TreeLog] = make_tree_loottable(ItemId::Log, ItemId::SeedLog);
 
     return ltb;
 }

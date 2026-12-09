@@ -95,6 +95,10 @@ Inventory Inventory::make(){
     inv.items[37] = {ItemId::SeedYellowBlock, 1000};
     inv.items[38] = {ItemId::WhiteBlock, 1000};
     inv.items[39] = {ItemId::SeedWhiteBlock, 1000};
+    inv.items[40] = {ItemId::Foliage, 1000};
+    inv.items[41] = {ItemId::SeedFoliage, 1000};
+    inv.items[42] = {ItemId::Log, 1000};
+    inv.items[43] = {ItemId::SeedLog, 1000};
 
     return inv;
 }

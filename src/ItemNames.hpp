@@ -49,6 +49,10 @@ ItemNames constexpr make_item_names(){
     names[ItemId::SeedYellowBlock] = "Yellow Tile Seed";
     names[ItemId::WhiteBlock] = "White Tile";
     names[ItemId::SeedWhiteBlock] = "White Tile Seed";
+    names[ItemId::Foliage] = "Foliage";
+    names[ItemId::SeedFoliage] = "Foliage Seed";
+    names[ItemId::Log] = "Log";
+    names[ItemId::SeedLog] = "Log Seed";
 
     return names;
 }

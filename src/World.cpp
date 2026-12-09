@@ -82,10 +82,10 @@ void World::place_at(this World& world, int32_t x, int32_t y, ItemStack& stack){
             world.map[y][x] = tile_id;
             break;
         case ItemType::Seed:{
-            tile_id = global.items[stack.item_id].seed_of;
+            tile_id = global.items[stack.item_id].tile;
             stack.remove(1);
             world.map[y][x] = tile_id;
-            world.trees[y][x].begin(global.tiles[item.seed_of].growth_time);
+            world.trees[y][x].begin(global.tiles[item.tile].growth_time);
             break;
         }
     };

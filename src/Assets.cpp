@@ -220,6 +220,22 @@ void Assets::init(this Assets& assets){
         },
     };
     assets.tile_sprites[TileId::TreeWhiteBlock] = make_tree_sprite(ItemId::WhiteBlock, WHITE);
+    assets.tile_sprites[TileId::Foliage] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(4, 0)
+        },
+    };
+    assets.tile_sprites[TileId::TreeFoliage] = make_tree_sprite(ItemId::Foliage, GREEN);
+    assets.tile_sprites[TileId::Log] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(4, 1)
+        },
+    };
+    assets.tile_sprites[TileId::TreeLog] = make_tree_sprite(ItemId::Log, ORANGE);
 
     assets.item_sprites[ItemId::Air] = {};
     assets.item_sprites[ItemId::Dirt] = Sprite{
@@ -381,5 +397,21 @@ void Assets::init(this Assets& assets){
     assets.item_sprites[ItemId::SeedWhiteBlock] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(11, 7),
+    };
+    assets.item_sprites[ItemId::Foliage] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(4, 0),
+    };
+    assets.item_sprites[ItemId::SeedFoliage] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(5, 0),
+    };
+    assets.item_sprites[ItemId::Log] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(4, 1),
+    };
+    assets.item_sprites[ItemId::SeedLog] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(5, 1),
     };
 }
