@@ -336,7 +336,7 @@ void game_draw(){
                             {x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE},
                             {},
                             {},
-                            WHITE
+                            {255, 255, 255, 50}
                         );
                         DrawTexturePro(
                             item_sprite.tex,
