@@ -236,6 +236,14 @@ void Assets::init(this Assets& assets){
         },
     };
     assets.tile_sprites[TileId::TreeLog] = make_tree_sprite(ItemId::Log, ORANGE);
+    assets.tile_sprites[TileId::Grass] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(4, 2)
+        },
+    };
+    assets.tile_sprites[TileId::TreeGrass] = make_tree_sprite(ItemId::Grass, GREEN);
 
     assets.item_sprites[ItemId::Air] = {};
     assets.item_sprites[ItemId::Dirt] = Sprite{
@@ -413,5 +421,13 @@ void Assets::init(this Assets& assets){
     assets.item_sprites[ItemId::SeedLog] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(5, 1),
+    };
+    assets.item_sprites[ItemId::Grass] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(4, 2),
+    };
+    assets.item_sprites[ItemId::SeedGrass] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(5, 2),
     };
 }

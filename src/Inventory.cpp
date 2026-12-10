@@ -99,6 +99,8 @@ Inventory Inventory::make(){
     inv.items[41] = {ItemId::SeedFoliage, 1000};
     inv.items[42] = {ItemId::Log, 1000};
     inv.items[43] = {ItemId::SeedLog, 1000};
+    inv.items[44] = {ItemId::Grass, 1000};
+    inv.items[45] = {ItemId::SeedGrass, 1000};
 
     return inv;
 }

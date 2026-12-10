@@ -49,6 +49,8 @@ enum class ItemId : uint16_t{
     SeedFoliage,
     Log,
     SeedLog,
+    Grass,
+    SeedGrass,
 };
 
-static constexpr size_t ITEM_COUNT = static_cast<size_t>(ItemId::SeedLog) + 1;
+static constexpr size_t ITEM_COUNT = static_cast<size_t>(ItemId::SeedGrass) + 1;
