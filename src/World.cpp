@@ -11,28 +11,66 @@
 World World::make(){
     World world;
     
-    static constexpr size_t DIRT_HEIGHT = WORLD_HEIGHT - WORLD_HEIGHT / 4;
-    static constexpr size_t MAX_STONE_DEPTH = WORLD_HEIGHT - WORLD_HEIGHT / 8;
+    static constexpr size_t MIN_DIRT_DEPTH = WORLD_HEIGHT - WORLD_HEIGHT / 3;
+    static constexpr size_t MAX_DIRT_DEPTH = WORLD_HEIGHT - WORLD_HEIGHT / 5;
     static constexpr size_t MIN_STONE_DEPTH = WORLD_HEIGHT - WORLD_HEIGHT / 6;
+    static constexpr size_t MAX_STONE_DEPTH = WORLD_HEIGHT - WORLD_HEIGHT / 8;
 
-    std::uniform_int_distribution<> dirt_length_dist{2, 3}, y_dist{-1, 1};
-    size_t length{}, top_y = DIRT_HEIGHT;
+    std::uniform_int_distribution<> dirt_length_dist{2, 3};
+    std::uniform_int_distribution<> dirt_start_depth{MIN_DIRT_DEPTH, MAX_DIRT_DEPTH};
+    std::uniform_int_distribution<> y_dist{-1, 1};
+    std::uniform_int_distribution<> top_dist{0, 10};
+    std::uniform_int_distribution<> tree_height{3, 5};
+    size_t last_tree{};
+    size_t length{};
+    size_t top_y = dirt_start_depth(global.rng);
     for(size_t x{}; x < WORLD_WIDTH; x++){
         if(!length){
             length = dirt_length_dist(global.rng);
             top_y += y_dist(global.rng);
-            top_y = std::min(top_y, MIN_STONE_DEPTH);
+            top_y = std::clamp(top_y, MIN_DIRT_DEPTH, MAX_DIRT_DEPTH);
         }
 
         length -= 1;
+        
+        const int32_t top = top_dist(global.rng);
+
+        if(top <= 3){
+            world.map[top_y - 1][x] = TileId::Grass;
+        }
+        else if (top <= 4 && last_tree + 5 < x){
+            last_tree = x;
+
+            const int32_t height = tree_height(global.rng);
+            int32_t y = top_y;
+            for(; y >= top_y - height; y--){
+                world.map[y][x] = TileId::Log;
+            }
+            
+            auto place_leaves = [&](int32_t x, int32_t y){
+                if(world.contains(x, y) && world.map[y][x] == TileId::Air){
+                    world.map[y][x] = TileId::Foliage;
+                }
+            };
+
+            place_leaves(x - 1, y + 1);
+            place_leaves(x - 1, y);
+            place_leaves(x - 1, y - 1);
+            place_leaves(x, y);
+            place_leaves(x, y - 1);
+            place_leaves(x + 1, y + 1);
+            place_leaves(x + 1, y);
+            place_leaves(x + 1, y - 1);
+        }
+
         for(size_t y = top_y; y < WORLD_HEIGHT; y++){
             world.map[y][x] = TileId::Dirt;
         }
     }
 
-    std::uniform_int_distribution<> stone_length_dist{1, 2}, start_depth{MIN_STONE_DEPTH, MAX_STONE_DEPTH};
+    std::uniform_int_distribution<> stone_length_dist{1, 2}, stone_start_depth{MIN_STONE_DEPTH, MAX_STONE_DEPTH};
     length = {};
-    top_y = start_depth(global.rng);
+    top_y = stone_start_depth(global.rng);
     for(size_t x{}; x < WORLD_WIDTH; x++){
         if(!length){
             length = stone_length_dist(global.rng);
