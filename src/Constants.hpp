@@ -55,7 +55,7 @@ static constexpr float GROW_5_END = 1.f;
 
 static constexpr float ZOOM_STARTING = 2.f;
 static constexpr float ZOOM_MIN = 1.f;
-static constexpr float ZOOM_MAX = 7.f;
+static constexpr float ZOOM_MAX = 10.f;
 
 static constexpr float SCROLL_SENSIVITY = .2f;
 

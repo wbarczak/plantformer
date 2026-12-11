@@ -51,6 +51,8 @@ enum class TileId : uint16_t{
     TreeLog,
     Grass,
     TreeGrass,
+    Stone,
+    TreeStone,
 };
 
-static constexpr size_t TILE_COUNT = static_cast<size_t>(TileId::TreeGrass) + 1;
+static constexpr size_t TILE_COUNT = static_cast<size_t>(TileId::TreeStone) + 1;

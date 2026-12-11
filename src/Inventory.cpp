@@ -5,6 +5,7 @@
 
 #include "Global.hpp"
 #include "ItemId.hpp"
+#include "TileId.hpp"
 
 bool ItemStack::valid(this const ItemStack& stack){
     return (stack.count > 0 && stack.count <= global.items[stack.item_id].stack_size)
@@ -101,6 +102,8 @@ Inventory Inventory::make(){
     inv.items[43] = {ItemId::SeedLog, 1000};
     inv.items[44] = {ItemId::Grass, 1000};
     inv.items[45] = {ItemId::SeedGrass, 1000};
+    inv.items[46] = {ItemId::Stone, 1000};
+    inv.items[47] = {ItemId::SeedStone, 1000};
 
     return inv;
 }

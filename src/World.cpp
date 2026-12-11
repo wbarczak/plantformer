@@ -6,16 +6,44 @@
 #include "Tiles.hpp"
 #include "math_helpers.hpp"
 #include "Global.hpp"
+#include <random>
 
 World World::make(){
     World world;
     
-    static constexpr size_t HALF_WORLD_HEIGHT = WORLD_HEIGHT - WORLD_HEIGHT / 4;
-    for(size_t i{}; i < HALF_WORLD_HEIGHT; i++){
-        world.map[i].fill(TileId::Air);
+    static constexpr size_t DIRT_HEIGHT = WORLD_HEIGHT - WORLD_HEIGHT / 4;
+    static constexpr size_t MAX_STONE_DEPTH = WORLD_HEIGHT - WORLD_HEIGHT / 8;
+    static constexpr size_t MIN_STONE_DEPTH = WORLD_HEIGHT - WORLD_HEIGHT / 6;
+
+    std::uniform_int_distribution<> dirt_length_dist{2, 3}, y_dist{-1, 1};
+    size_t length{}, top_y = DIRT_HEIGHT;
+    for(size_t x{}; x < WORLD_WIDTH; x++){
+        if(!length){
+            length = dirt_length_dist(global.rng);
+            top_y += y_dist(global.rng);
+            top_y = std::min(top_y, MIN_STONE_DEPTH);
+        }
+
+        length -= 1;
+        for(size_t y = top_y; y < WORLD_HEIGHT; y++){
+            world.map[y][x] = TileId::Dirt;
+        }
     }
-    for(size_t i = HALF_WORLD_HEIGHT; i < WORLD_HEIGHT; i++){
-        world.map[i].fill(TileId::Dirt);
+
+    std::uniform_int_distribution<> stone_length_dist{1, 2}, start_depth{MIN_STONE_DEPTH, MAX_STONE_DEPTH};
+    length = {};
+    top_y = start_depth(global.rng);
+    for(size_t x{}; x < WORLD_WIDTH; x++){
+        if(!length){
+            length = stone_length_dist(global.rng);
+            top_y += y_dist(global.rng);
+            top_y = std::clamp(top_y, MIN_STONE_DEPTH, MAX_STONE_DEPTH);
+        }
+
+        length -= 1;
+        for(size_t y = top_y; y < WORLD_HEIGHT; y++){
+            world.map[y][x] = TileId::Stone;
+        }
     }
 
     return world;
