@@ -6,6 +6,7 @@
 
 void Assets::init(this Assets& assets){
     assets.spritesheet = LoadTexture(ASSETS "spritesheet.png");
+    assets.background = LoadTexture(ASSETS "backgrounds/nature_3/orig.png");
 
     auto make_spritesheet_source_rectangle = [](float x, float y){
         return Rectangle{x * PIXELS_PER_TILE, y * PIXELS_PER_TILE, PIXELS_PER_TILE, PIXELS_PER_TILE};

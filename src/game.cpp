@@ -261,17 +261,23 @@ void game_update(){
 void game_draw(){
     const auto& world = game.world;
 
-    DrawRectangleGradientEx(
+    DrawTexturePro(
+        global.assets.background,
+        {
+            0,
+            0,
+            static_cast<float>(global.assets.background.width),
+            static_cast<float>(global.assets.background.height)
+        },
         {
             0,
             0,
             static_cast<float>(GetRenderWidth()),
             static_cast<float>(GetRenderHeight())
-        }, 
-        SKYBLUE,
-        BLUE,
-        BLUE,
-        SKYBLUE
+        },
+        {},
+        {},
+        WHITE
     );
     
     BeginMode2D(game.cam);

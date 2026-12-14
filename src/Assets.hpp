@@ -38,6 +38,8 @@ struct TileSprite{
 struct Assets{
     Texture spritesheet{};
 
+    Texture background{};
+
     Sprite player{};
     Sprite dropped_outline{};
     Sprite grown_outline{};
