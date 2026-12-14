@@ -223,7 +223,7 @@ void World::respawn(this World& world){
     
     if(global.tiles[world.map[player.spawn_y][player.spawn_x]].type == TileType::Checkpoint){
         player.pos.x = player.spawn_x + .5;
-        player.pos.y = player.spawn_y + .5;
+        player.pos.y = player.spawn_y + 1 - SKIN_WIDTH;
     }
     else{
         player.pos = {};

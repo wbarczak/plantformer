@@ -20,10 +20,10 @@ static constexpr int32_t WORLD_HEIGHT = 60;
 static constexpr size_t MAX_DROPPED_STACKS_PER_TILE = 10;
 
 static constexpr Rectangle DROPPED_STACK_HITBOX{.x = -.25f, .y = -.25f, .width = .5f, .height = .5f};
-static constexpr Rectangle PLAYER_HITBOX{.x = -.25f, .y = -.375f, .width = .5f, .height = .75f};
+static constexpr Rectangle PLAYER_HITBOX{.x = -.25f, .y = -.75f, .width = .5f, .height = .75f};
 
 static constexpr Vector2 DROPPED_STACK_DRAWING_ORIGIN{.5f * PIXELS_PER_MINI_ICON, .5f * PIXELS_PER_MINI_ICON};
-static constexpr Vector2 PLAYER_DRAWING_ORIGIN{PIXELS_PER_TILE / 2.f, PIXELS_PER_TILE * .625f};
+static constexpr Vector2 PLAYER_DRAWING_ORIGIN{PIXELS_PER_TILE / 2.f, PIXELS_PER_TILE};
 
 static constexpr float PLAYER_SPEED = 6;
 static constexpr float PLAYER_ACCELERATION = 30;
