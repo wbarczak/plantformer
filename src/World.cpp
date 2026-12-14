@@ -53,14 +53,17 @@ World World::make(){
                 }
             };
 
+            place_leaves(x - 2, y);
             place_leaves(x - 1, y + 1);
             place_leaves(x - 1, y);
             place_leaves(x - 1, y - 1);
             place_leaves(x, y);
             place_leaves(x, y - 1);
+            place_leaves(x, y - 2);
             place_leaves(x + 1, y + 1);
             place_leaves(x + 1, y);
             place_leaves(x + 1, y - 1);
+            place_leaves(x + 2, y);
         }
 
         for(size_t y = top_y; y < WORLD_HEIGHT; y++){
