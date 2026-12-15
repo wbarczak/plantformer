@@ -164,6 +164,11 @@ Tiles constexpr make_tiles(){
         .type = TileType::Tree,
         .growth_time = 30,
     };
+    tiles[TileId::Brick].colision = TileColision::Solid;
+    tiles[TileId::TreeBrick] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
 
     return tiles;
 }

@@ -162,6 +162,11 @@ Items constexpr make_items(){
         .tile = TileId::Wood,
     };
     items[ItemId::SeedWood] = make_seed(TileId::TreeWood);
+    items[ItemId::Brick] = Item{
+        .type = ItemType::Tile,
+        .tile = TileId::Brick,
+    };
+    items[ItemId::SeedBrick] = make_seed(TileId::TreeBrick);
 
     return items;
 }

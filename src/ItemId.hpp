@@ -59,6 +59,8 @@ enum class ItemId : uint16_t{
     SeedDaisy,
     Wood,
     SeedWood,
+    Brick,
+    SeedBrick,
 };
 
-static constexpr size_t ITEM_COUNT = static_cast<size_t>(ItemId::SeedWood) + 1;
+static constexpr size_t ITEM_COUNT = static_cast<size_t>(ItemId::SeedBrick) + 1;
