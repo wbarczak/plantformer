@@ -65,6 +65,8 @@ ItemNames constexpr make_item_names(){
     names[ItemId::SeedWood] = "Seed Wood";
     names[ItemId::Brick] = "Brick";
     names[ItemId::SeedBrick] = "Brick Seed";
+    names[ItemId::Sunflower] = "Sunflower",
+    names[ItemId::SeedSunflower] = "Sunflower Seed";
 
     return names;
 }

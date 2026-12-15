@@ -134,7 +134,7 @@ Tiles constexpr make_tiles(){
         .type = TileType::Tree,
         .growth_time = 30,
     };
-    tiles[TileId::Log].colision = TileColision::Platform;
+    tiles[TileId::Log].colision = TileColision::Solid;
     tiles[TileId::TreeLog] = Tile{
         .type = TileType::Tree,
         .growth_time = 30,
@@ -166,6 +166,11 @@ Tiles constexpr make_tiles(){
     };
     tiles[TileId::Brick].colision = TileColision::Solid;
     tiles[TileId::TreeBrick] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
+    tiles[TileId::Sunflower] = {};
+    tiles[TileId::TreeSunflower] = Tile{
         .type = TileType::Tree,
         .growth_time = 30,
     };

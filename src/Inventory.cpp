@@ -56,7 +56,6 @@ void ItemStack::merge(this ItemStack& stack, ItemStack& other){
 Inventory Inventory::make(){
     Inventory inv{.items = {}};
 
-    inv.items[0] = {ItemId::Brick, 1000};
     // inv.items[0] = {ItemId::Dirt, 1000};
     // inv.items[1] = {ItemId::WoodenPlatform, 1000};
     // inv.items[2] = {ItemId::IronSpike, 1000};
