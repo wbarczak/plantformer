@@ -2,6 +2,7 @@
 
 #include "Constants.hpp"
 #include "ItemId.hpp"
+#include "TileId.hpp"
 #include "raylib.h"
 
 void Assets::init(this Assets& assets){
@@ -253,6 +254,30 @@ void Assets::init(this Assets& assets){
         },
     };
     assets.tile_sprites[TileId::TreeStone] = make_tree_sprite(ItemId::Stone, GRAY);
+    assets.tile_sprites[TileId::Rose] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(4, 4)
+        },
+    };
+    assets.tile_sprites[TileId::TreeRose] = make_tree_sprite(ItemId::Rose, RED);
+    assets.tile_sprites[TileId::Daisy] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(4, 5)
+        },
+    };
+    assets.tile_sprites[TileId::TreeDaisy] = make_tree_sprite(ItemId::Daisy, WHITE);
+    assets.tile_sprites[TileId::Wood] = TileSprite{
+        .type = TileSpriteType::Normal,
+        .tex = assets.spritesheet,
+        .rects{
+            .normal = make_spritesheet_source_rectangle(4, 6)
+        },
+    };
+    assets.tile_sprites[TileId::TreeWood] = make_tree_sprite(ItemId::Wood, ORANGE);
 
     assets.item_sprites[ItemId::Air] = {};
     assets.item_sprites[ItemId::Dirt] = Sprite{
@@ -446,5 +471,29 @@ void Assets::init(this Assets& assets){
     assets.item_sprites[ItemId::SeedStone] = Sprite{
         .tex = assets.spritesheet,
         .rect = make_spritesheet_source_rectangle(5, 3),
+    };
+    assets.item_sprites[ItemId::Rose] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(4, 4),
+    };
+    assets.item_sprites[ItemId::SeedRose] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(5, 4),
+    };
+    assets.item_sprites[ItemId::Daisy] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(4, 5),
+    };
+    assets.item_sprites[ItemId::SeedDaisy] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(5, 5),
+    };
+    assets.item_sprites[ItemId::Wood] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(4, 6),
+    };
+    assets.item_sprites[ItemId::SeedWood] = Sprite{
+        .tex = assets.spritesheet,
+        .rect = make_spritesheet_source_rectangle(5, 6),
     };
 }

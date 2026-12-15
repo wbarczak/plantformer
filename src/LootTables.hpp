@@ -124,6 +124,12 @@ LootTables constexpr make_loot_tables(){
     ltb[TileId::TreeGrass] = make_tree_loottable(ItemId::Grass, ItemId::SeedGrass);
     ltb[TileId::Stone] = make_tile_loottable(ItemId::Stone, ItemId::SeedStone);
     ltb[TileId::TreeStone] = make_tree_loottable(ItemId::Stone, ItemId::SeedStone);
+    ltb[TileId::Rose] = make_tile_loottable(ItemId::Rose, ItemId::SeedRose);
+    ltb[TileId::TreeRose] = make_tree_loottable(ItemId::Rose, ItemId::SeedRose);
+    ltb[TileId::Daisy] = make_tile_loottable(ItemId::Daisy, ItemId::SeedDaisy);
+    ltb[TileId::TreeDaisy] = make_tree_loottable(ItemId::Daisy, ItemId::SeedDaisy);
+    ltb[TileId::Wood] = make_tile_loottable(ItemId::Wood, ItemId::SeedWood);
+    ltb[TileId::TreeWood] = make_tree_loottable(ItemId::Wood, ItemId::SeedWood);
 
     return ltb;
 }

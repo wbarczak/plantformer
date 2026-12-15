@@ -20,7 +20,7 @@ World World::make(){
     std::uniform_int_distribution<> dirt_length_dist{2, 3};
     std::uniform_int_distribution<> dirt_start_depth{MIN_DIRT_DEPTH, MAX_DIRT_DEPTH};
     std::uniform_int_distribution<> y_dist{-1, 1};
-    std::uniform_int_distribution<> top_dist{0, 10};
+    std::uniform_int_distribution<> top_dist{0, 9};
     std::uniform_int_distribution<> tree_height{3, 5};
     size_t last_tree{};
     size_t length{};
@@ -36,10 +36,11 @@ World World::make(){
         
         const int32_t top = top_dist(global.rng);
 
-        if(top <= 3){
-            world.map[top_y - 1][x] = TileId::Grass;
+        auto& top_tile_it = world.map[top_y - 1][x];
+        if(top < 4){
+            top_tile_it = TileId::Grass;
         }
-        else if (top <= 4 && last_tree + 5 < x){
+        else if (top < 5 && last_tree + 5 < x){
             last_tree = x;
 
             const int32_t height = tree_height(global.rng);
@@ -65,6 +66,12 @@ World World::make(){
             place_leaves(x + 1, y);
             place_leaves(x + 1, y - 1);
             place_leaves(x + 2, y);
+        }
+        else if(top < 6){
+            top_tile_it = TileId::Rose;
+        }
+        else if(top < 7){
+            top_tile_it = TileId::Daisy;
         }
 
         for(size_t y = top_y; y < WORLD_HEIGHT; y++){

@@ -149,6 +149,21 @@ Tiles constexpr make_tiles(){
         .type = TileType::Tree,
         .growth_time = 30,
     };
+    tiles[TileId::Rose] = {};
+    tiles[TileId::TreeRose] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
+    tiles[TileId::Daisy] = {};
+    tiles[TileId::TreeDaisy] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
+    tiles[TileId::Wood].colision = TileColision::Solid;
+    tiles[TileId::TreeWood] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
 
     return tiles;
 }

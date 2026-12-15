@@ -147,6 +147,21 @@ Items constexpr make_items(){
         .tile = TileId::Stone,
     };
     items[ItemId::SeedStone] = make_seed(TileId::TreeStone);
+    items[ItemId::Rose] = Item{
+        .type = ItemType::Tile,
+        .tile = TileId::Rose,
+    };
+    items[ItemId::SeedRose] = make_seed(TileId::TreeRose);
+    items[ItemId::Daisy] = Item{
+        .type = ItemType::Tile,
+        .tile = TileId::Daisy,
+    };
+    items[ItemId::SeedDaisy] = make_seed(TileId::TreeDaisy);
+    items[ItemId::Wood] = Item{
+        .type = ItemType::Tile,
+        .tile = TileId::Wood,
+    };
+    items[ItemId::SeedWood] = make_seed(TileId::TreeWood);
 
     return items;
 }
