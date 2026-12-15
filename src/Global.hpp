@@ -9,6 +9,7 @@
 #include "Items.hpp"
 #include "LootTables.hpp"
 #include "ItemNames.hpp"
+#include "Combinations.hpp"
 
 inline struct Global{
     Assets assets;
@@ -20,6 +21,7 @@ inline struct Global{
     static constexpr Tiles tiles = make_tiles();
     static constexpr Items items = make_items();
     static constexpr ItemNames item_names = make_item_names();
+    static constexpr Combinations combinations = make_combinations();
 
     static constexpr LootTables loot = make_loot_tables();
 

@@ -2,6 +2,7 @@
 
 #include "Constants.hpp"
 #include "Inventory.hpp"
+#include "Items.hpp"
 #include "TileId.hpp"
 #include "Tiles.hpp"
 #include "math_helpers.hpp"
@@ -97,7 +98,8 @@ bool World::contains(this const World& world, int32_t x, int32_t y){
 bool World::can_place_at(this const World& world, int32_t x, int32_t y, ItemId item_id){
     assert(world.contains(x, y));
 
-    if(world.map[y][x] != TileId::Air){
+    TileId tile_id = world.map[y][x];
+    if(tile_id != TileId::Air && global.tiles[tile_id].type != TileType::Tree){
         return false;
     }
 
@@ -140,24 +142,49 @@ void World::place_at(this World& world, int32_t x, int32_t y, ItemStack& stack){
 
     assert(stack.valid());
 
+    auto& selected_tile = world.map[y][x];
+    const TileId current_tile_id = selected_tile;
+    const Tile current_tile = global.tiles[current_tile_id];
     TileId tile_id{};
 
     switch(item.type){
         case ItemType::Dummy:
             return;
         case ItemType::Tile:
-            tile_id = global.items[stack.item_id].tile;
-            stack.remove(1);
-            world.map[y][x] = tile_id;
+            tile_id = item.tile;
             break;
         case ItemType::Seed:{
-            tile_id = global.items[stack.item_id].tile;
-            stack.remove(1);
-            world.map[y][x] = tile_id;
-            world.trees[y][x].begin(global.tiles[item.tile].growth_time);
+            tile_id = item.tile;
+
+            auto& tree = world.trees[y][x];
+            if(current_tile.type == TileType::Tree){
+                if(tree.timer.progress() >= GROW_0 || tree.was_spliced){
+                    return;
+                }
+
+                for(auto& [i1, i2, r] : global.combinations){
+                    if((current_tile_id == i1 && item.tile == i2) || (current_tile_id == i2 && item.tile == i1)){
+                        tile_id = r;
+                        tree.was_spliced = true;
+                        break;
+                    }
+                }
+
+                if(!tree.was_spliced){
+                    return;
+                }
+            }
+            else{
+                tree = {};
+            }
+
+            tree.timer.begin(global.tiles[item.tile].growth_time);
             break;
         }
     };
+
+    stack.remove(1);
+    selected_tile = tile_id;
 }
 
 void World::break_at(this World& world, int32_t x, int32_t y){
@@ -177,7 +204,7 @@ void World::break_at(this World& world, int32_t x, int32_t y){
         case TileType::Hazard:
             break;
         case TileType::Tree:
-            if(!world.trees[y][x].done()){
+            if(!world.trees[y][x].timer.done()){
                 return;
             }
             break;

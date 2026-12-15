@@ -11,7 +11,7 @@
 #include "StackVec.hpp"
 
 struct Player{
-    Vector2 pos{50, 40};
+    Vector2 pos{50, 30};
     Vector2 vel{};
     int32_t spawn_x{}, spawn_y{};
     Timer ground_buffer = Timer::make(.2f);
@@ -32,12 +32,17 @@ using DroppedOnTile = StackVec<DroppedStack, MAX_DROPPED_STACKS_PER_TILE>;
 
 using DroppedMap = std::array<std::array<DroppedOnTile, WORLD_WIDTH>, WORLD_HEIGHT>;
 
-using TreeTimers = std::array<std::array<Timer, WORLD_WIDTH>, WORLD_HEIGHT>;
+struct TreeInfo{
+    Timer timer{};
+    bool was_spliced{};
+};
+
+using TreeMap = std::array<std::array<TreeInfo, WORLD_WIDTH>, WORLD_HEIGHT>;
 
 struct World{
     TileMap map;
     DroppedMap dropped;
-    TreeTimers trees;
+    TreeMap trees;
     
     Player player;
 
