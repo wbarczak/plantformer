@@ -2,6 +2,7 @@
 
 #include "ItemId.hpp"
 #include "EnumArray.hpp"
+#include "TileId.hpp"
 
 using ItemNames = EnumArray<ItemId, const char*, ITEM_COUNT>;
 
@@ -67,6 +68,8 @@ ItemNames constexpr make_item_names(){
     names[ItemId::SeedBrick] = "Brick Seed";
     names[ItemId::Sunflower] = "Sunflower",
     names[ItemId::SeedSunflower] = "Sunflower Seed";
+    names[ItemId::Water] = "Water",
+    names[ItemId::SeedWater] = "Water Seed";
 
     return names;
 }

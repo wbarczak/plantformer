@@ -172,6 +172,11 @@ Items constexpr make_items(){
         .tile = TileId::Sunflower,
     };
     items[ItemId::SeedSunflower] = make_seed(TileId::TreeSunflower);
+    items[ItemId::Water] = Item{
+        .type = ItemType::Tile,
+        .tile = TileId::Water,
+    };
+    items[ItemId::SeedWater] = make_seed(TileId::TreeWater);
 
     return items;
 }

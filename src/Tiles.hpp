@@ -174,6 +174,11 @@ Tiles constexpr make_tiles(){
         .type = TileType::Tree,
         .growth_time = 30,
     };
+    tiles[TileId::Water] = {};
+    tiles[TileId::TreeWater] = Tile{
+        .type = TileType::Tree,
+        .growth_time = 30,
+    };
 
     return tiles;
 }
