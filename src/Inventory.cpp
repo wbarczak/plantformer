@@ -62,7 +62,7 @@ Inventory Inventory::make(){
     // inv.items[2] = {ItemId::IronSpike, 1000};
     // inv.items[3] = {ItemId::FlowerCheckpoint, 1000};
     // inv.items[4] = {ItemId::SeedDirt, 1000};
-    // inv.items[5] = {ItemId::SeedWoodenPlatform, 1000};
+    // inv.items[5] = {ItemId::SeedWoodenPlatform, 1000}; 
     // inv.items[6] = {ItemId::SeedIronSpike, 1000};
     // inv.items[7] = {ItemId::SeedFlowerCheckpoint, 1000};
     // inv.items[8] = {ItemId::BlackBlock, 1000};

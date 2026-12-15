@@ -30,5 +30,7 @@ Screens constexpr make_screens(){
         .draw = game_draw,
     };
 
+    screens.check();
+
     return screens;
 }

@@ -178,5 +178,7 @@ Items constexpr make_items(){
     };
     items[ItemId::SeedWater] = make_seed(TileId::TreeWater);
 
+    items.check();
+
     return items;
 }

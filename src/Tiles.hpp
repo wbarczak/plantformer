@@ -180,5 +180,7 @@ Tiles constexpr make_tiles(){
         .growth_time = 30,
     };
 
+    tiles.check();
+
     return tiles;
 }

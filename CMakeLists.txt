@@ -31,4 +31,6 @@ add_compile_definitions(plantformer PRIVATE ASSETS="${PROJECT_SOURCE_DIR}/assets
 add_compile_definitions(plantformer PRIVATE LEVELS="${PROJECT_SOURCE_DIR}/levels/")
 #add_compile_definitions(plantformer PRIVATE LEVELS="/levels/")
 
+add_compile_definitions(plantformer PRIVATE CHECK)
+
 #set(CMAKE_BUILD_TYPE "debug")

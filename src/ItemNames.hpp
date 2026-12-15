@@ -71,5 +71,7 @@ ItemNames constexpr make_item_names(){
     names[ItemId::Water] = "Water",
     names[ItemId::SeedWater] = "Water Seed";
 
+    names.check();
+
     return names;
 }
