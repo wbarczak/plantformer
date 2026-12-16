@@ -1,5 +1,8 @@
 #include "World.hpp"
 
+#include <random>
+#include <iostream>
+
 #include "Constants.hpp"
 #include "Inventory.hpp"
 #include "Items.hpp"
@@ -7,7 +10,6 @@
 #include "Tiles.hpp"
 #include "math_helpers.hpp"
 #include "Global.hpp"
-#include <random>
 
 World World::make(){
     World world;
@@ -209,6 +211,7 @@ void World::break_at(this World& world, int32_t x, int32_t y){
         case TileType::None:
         case TileType::Checkpoint:
         case TileType::Hazard:
+        case TileType::Liquid:
             break;
         case TileType::Tree:
             if(!world.trees[y][x].timer.done()){
@@ -300,6 +303,7 @@ void World::collisions(this World& world){
                     case TileType::None:
                     case TileType::Tree:
                     case TileType::Checkpoint:
+                    case TileType::Liquid:
                         break;
                     case TileType::Hazard:
                         world.respawn();
@@ -327,6 +331,7 @@ void World::collisions(this World& world){
                     case TileType::None:
                     case TileType::Tree:
                     case TileType::Checkpoint:
+                    case TileType::Liquid:
                         break;
                     case TileType::Hazard:
                         world.respawn();
@@ -369,6 +374,7 @@ void World::collisions(this World& world){
                     case TileType::None:
                     case TileType::Tree:
                     case TileType::Checkpoint:
+                    case TileType::Liquid:
                         break;
                     case TileType::Hazard:
                         world.respawn();
@@ -401,6 +407,7 @@ void World::collisions(this World& world){
                     case TileType::None:
                     case TileType::Tree:
                     case TileType::Checkpoint:
+                    case TileType::Liquid:
                         break;
                     case TileType::Hazard:
                         world.respawn();
@@ -418,6 +425,7 @@ void World::collisions(this World& world){
                         case TileType::None:
                         case TileType::Tree:
                         case TileType::Checkpoint:
+                        case TileType::Liquid:
                             break;
                         case TileType::Hazard:
                             world.respawn();

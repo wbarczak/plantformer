@@ -15,7 +15,7 @@ auto constexpr make_combinations(){
         {TileId::TreeDirt, TileId::TreeLog, TileId::TreeWood},
         {TileId::TreeWood, TileId::TreeLog, TileId::TreeWoodenPlatform},
         {TileId::TreeDaisy, TileId::TreeRose, TileId::TreeSunflower},
-        {TileId::TreeBrick, TileId::Daisy, TileId::TreeWhiteBlock},
+        {TileId::TreeBrick, TileId::TreeDaisy, TileId::TreeWhiteBlock},
         {TileId::TreeBrick, TileId::TreeRose, TileId::TreeRedBlock},
         {TileId::TreeBrick, TileId::TreeStone, TileId::TreeBlackBlock},
         {TileId::TreeBrick, TileId::TreeFoliage, TileId::TreeDarkGreenBlock},

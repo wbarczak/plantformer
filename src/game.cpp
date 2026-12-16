@@ -10,6 +10,8 @@
 #include "Assets.hpp"
 #include "Global.hpp"
 #include "ItemId.hpp"
+#include "TileId.hpp"
+#include "Tiles.hpp"
 #include "World.hpp"
 #include "Constants.hpp"
 #include "math_helpers.hpp"
@@ -179,6 +181,9 @@ void game_update(){
     }
     bool player_going_down_platform = platforms_under_player && input.dir.y >= Y_THRESHHOLD_TO_GO_DOWN_A_PLATFORM;
 
+    const bool submerged = global.tiles[world.map[world.player.pos.y][world.player.pos.x]].type == TileType::Liquid;
+    const float speed_modifier = submerged? SUBMERGED_SPEED_MULTIPLIER : 1.f;
+
     if(input.dir.x < 0){
         world.player.vel.x -= PLAYER_ACCELERATION * DT;
         world.player.vel.x = std::max(world.player.vel.x, -PLAYER_SPEED);
@@ -192,18 +197,18 @@ void game_update(){
         world.player.vel.x = std::min(world.player.vel.x, 0.f);
     }
     else if (world.player.vel.x > 0){
-        world.player.vel.x -= PLAYER_DECELERATION * DT;
+        world.player.vel.x -= PLAYER_DECELERATION  * DT;
         world.player.vel.x = std::max(world.player.vel.x, 0.f);
     }
     
     world.player.vel.y += GRAVITY_ACCELERATION * DT;
-    if (!world.player.jump_buffer.done() && !world.player.ground_buffer.done() && !player_going_down_platform && !world.player.jumped){
+    if (!world.player.jump_buffer.done() && (submerged || !world.player.ground_buffer.done()) && !player_going_down_platform && !world.player.jumped){
         world.player.jumped = true;
         world.player.vel.y = -JUMP_ACCELERATION;
     }
     else if (world.player.vel.y > 0){
-        world.player.vel.y += GRAVITY_ACCELERATION * DT;
-        world.player.vel.y = std::min(world.player.vel.y, GRAVITY_SPEED);
+        world.player.vel.y += GRAVITY_ACCELERATION * speed_modifier * DT;
+        world.player.vel.y = std::min(world.player.vel.y, GRAVITY_SPEED * speed_modifier);
     }
     else if(!input.jump_held){
         world.player.vel.y = 0;

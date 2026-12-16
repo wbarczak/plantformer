@@ -15,6 +15,7 @@ enum class TileType : uint8_t{
     Tree,
     Hazard,
     Checkpoint,
+    Liquid,
 };
 
 struct Tile{
@@ -174,7 +175,7 @@ Tiles constexpr make_tiles(){
         .type = TileType::Tree,
         .growth_time = 30,
     };
-    tiles[TileId::Water] = {};
+    tiles[TileId::Water].type = TileType::Liquid;
     tiles[TileId::TreeWater] = Tile{
         .type = TileType::Tree,
         .growth_time = 30,
